@@ -93,8 +93,8 @@ body.driving #bJump{display:none}
 #res .bar{height:4px}
 #mapWrap{border-radius:50%;cursor:pointer;padding:2px}
 #bMission:active{transform:scale(.96)}
-#sideBtns{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;grid-template-columns:repeat(2,var(--sb));gap:5px;direction:rtl;--sb:42px;--sbN:9}
-body:not(.touch) #sideBtns{--sb:44px;right:10px;bottom:14px}
+#sideBtns{position:absolute;right:max(10px,env(safe-area-inset-right,0px));bottom:calc(172px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;gap:5px;direction:rtl;--sb:42px;--sbN:9}
+body:not(.touch) #sideBtns{--sb:clamp(26px,calc((100dvh - 170px)/(var(--sbN) + 0.6)),44px);right:10px;bottom:14px}
 #sideBtns .ibtn{position:relative;width:var(--sb);height:var(--sb);min-width:0;min-height:0;flex:none;font-size:calc(var(--sb)*.5);border-radius:calc(var(--sb)*.3)}
 #sideBtns .ibtn.lk{opacity:.62;filter:grayscale(.35)}
 #topInfo>div:last-child{display:flex;gap:5px}
@@ -329,7 +329,7 @@ body.touch #topInfo{gap:4px}
 body.touch #topInfo .ibtn{width:32px;height:32px;min-width:32px;min-height:32px;font-size:15px;border-radius:9px}
 body.touch #clock{font-size:9.5px;padding:2px 6px;white-space:nowrap}
 body.touch #gpsPill{font-size:9.5px;max-width:44vw}
-body.touch #sideBtns{--sb:36px;right:max(8px,env(safe-area-inset-right,0px));bottom:calc(170px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+body.touch #sideBtns{--sb:clamp(24px,calc((100dvh - 330px)/(var(--sbN) + 0.6)),36px);right:max(8px,env(safe-area-inset-right,0px));bottom:calc(170px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column}
 body.touch #bAct{width:68px;height:68px;font-size:28px}
 body.touch #bJump{width:50px;height:50px;right:calc(94px + env(safe-area-inset-right,0px))}
 body.touch #bFire{width:50px;height:50px;right:calc(100px + env(safe-area-inset-right,0px));bottom:calc(86px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
@@ -431,7 +431,7 @@ body.touch.gpsOn #compass{display:none}
   <button class="btn sec" id="btnFull">⛶ Poori Screen</button>
  </div>
  <div class="ctl" id="tCloud" style="margin-top:10px;opacity:.85"></div>
- <div class="ctl" id="tCtl"></div><div id="ver">v28</div>
+ <div class="ctl" id="tCtl"></div><div id="ver">v29</div>
 </div>
 <div id="story" class="hidden"><img id="storyPor" src="data:image/webp;base64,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" alt="" decoding="async" onerror="this.style.display='none'"><div id="storyNm">WAQAS</div><div id="storyTx"></div><div id="storySkip"></div></div>
 <div id="chapter"><div class="c1" id="chA"></div><div class="c2" id="chB"></div></div>
@@ -550,8 +550,8 @@ renderer.shadowMap.enabled=true;
 renderer.shadowMap.type=THREE.PCFShadowMap;
 if(!HQ) renderer.shadowMap.autoUpdate=false; // mobile par saaye har 2nd/3rd frame — aadha kharcha, farq nazar nahi aata
 const scene=new THREE.Scene();
-const camera=new THREE.PerspectiveCamera(58,viewSize().w/viewSize().h,0.1,HQ?900:650);
-const FOG_NEAR=HQ?110:MQ?88:72, FOG_FAR=HQ?340:MQ?262:218, FOG_FAR_N=HQ?210:MQ?185:160;
+const camera=new THREE.PerspectiveCamera(58,viewSize().w/viewSize().h,0.1,HQ?1500:MQ?1150:900);
+const FOG_NEAR=HQ?150:MQ?120:95, FOG_FAR=HQ?560:MQ?430:340, FOG_FAR_N=HQ?300:MQ?260:210; // v29: door ke sheher/pahar dhund mein dikhein
 scene.fog=new THREE.Fog(0xbfd4e2,70,340);
 const U={time:{value:0}};
 const dummy=new THREE.Object3D();
@@ -611,7 +611,7 @@ gl_FragColor=vec4(c,1.0);
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
 }`});
-const skyGeo=new THREE.SphereGeometry(560,HQ?32:MQ?24:18,HQ?16:12);
+const skyGeo=new THREE.SphereGeometry(950,HQ?32:MQ?24:18,HQ?16:12);
 const sky=new THREE.Mesh(skyGeo,skyMat); sky.renderOrder=-10; sky.frustumCulled=false; scene.add(sky);
 const envScene=new THREE.Scene(); envScene.add(new THREE.Mesh(skyGeo,skyMat));
 const pmrem=new THREE.PMREMGenerator(renderer); let envRT=null; const envLast=new THREE.Color(-1,-1,-1);
@@ -619,7 +619,7 @@ function refreshEnv(force){ const h=skyU.hor.value; if(!force&&Math.abs(h.r-envL
  const rt=pmrem.fromScene(envScene,0,1,1200); scene.environment=rt.texture; if(envRT) envRT.dispose(); envRT=rt; }
 
 // stars
-const stars=(()=>{const n=HQ?1700:MQ?900:600,p=new Float32Array(n*3);for(let i=0;i<n;i++){let x,y,z,l;do{x=rand()*2-1;y=rand();z=rand()*2-1;l=Math.hypot(x,y,z);}while(l>1||l<0.2||y/l<0.06);p[i*3]=x/l*520;p[i*3+1]=y/l*520;p[i*3+2]=z/l*520;}
+const stars=(()=>{const n=HQ?1700:MQ?900:600,p=new Float32Array(n*3);for(let i=0;i<n;i++){let x,y,z,l;do{x=rand()*2-1;y=rand();z=rand()*2-1;l=Math.hypot(x,y,z);}while(l>1||l<0.2||y/l<0.06);p[i*3]=x/l*880;p[i*3+1]=y/l*880;p[i*3+2]=z/l*880;}
  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(p,3));
  const m=new THREE.Points(g,new THREE.PointsMaterial({color:0xffffff,size:1.7,sizeAttenuation:false,transparent:true,opacity:0,fog:false,depthWrite:false}));m.frustumCulled=false;scene.add(m);return m;})();
 
@@ -647,7 +647,24 @@ function computeSky(t){
 }
 
 // ---------- terrain ----------
-const WATER_Y=-1.0, TSIZE=4800, TSEG=HQ?560:MQ?420:340, TVER=5; const KM_M=3.4; const WHALF=TSIZE/2, WLIM=WHALF-26; const NORIVER=TVER>=3; // v28: map 1400 -> 4800, door sheher ~7-8 km (game scale)
+const WATER_Y=-1.0, TSIZE=6000, TSEG=HQ?560:MQ?440:360, TVER=6; const KM_M=6.7; const WHALF=TSIZE/2, WLIM=WHALF-26; const NORIVER=TVER>=3; // v29 PHASE 2: 6000 units x 6.7m = ~40km x 40km duniya, darulhukumat darmiyan mein
+// ---------- biomes: ek hi musalsal zameen, simt ke hisab se ilaqay aahista milte hain ----------
+// 0 sabz maidan (capital) · 1 janglaat · 2 sehra · 3 pahar · 4 barf · 5 khet · 6 daldal
+const BIOME_NAME=[{ur:'Sabz Maidan',en:'Green Plains'},{ur:'Ghana Janglaat',en:'Deep Forest'},{ur:'Sehra',en:'Desert'},{ur:'Pahari Silsila',en:'Mountain Range'},{ur:'Barfani Ilaqa',en:'Snow Lands'},{ur:'Kheton ki Zameen',en:'Farmlands'},{ur:'Daldal aur Darya',en:'Swamp & River'}];
+const _SECTOR=[3,4,4,1,2,5,6,1]; // W pahar, NW/N barf, NE janglaat, E sehra, SE khet, S daldal, SW janglaat
+const _bw=new Float32Array(7);
+function biomeW(x,z){ _bw.fill(0); const d=Math.hypot(x,z); if(d<280){ _bw[0]=1; return _bw; }
+ const a=Math.atan2(z,x)+vnoise(x*0.0016+7,z*0.0016-3)*0.45;
+ const pp=(a+Math.PI)/(Math.PI/4), i=Math.floor(pp), f=pp-i, w2=smooth(0.22,0.78,f);
+ const b1=_SECTOR[((i%8)+8)%8], b2=_SECTOR[(((i+1)%8)+8)%8];
+ const k=smooth(300,560,d); _bw[0]=1-k; _bw[b1]+=(1-w2)*k; _bw[b2]+=w2*k; return _bw; }
+function biomeAt(x,z){ const w=biomeW(x,z); let bi=0; for(let i=1;i<7;i++) if(w[i]>w[bi]) bi=i; return bi; }
+// do bare darya: janubi (daldal/khet/sehra) aur maghribi (barf/pahar se)
+function riverK(x,z){ const zc=640+Math.sin(x*0.0011)*250+x*0.10-smooth(-500,-1500,x)*300; // maghrib mein darya janub ko mudta hai, Tajabad se door
+ const k1=(1-smooth(13,34,Math.abs(z-zc)))*smooth(-2950,-2550,x)*(1-smooth(2550,2950,x));
+ const xc=-950+Math.sin(z*0.0013+1)*230;
+ const k2=(1-smooth(12,32,Math.abs(x-xc)))*smooth(-2950,-2550,z)*(1-smooth(750,1150,z));
+ return Math.max(k1,k2); }
 const riverZ0=x=>86+Math.sin(x*0.018)*16+Math.sin(x*0.051+1)*4; const riverZ=x=>NORIVER?-1e6:riverZ0(x);
 const TEMPLE={x:-215,z:-198}; const TEMPLE_H=NORIVER?0.95:3.2; const POND={x:-54,z:68,r:17};
 function baseHeight(x,z){
@@ -656,7 +673,15 @@ function baseHeight(x,z){
   h+=fbm(x*0.045-9,z*0.045+6)*0.35*smooth(24,65,d);
    h+=(fbm(x*0.008-21,z*0.008+13)*1.1+0.15)*smooth(300,900,d); // bahar ki zameen: halki lehrain, sheheron par FLAT hamwaar karta hai
   const mx=Math.max(Math.abs(x),Math.abs(z));
-  const e=smooth(WHALF-72,WHALF-14,mx+fbm(x*0.025,z*0.025)*16)*(1-smooth(WHALF-10,WHALF,mx)); h+=e*e*6.5+e*fbm(x*0.04+5,z*0.04)*2; // pahariyan khatam: sirf kinare par halki si unchai, qilon ke aas paas hamwaar zameen
+  const e=smooth(WHALF-72,WHALF-14,mx+fbm(x*0.025,z*0.025)*16)*(1-smooth(WHALF-10,WHALF,mx)); h+=e*e*6.5+e*fbm(x*0.04+5,z*0.04)*2;
+  if(d>280){ const bw=biomeW(x,z),bk=smooth(420,900,d);
+   if(bw[3]>0.01){ const rg=clamp(1-Math.abs(fbm(x*0.006+3,z*0.006-8)*1.7),0,1); h+=bw[3]*bk*(3+15*rg*rg); } // pahar
+   if(bw[4]>0.01) h+=bw[4]*bk*(1.6+2.6*fbm(x*0.01-5,z*0.01+9)); // barfani unchai
+   if(bw[2]>0.01) h+=bw[2]*bk*(1.1+1.2*Math.sin(x*0.02+z*0.013+fbm(x*0.008,z*0.008)*4)); // sehra ke teelay
+   if(bw[1]>0.01) h+=bw[1]*bk*1.6*fbm(x*0.012+4,z*0.012-6); // janglaat ki lehrain
+   if(bw[5]>0.01) h=lerp(h,1.2+fbm(x*0.01,z*0.01)*0.8,bw[5]*bk*0.45); // khet hamwaar
+   if(bw[6]>0.01) h=lerp(h,-0.2+fbm(x*0.02+9,z*0.02)*1.6,bw[6]*bk*0.82); // daldal: pani ke qareeb
+   const rk=riverK(x,z); if(rk>0.01) h=lerp(h,-3.2,rk); } // darya ka katao
   const td=Math.hypot(x-TEMPLE.x,z-TEMPLE.z); h=lerp(TEMPLE_H,h,smooth(15,36,td));
   const pd=Math.hypot(x-POND.x,z-POND.z)+fbm(x*0.07+20,z*0.07-14)*3.2; h=lerp(-2.7,h,smooth(5,POND.r,pd));
   return h; }
@@ -777,7 +802,15 @@ function colorTerrainVertex(i){
    r=lerp(0.72,0.3,k); g=lerp(0.66,0.32,k); b=lerp(0.52,0.34,k); }
  else { const sh=1-smooth(WATER_Y+0.12,WATER_Y+0.95,h); // kinare ki geeli rait
    if(sh>0){ r=lerp(r,0.78,sh*0.75); g=lerp(g,0.7,sh*0.75); b=lerp(b,0.54,sh*0.75); } }
- const wr=Math.max(smooth(0.5,0.78,slope),smooth(17,27,h));
+ let wr=Math.max(smooth(0.5,0.78,slope),smooth(17,27,h));
+ if(Math.hypot(x,z)>280&&h>=WATER_Y){ const bw=biomeW(x,z);
+  if(bw[2]>0.01){ wd=Math.max(wd,bw[2]*0.94); r*=1+0.20*bw[2]; g*=1+0.06*bw[2]; b*=1-0.28*bw[2]; } // sehra ki rait
+  if(bw[4]>0.01){ wr=Math.max(wr,bw[4]*0.8); const k=bw[4]*0.85; r=lerp(r,1.34,k); g=lerp(g,1.37,k); b=lerp(b,1.46,k); } // barf
+  if(bw[3]>0.01){ wr=Math.max(wr,bw[3]*0.6); const k=bw[3]*0.5; r=lerp(r,0.82,k); g=lerp(g,0.82,k); b=lerp(b,0.86,k); } // pahari pathar
+  if(bw[1]>0.01){ r*=1-0.24*bw[1]; g*=1-0.06*bw[1]; b*=1-0.22*bw[1]; } // ghana janglaat
+  if(bw[6]>0.01){ wd=Math.max(wd,bw[6]*0.72); r*=1-0.38*bw[6]; g*=1-0.16*bw[6]; b*=1-0.32*bw[6]; } // daldal ki geeli mitti
+  if(bw[5]>0.01){ const plot=hash2(Math.floor(x/115),Math.floor(z/115)); wd=Math.max(wd,bw[5]*plot*0.4);
+   r*=1+bw[5]*(0.05+plot*0.34); g*=1+bw[5]*0.13; b*=1-bw[5]*0.32; } } // khet: sunahri/sabz plot
  // ek hi zameen: imarat/sheher ke neeche alag mitti ka patch nahi (FLAT sirf unchai hamwaar karta hai)
   { const ax=4,az=10,bx=36,bz=30,dx=bx-ax,dz=bz-az,tt=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz),0,1),dp=Math.hypot(x-(ax+dx*tt),z-(az+dz*tt))+fbm(x*0.3,z*0.3)*0.5; wd=Math.max(wd,(1-smooth(0.5,3.4,dp))*0.62); }
  tColArr[i*3]=r; tColArr[i*3+1]=g; tColArr[i*3+2]=b; tSplat[i*3]=(1-wd)*(1-wr); tSplat[i*3+1]=wd*(1-wr); tSplat[i*3+2]=wr;
@@ -838,7 +871,7 @@ function applyFlatten(cx,cz,R){
 }
 
 // ---------- water (depth-tinted, foam at shores, scrolling ripples) ----------
-const water=(()=>{ const g=new THREE.PlaneGeometry(TSIZE,TSIZE,HQ?180:MQ?120:90,HQ?180:MQ?120:90); g.rotateX(-Math.PI/2); const p=g.attributes.position,dep=new Float32Array(p.count);
+const water=(()=>{ const g=new THREE.PlaneGeometry(TSIZE,TSIZE,HQ?170:MQ?140:110,HQ?170:MQ?140:110); g.rotateX(-Math.PI/2); const p=g.attributes.position,dep=new Float32Array(p.count);
  for(let i=0;i<p.count;i++) dep[i]=clamp(WATER_Y-baseHeight(p.getX(i),p.getZ(i)),-1,6); g.setAttribute('wdepth',new THREE.BufferAttribute(dep,1));
  const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.14,metalness:0,transparent:true,normalMap:TX.water,normalScale:new THREE.Vector2(0.34,0.34),envMapIntensity:0.5});
  m.onBeforeCompile=sh=>{ sh.uniforms.uTime=U.time;
@@ -969,7 +1002,7 @@ const PAGES=[findLand(198,-166),findLand(-252,50),findLand(54,-248)];
 RESERVED.push({x:0,z:0,r:13},{x:START.x,z:START.z,r:6},{x:WRECK.x,z:WRECK.z,r:10},{x:TEMPLE.x,z:TEMPLE.z,r:27},{x:ZOYA_P.x,z:ZOYA_P.z,r:5},...PAGES.map(p=>({x:p.x,z:p.z,r:5})));
 
 // ---------- chunked instancing (bigger chunks = far fewer draw calls on phones) ----------
-const VCH=80,GCH=56;
+const VCH=160,GCH=80; // v29: bare chunk = kam draw calls, door ki duniya halki
 const vegMeshes=[];
 function chunked(geo,mat,items,cs,setM,{cast=true,recv=true,color=null}={}){ const groups=new Map();
  for(const it of items){ const k=Math.floor(it.x/cs)+'_'+Math.floor(it.z/cs); let g=groups.get(k); if(!g){g=[];groups.set(k,g);} g.push(it); }
@@ -980,14 +1013,18 @@ function chunked(geo,mat,items,cs,setM,{cast=true,recv=true,color=null}={}){ con
   im.instanceMatrix.needsUpdate=true; if(im.instanceColor) im.instanceColor.needsUpdate=true; im.computeBoundingSphere(); im.userData.c={x:cx/arr.length,z:cz/arr.length}; im.userData.cs=cs; scene.add(im); meshes.push(im); vegMeshes.push(im); }
  return meshes; }
 function instM(it,x,y,z,rx,ry,rz,sx,sy,sz){ dummy.position.set(x,y,z); dummy.rotation.set(rx,ry,rz); dummy.scale.set(sx,sy,sz); dummy.updateMatrix(); if(!it.parts) return; for(const p of it.parts){ p.im.setMatrixAt(p.idx,dummy.matrix); p.im.instanceMatrix.needsUpdate=true; } }
+// ---------- v29 chunk streaming: sarkein/rail/pul tukron mein, sirf qareeb walay load ----------
+const STREAM=[];
+function streamAdd(obj,cx,cz,r){ obj.visible=false; STREAM.push({o:obj,x:cx,z:cz,r:r||40}); }
 
 // ---------- place vegetation ----------
 const trees=[],rocks=[],bushes=[];
-{ let att=0; while(trees.length<(HQ?2700:MQ?2050:1450)&&att<90000){ att++; const oR=rand()<0.55?680:2280; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.5) continue; const d=Math.hypot(x,z); if(d<15||reserved(x,z,2)) continue;
-  const dens=d<35?0.4:d<60?0.62:0.9; if(rand()>dens) continue;
+{ let att=0; while(trees.length<(HQ?2900:MQ?2200:1550)&&att<170000){ att++; const oR=rand()<0.5?760:2880; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.5) continue; const d=Math.hypot(x,z); if(d<15||reserved(x,z,2)) continue;
+  const bw=biomeW(x,z),bioD=bw[0]*0.9+bw[1]*1+bw[2]*0.10+bw[3]*0.34+bw[4]*0.30+bw[5]*0.20+bw[6]*0.78;
+  const dens=(d<35?0.4:d<60?0.62:0.95)*bioD; if(rand()>dens) continue;
   const sl=Math.abs(baseHeight(x+1,z)-h)+Math.abs(baseHeight(x,z+1)-h); if(sl>1.3) continue;
   let ok=true; gQuery(x,z,3.3,o=>{ if(o.kind==='tree'&&(o.x-x)**2+(o.z-z)**2<3.3*3.3) ok=false; }); if(!ok) continue;
-  const type=(h<WATER_Y+3&&rand()<0.65)?1:(rand()<0.6?0:(rand()<0.5?2:1));
+  const type=(bw[2]+bw[6]>0.5)?1:bw[4]>0.5?0:bw[5]>0.5?2:(h<WATER_Y+3&&rand()<0.65)?1:(rand()<0.6?0:(rand()<0.5?2:1)); // sehra/daldal khajoor, barf sada-bahar, khet chaon-daar
   const t={kind:'tree',type,x,z,y:meshHeight(x,z),s:type===2?rr(1.0,1.35):rr(0.8,1.25),ry:rr(0,6.283),tilt:rr(-0.05,0.05),hp:3,state:'alive',re:0,k:1};
   trees.push(t); gAdd(t); } }
 function setTree(t,k,wob=0){ instM(t,t.x,t.y-0.55,t.z,t.tilt+wob,t.ry,0,t.s*k,t.s*k,t.s*k); }
@@ -995,13 +1032,13 @@ for(let i=0;i<3;i++){ const its=trees.filter(t=>t.type===i); chunked(TREE_GEO[i]
 const stumpItems=trees.map(t=>({x:t.x,z:t.z,y:t.y,ry:t.ry,s:t.s,tree:t}));
 function setStump(st,k){ instM(st,st.x,st.y-0.05,st.z,0,st.ry,0,st.s*k,st.s*k,st.s*k); }
 chunked(stumpGeo,stumpMat,stumpItems,VCH,(st,k)=>setStump(st,k)); stumpItems.forEach(st=>{ st.tree.stump=st; setStump(st,0); });
-{ let att=0; while(rocks.length<430&&att<16000){ att++; const near=rocks.length<16; const a=rand()*Math.PI*2, dd=near?rr(16,42):rr(20,180); const x=near?START.x+Math.cos(a)*dd:rr(-2200,2200), z=near?START.z+Math.sin(a)*dd:rr(-2200,2200);
-  const h=baseHeight(x,z); if(h<WATER_Y+0.4||reserved(x,z,2)||Math.hypot(x,z)<13) continue; let ok=true; gQuery(x,z,3,o=>{ if((o.x-x)**2+(o.z-z)**2<9) ok=false; }); if(!ok) continue;
+{ let att=0; while(rocks.length<640&&att<30000){ att++; const near=rocks.length<16; const a=rand()*Math.PI*2, dd=near?rr(16,42):rr(20,180); const x=near?START.x+Math.cos(a)*dd:rr(-2880,2880), z=near?START.z+Math.sin(a)*dd:rr(-2880,2880);
+  const h=baseHeight(x,z); if(h<WATER_Y+0.4||reserved(x,z,2)||Math.hypot(x,z)<13) continue; if(!near){ const bw=biomeW(x,z); if(rand()>0.25+bw[3]*0.75+bw[2]*0.5+bw[4]*0.4) continue; } let ok=true; gQuery(x,z,3,o=>{ if((o.x-x)**2+(o.z-z)**2<9) ok=false; }); if(!ok) continue;
   const s=rr(0.6,1.4),sx=rr(0.8,1.4),sy=rr(0.7,1.1),sz=rr(0.8,1.3); const r={kind:'rock',x,z,y:meshHeight(x,z),s,sx,sy,sz,ry:rr(0,6.28),hp:4,state:'alive',re:0,rad:0.95*s*Math.max(sx,sz)}; rocks.push(r); gAdd(r); } }
 function setRock(r,k){ instM(r,r.x,r.y-0.25*r.s,r.z,0,r.ry,0,r.s*r.sx*k,r.s*r.sy*k,r.s*r.sz*k); }
 chunked(rockGeo,rockMat,rocks,VCH,(r,k)=>setRock(r,k));
-{ let att=0; while(bushes.length<310&&att<14000){ att++; const near=bushes.length<12; const a=rand()*Math.PI*2, dd=near?rr(11,36):rr(20,150); const x=near?START.x+Math.cos(a)*dd:rr(-2200,2200), z=near?START.z+Math.sin(a)*dd:rr(-2200,2200);
-  const h=baseHeight(x,z); if(h<WATER_Y+0.5||reserved(x,z,1.5)||Math.hypot(x,z)<12) continue; let ok=true; gQuery(x,z,2.5,o=>{ if((o.x-x)**2+(o.z-z)**2<6.25) ok=false; }); if(!ok) continue;
+{ let att=0; while(bushes.length<430&&att<26000){ att++; const near=bushes.length<12; const a=rand()*Math.PI*2, dd=near?rr(11,36):rr(20,150); const x=near?START.x+Math.cos(a)*dd:rr(-2880,2880), z=near?START.z+Math.sin(a)*dd:rr(-2880,2880);
+  const h=baseHeight(x,z); if(h<WATER_Y+0.5||reserved(x,z,1.5)||Math.hypot(x,z)<12) continue; if(!near){ const bw=biomeW(x,z); if(rand()>1-(bw[2]+bw[4])*0.85) continue; } let ok=true; gQuery(x,z,2.5,o=>{ if((o.x-x)**2+(o.z-z)**2<6.25) ok=false; }); if(!ok) continue;
   const b={kind:'bush',x,z,y:meshHeight(x,z),s:rr(0.85,1.2),ry:rr(0,6.28),berries:true,state:'alive',re:0}; bushes.push(b); gAdd(b); } }
 function setBush(b,k){ instM(b,b.x,b.y-0.14,b.z,0,b.ry,0,b.s*k,b.s*k,b.s*k); }
 chunked(bushGeo,bushMat,bushes,VCH,(b,k)=>setBush(b,k),{cast:false}); chunked(bushCanopyGeo,canopyMat,bushes,VCH,(b,k)=>setBush(b,k));
@@ -1015,15 +1052,18 @@ chunked(aoGeo,aoMat,aoItems,VCH,(a,k)=>setAO(a,k),{cast:false,recv:false}); aoIt
 
 // small vegetation (chunked + distance culled)
 const grassItems=[],fernItems=[],flowerItems=[];
-{ const NG=HQ?19000:MQ?11500:6000; let att=0; while(grassItems.length<NG&&att<NG*4){ att++; const oR=rand()<0.3?1500:260; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6) continue; if(Math.abs(baseHeight(x+1,z)-h)>0.9) continue; grassItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.65,1.05)}); }
-  const NF=HQ?2200:MQ?1250:750; att=0; while(fernItems.length<NF&&att<NF*5){ att++; const oR=rand()<0.3?1400:230; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.65||Math.hypot(x,z)<11||reserved(x,z)) continue; fernItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.6,1.0)}); }
-  const NFl=HQ?950:MQ?560:340; att=0; while(flowerItems.length<NFl&&att<NFl*5){ att++; const oR=rand()<0.3?1300:160; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6) continue; flowerItems.push({x,z,y:meshHeight(x,z),ry:0,s:rr(0.55,0.85),c:pick([0xe8d24a,0xf2eee0,0xd86a92,0xe07a34,0xa87fc8])}); } }
+{ const drySnow=(x,z)=>{ if(Math.hypot(x,z)<300) return false; const bw=biomeW(x,z); return bw[2]+bw[4]>0.55; };
+  const NG=HQ?19000:MQ?11500:6000; let att=0; while(grassItems.length<NG&&att<NG*5){ att++; const oR=rand()<0.3?2400:260; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6||drySnow(x,z)) continue; if(Math.abs(baseHeight(x+1,z)-h)>0.9) continue; grassItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.65,1.05)}); }
+  const NF=HQ?2200:MQ?1250:750; att=0; while(fernItems.length<NF&&att<NF*6){ att++; const oR=rand()<0.3?2200:230; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.65||Math.hypot(x,z)<11||reserved(x,z)||drySnow(x,z)) continue; fernItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.6,1.0)}); }
+  const NFl=HQ?950:MQ?560:340; att=0; while(flowerItems.length<NFl&&att<NFl*6){ att++; const oR=rand()<0.3?2000:160; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6||drySnow(x,z)) continue; flowerItems.push({x,z,y:meshHeight(x,z),ry:0,s:rr(0.55,0.85),c:pick([0xe8d24a,0xf2eee0,0xd86a92,0xe07a34,0xa87fc8])}); } }
 const setSmall=(it,k)=>instM(it,it.x,it.y-0.04,it.z,0,it.ry,0,it.s*k,it.s*k,it.s*k);
 const smallMeshes=[...chunked(grassGeo,grassMat,grassItems,GCH,setSmall,{cast:false}),...chunked(fernGeo,fernMat,fernItems,GCH,setSmall,{cast:false}),...chunked(flowerGeo,flowerMat,flowerItems,GCH,setSmall,{cast:false,color:it=>new THREE.Color(it.c)})];
 let cullT=0;
 function cullSmall(){ const cx=camera.position.x,cz=camera.position.z,cm=PERF.cullMul;
- const sd=(HQ?125:MQ?100:82)*cm, vd=(scene.fog.far*1.03)*cm;
+ const sd=(HQ?125:MQ?100:82)*cm, vd=Math.min(scene.fog.far*1.03,370)*cm;
  for(const m of vegMeshes){ const c=m.userData.c,d=(m.userData.cs<=GCH?sd:vd)+m.userData.cs*0.72; m.visible=(c.x-cx)**2+(c.z-cz)**2<d*d; }
+ const lim=scene.fog.far*1.18*Math.max(cm,0.72); // v29 streaming: qareeb chunk load, door unload
+ for(const it of STREAM){ const d=lim+it.r; it.o.visible=(it.x-cx)**2+(it.z-cz)**2<d*d; }
  const bd=(scene.fog.far*1.06)*cm,bd2=bd*bd;
  for(const b of buildings){ if(b.g) b.g.visible=(b.x-cx)**2+(b.z-cz)**2<bd2; }
  if(typeof CAP!=='undefined'&&CAP.g&&S.center) CAP.g.visible=(S.center.x-cx)**2+(S.center.z-cz)**2<(scene.fog.far*1.35+240)**2; }
@@ -2336,7 +2376,7 @@ async function emperorScene(){
 let saveT=0; function saveSoon(){ saveT=1.5; }
 function missionIdOf(i){ try{ ensureMission(i); const m=MS[i]; return m?(m.ch+':'+(m.t&&m.t.en||'')):null; }catch(e){ return null; } }
 function saveGame(silent){ if(mode==='title'||mode==='loading') return; try{
- const data={v:1,res:S.res,happy:S.happy,happyBonus:S.happyBonus,tax:S.tax,mission:S.mission,mid:missionIdOf(S.mission),axeOut:S.axeOut!==false,gateCamp:S.gateCamp||null,gk0:S.gk0??null,claimed:S.claimed||{},stats:S.stats,base:S.base,time:S.time,day:S.day,flags:S.flags,unlocked:S.unlocked,pages:S.pagesFound,petQueue:S.petQueue,center:S.center,
+ const data={v:1,res:S.res,happy:S.happy,happyBonus:S.happyBonus,tax:S.tax,mission:S.mission,mid:missionIdOf(S.mission),axeOut:S.axeOut!==false,gateCamp:S.gateCamp||null,gk0:S.gk0??null,claimed:S.claimed||{},fog:S.fogCells||[],stats:S.stats,base:S.base,time:S.time,day:S.day,flags:S.flags,unlocked:S.unlocked,pages:S.pagesFound,petQueue:S.petQueue,center:S.center,
   player:{x:player.pos.x,z:player.pos.z,hp:Math.max(30,player.hp)},buildings:buildings.map(b=>{ const o={t:b.type,x:+b.x.toFixed(2),z:+b.z.toFixed(2),r:+b.rot.toFixed(3)}; if(b.build!==undefined&&b.build<1) o.p=+b.build.toFixed(3); if(b.replaces){ const i=buildings.indexOf(b.replaces); if(i>=0) o.rp=i; } if(b.trt&&o.p!=null) o.tr=1; return o; }),k:kingdomSave(),pop:villagers.filter(v=>!v.comp).length,comps:villagers.filter(v=>v.comp).map(v=>v.comp)};
  data.ts=Date.now(); const js=JSON.stringify(data); JSON.parse(js); // kharab data purani save par kabhi nahi likhega
  const prev=LS.get(SAVE_KEY,null);
@@ -2384,6 +2424,10 @@ function loadGameInner(d){
  for(let i=0;i<(d.pop||0);i++){ const b=buildings.length?pickR(buildings):null; spawnVillager({near:b?homeDoor(b,2):S.center}); }
  if(S.flags.king) $('bDarbar').classList.remove('hidden'); if(S.unlocked.length) $('bBuild').classList.remove('hidden');
  if(S.flags.axe&&wreck.userData.bag) wreck.userData.bag.visible=false;
+ S.fogCells=Array.isArray(d.fog)?d.fog.filter(n=>isFinite(n)&&n>=0&&n<FOG_N*FOG_N):[];
+ FOG_SET.clear(); for(const k of S.fogCells) FOG_SET.add(k);
+ for(const c of CITIES) if(c.conquered||S.conquered.includes(c.id)) FOG_SET.add(fogKey(c.x,c.z)); // fatah sheher hamesha naqshe par
+ S.fogCells=[...FOG_SET];
  S.mission=isFinite(d.mission)?Math.max(0,Math.floor(d.mission)):0; S.axeOut=d.axeOut!==false; S.gateCamp=d.gateCamp||null;
  if(d.gk0!=null) S.gk0=d.gk0; S.claimed=d.claimed||{};
  kingdomLoad(d.k);
@@ -2861,44 +2905,47 @@ function updateUnits(dt){ UNIT_GRID.clear();
 
 // ---------- enemy cities ----------
 const CITIES=[
- {id:'kalapur',name:{ur:'Kalapur',en:'Kalapur'},x:-268,z:-34,r:19,def:5,hp:7,dmg:1.2,col:0x6a1a1a,leader:{ur:'Daku Kala Khan',en:'Bandit Kala Khan'},lhp:16,gold:150,pop:10,trib:4,walls:'wood',houses:4},
- {id:'sangarh',name:{ur:'Sangarh',en:'Sangarh'},x:148,z:-258,r:22,def:9,hp:8,dmg:1.35,col:0x7a3a10,leader:{ur:'Sardar Shamsher Beg',en:'Chief Shamsher Beg'},lhp:20,gold:250,pop:16,trib:6,walls:'wood',houses:6},
- {id:'raigarh',name:{ur:'Raigarh',en:'Raigarh'},x:132,z:262,r:24,def:13,hp:9,dmg:1.45,col:0x3a1a5a,leader:{ur:'Raja Ghazanfar',en:'Raja Ghazanfar'},lhp:26,gold:400,pop:22,trib:8,walls:'stone',houses:7},
- {id:'zehrabad',name:{ur:'Zehrabad',en:'Zehrabad'},x:278,z:-118,r:26,def:17,hp:10,dmg:1.6,col:0x1a1a1a,leader:{ur:'Daku Sultan Jabbar',en:'Bandit Sultan Jabbar'},lhp:48,ldmg:3,gold:800,pop:30,trib:12,walls:'stone',houses:8,boss:true},
- {id:'noorabad',name:{ur:'Noorabad',en:'Noorabad'},x:-520,z:245,r:24,def:15,hp:10,dmg:1.55,col:0x1a4a6a,leader:{ur:'Sardar Nooruddin',en:'Chief Nooruddin'},lhp:34,ldmg:2.2,gold:650,pop:26,trib:10,walls:'stone',houses:7},
- {id:'chamanpur',name:{ur:'Chamanpur',en:'Chamanpur'},x:435,z:440,r:25,def:17,hp:11,dmg:1.65,col:0x1f6e3a,leader:{ur:'Raja Chaman Lal',en:'Raja Chaman Lal'},lhp:40,ldmg:2.4,gold:750,pop:28,trib:11,walls:'stone',houses:8},
- {id:'kohsar',name:{ur:'Kohsar',en:'Kohsar'},x:565,z:-305,r:26,def:19,hp:11,dmg:1.75,col:0x4a4a52,leader:{ur:'Sardar Kohi Khan',en:'Chief Kohi Khan'},lhp:46,ldmg:2.6,gold:900,pop:30,trib:13,walls:'stone',houses:8},
- {id:'daryanagar',name:{ur:'Daryanagar',en:'Daryanagar'},x:-465,z:-465,r:25,def:18,hp:11,dmg:1.7,col:0x0e3a5a,leader:{ur:'Daku Darya Singh',en:'Bandit Darya Singh'},lhp:44,ldmg:2.5,gold:850,pop:29,trib:12,walls:'stone',houses:8},
- {id:'gulshanabad',name:{ur:'Gulshanabad',en:'Gulshanabad'},x:125,z:595,r:24,def:16,hp:10,dmg:1.6,col:0x7a1a4a,leader:{ur:'Begum Gulshan',en:'Begum Gulshan'},lhp:38,ldmg:2.3,gold:700,pop:27,trib:11,walls:'stone',houses:7},
- {id:'sarhadpur',name:{ur:'Sarhadpur',en:'Sarhadpur'},x:-625,z:-70,r:26,def:20,hp:12,dmg:1.8,col:0x5a2a0e,leader:{ur:'Sardar Sarhadi',en:'Chief Sarhadi'},lhp:52,ldmg:2.8,gold:1000,pop:32,trib:14,walls:'stone',houses:9},
- {id:'baharabad',name:{ur:'Baharabad',en:'Baharabad'},x:625,z:125,r:25,def:18,hp:11,dmg:1.7,col:0x2a6a2a,leader:{ur:'Raja Bahar Singh',en:'Raja Bahar Singh'},lhp:44,ldmg:2.5,gold:850,pop:29,trib:12,walls:'stone',houses:8},
- {id:'mehtabgarh',name:{ur:'Mehtab Garh',en:'Mehtab Garh'},x:-145,z:-605,r:27,def:22,hp:12,dmg:1.9,col:0x10101e,leader:{ur:'Shahzada Mehtab',en:'Prince Mehtab'},lhp:60,ldmg:3.2,gold:1200,pop:34,trib:16,walls:'stone',houses:9,boss:true},
- // v28: 24 modern sheher — Waqas ke sheher se bare, unchi imaaratein, hazaron ki foj (instanced formation)
- {id:'shahjahanabad',name:{ur:'Shahjahanabad',en:'Shahjahanabad'},x:166,z:915,r:62,def:28,hp:14,dmg:2.0,col:0x7a1a2a,leader:{ur:'Sardar Shahjahan',en:'Chief Shahjahan'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:1500},
- {id:'noorjahan',name:{ur:'Noor Jahan Nagar',en:'Noor Jahan Nagar'},x:877,z:607,r:64,def:29,hp:14,dmg:2.0,col:0x8a5a10,leader:{ur:'Begum Noor Jahan',en:'Begum Noor Jahan'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:1600},
- {id:'sitaraabad',name:{ur:'Sitaraabad',en:'Sitaraabad'},x:1007,z:-183,r:66,def:30,hp:15,dmg:2.1,col:0x1a3a7a,leader:{ur:'Raja Sitara Singh',en:'Raja Sitara Singh'},lhp:88,ldmg:3.6,gold:1800,pop:64,trib:24,walls:'stone',houses:9,modern:true,army:1700},
- {id:'chandnagar',name:{ur:'Chand Nagar',en:'Chand Nagar'},x:558,z:-807,r:62,def:28,hp:14,dmg:2.0,col:0x3a3a6a,leader:{ur:'Sardar Chand Khan',en:'Chief Chand Khan'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:1500},
- {id:'surajpur',name:{ur:'Surajpur',en:'Surajpur'},x:-168,z:-923,r:64,def:29,hp:14,dmg:2.0,col:0xa85a10,leader:{ur:'Raja Suraj Mal',en:'Raja Suraj Mal'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:1600},
- {id:'badshahpur',name:{ur:'Badshahpur',en:'Badshahpur'},x:-884,z:-612,r:66,def:30,hp:15,dmg:2.1,col:0x5a1a5a,leader:{ur:'Badshah Quli Khan',en:'Badshah Quli Khan'},lhp:88,ldmg:3.6,gold:1800,pop:64,trib:24,walls:'stone',houses:9,modern:true,army:1700},
- {id:'tajabad',name:{ur:'Tajabad',en:'Tajabad'},x:-1015,z:185,r:62,def:28,hp:14,dmg:2.0,col:0x1a6a6a,leader:{ur:'Sardar Tajuddin',en:'Chief Tajuddin'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:1500},
- {id:'mughalpura',name:{ur:'Mughalpura',en:'Mughalpura'},x:-563,z:813,r:64,def:29,hp:14,dmg:2.0,col:0x6a2a10,leader:{ur:'Mirza Mughal Beg',en:'Mirza Mughal Beg'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:1600},
- {id:'sikandarpur',name:{ur:'Sikandarpur',en:'Sikandarpur'},x:802,z:1251,r:72,def:34,hp:16,dmg:2.3,col:0x2a2a2a,leader:{ur:'Sikandar-e-Azam II',en:'Sikandar the Great II'},lhp:110,ldmg:4.0,gold:2600,pop:80,trib:32,walls:'stone',houses:10,modern:true,army:2200,boss:true},
- {id:'fatehnagar',name:{ur:'Fateh Nagar',en:'Fateh Nagar'},x:1585,z:347,r:70,def:33,hp:16,dmg:2.2,col:0x1a5a2a,leader:{ur:'Sardar Fateh Khan',en:'Chief Fateh Khan'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
- {id:'azadpur',name:{ur:'Azadpur',en:'Azadpur'},x:1330,z:-853,r:70,def:33,hp:16,dmg:2.2,col:0x0e4a3a,leader:{ur:'Raja Azad Singh',en:'Raja Azad Singh'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
- {id:'iqbalnagar',name:{ur:'Iqbal Nagar',en:'Iqbal Nagar'},x:329,z:-1501,r:68,def:32,hp:15,dmg:2.2,col:0x14406a,leader:{ur:'Sardar Iqbal Shah',en:'Chief Iqbal Shah'},lhp:100,ldmg:3.8,gold:2400,pop:76,trib:30,walls:'stone',houses:10,modern:true,army:2000},
- {id:'jinnahabad',name:{ur:'Jinnahabad',en:'Jinnahabad'},x:-806,z:-1258,r:72,def:34,hp:16,dmg:2.3,col:0x0a3a2a,leader:{ur:'Qaid Jinnah Khan',en:'Qaid Jinnah Khan'},lhp:110,ldmg:4.0,gold:2600,pop:80,trib:32,walls:'stone',houses:10,modern:true,army:2200,boss:true},
- {id:'liaqatpur',name:{ur:'Liaqatpur',en:'Liaqatpur'},x:-1593,z:-349,r:70,def:33,hp:16,dmg:2.2,col:0x4a2a6a,leader:{ur:'Nawab Liaqat Ali',en:'Nawab Liaqat Ali'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
- {id:'sultanabad',name:{ur:'Sultanabad',en:'Sultanabad'},x:-1337,z:857,r:70,def:33,hp:16,dmg:2.2,col:0x7a3a0e,leader:{ur:'Sultan Mahmud II',en:'Sultan Mahmud II'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
- {id:'akbarpur',name:{ur:'Akbarpur',en:'Akbarpur'},x:-330,z:1509,r:68,def:32,hp:15,dmg:2.2,col:0x8a1a1a,leader:{ur:'Shahenshah Akbar II',en:'Emperor Akbar II'},lhp:100,ldmg:3.8,gold:2400,pop:76,trib:30,walls:'stone',houses:10,modern:true,army:2000},
- {id:'jahangirabad',name:{ur:'Jahangirabad',en:'Jahangirabad'},x:1738,z:1217,r:82,def:40,hp:18,dmg:2.6,col:0x10101e,leader:{ur:'Shahenshah Jahangir',en:'Emperor Jahangir'},lhp:150,ldmg:4.6,gold:4200,pop:110,trib:45,walls:'stone',houses:12,modern:true,army:3000,boss:true},
- {id:'aurangabad',name:{ur:'Aurangabad',en:'Aurangabad'},x:2225,z:-392,r:84,def:42,hp:18,dmg:2.7,col:0x1a1a1a,leader:{ur:'Alamgir Aurangzeb',en:'Alamgir Aurangzeb'},lhp:160,ldmg:4.8,gold:4500,pop:115,trib:48,walls:'stone',houses:12,modern:true,army:3200,boss:true},
- {id:'babarpur',name:{ur:'Babarpur',en:'Babarpur'},x:1271,z:-1815,r:80,def:39,hp:17,dmg:2.5,col:0x2a4a1a,leader:{ur:'Zahiruddin Babar II',en:'Zahiruddin Babar II'},lhp:145,ldmg:4.5,gold:4000,pop:105,trib:43,walls:'stone',houses:12,modern:true,army:2900,boss:true},
- {id:'humayunnagar',name:{ur:'Humayun Nagar',en:'Humayun Nagar'},x:-377,z:-2140,r:78,def:38,hp:17,dmg:2.5,col:0x3a2a5a,leader:{ur:'Shahenshah Humayun',en:'Emperor Humayun'},lhp:140,ldmg:4.4,gold:3900,pop:102,trib:42,walls:'stone',houses:12,modern:true,army:2800},
- {id:'shershahabad',name:{ur:'Sher Shahabad',en:'Sher Shahabad'},x:-1745,z:-1222,r:80,def:39,hp:17,dmg:2.5,col:0x5a3a10,leader:{ur:'Sher Shah Suri II',en:'Sher Shah Suri II'},lhp:145,ldmg:4.5,gold:4000,pop:105,trib:43,walls:'stone',houses:12,modern:true,army:2900,boss:true},
- {id:'tipupur',name:{ur:'Tipu Sultanpur',en:'Tipu Sultanpur'},x:-2233,z:394,r:84,def:42,hp:18,dmg:2.7,col:0x0e2a4a,leader:{ur:'Tipu Sultan II',en:'Tipu Sultan II'},lhp:160,ldmg:4.8,gold:4500,pop:115,trib:48,walls:'stone',houses:12,modern:true,army:3200,boss:true},
- {id:'haiderabad',name:{ur:'Haiderabad',en:'Haiderabad'},x:-1276,z:1822,r:78,def:38,hp:17,dmg:2.5,col:0x6a1a3a,leader:{ur:'Nawab Haider Ali',en:'Nawab Haider Ali'},lhp:140,ldmg:4.4,gold:3900,pop:102,trib:42,walls:'stone',houses:12,modern:true,army:2800},
- {id:'nizamnagar',name:{ur:'Nizam Nagar',en:'Nizam Nagar'},x:379,z:2148,r:80,def:39,hp:17,dmg:2.5,col:0x8a6a10,leader:{ur:'Nizam-ul-Mulk II',en:'Nizam-ul-Mulk II'},lhp:145,ldmg:4.5,gold:4000,pop:105,trib:43,walls:'stone',houses:12,modern:true,army:2900,boss:true},
+ {id:'kalapur',name:{ur:'Kalapur',en:'Kalapur'},x:-268,z:-34,r:19,def:5,hp:7,dmg:1.2,col:0x6a1a1a,leader:{ur:'Daku Kala Khan',en:'Bandit Kala Khan'},lhp:16,gold:150,pop:10,trib:4,walls:'wood',houses:4,army:2300},
+ {id:'sangarh',name:{ur:'Sangarh',en:'Sangarh'},x:148,z:-258,r:22,def:9,hp:8,dmg:1.35,col:0x7a3a10,leader:{ur:'Sardar Shamsher Beg',en:'Chief Shamsher Beg'},lhp:20,gold:250,pop:16,trib:6,walls:'wood',houses:6,army:2540},
+ {id:'raigarh',name:{ur:'Raigarh',en:'Raigarh'},x:132,z:262,r:24,def:13,hp:9,dmg:1.45,col:0x3a1a5a,leader:{ur:'Raja Ghazanfar',en:'Raja Ghazanfar'},lhp:26,gold:400,pop:22,trib:8,walls:'stone',houses:7,army:2780},
+ {id:'zehrabad',name:{ur:'Zehrabad',en:'Zehrabad'},x:278,z:-118,r:26,def:17,hp:10,dmg:1.6,col:0x1a1a1a,leader:{ur:'Daku Sultan Jabbar',en:'Bandit Sultan Jabbar'},lhp:48,ldmg:3,gold:800,pop:30,trib:12,walls:'stone',houses:8,boss:true,army:3020},
+ {id:'noorabad',name:{ur:'Noorabad',en:'Noorabad'},x:-520,z:245,r:24,def:15,hp:10,dmg:1.55,col:0x1a4a6a,leader:{ur:'Sardar Nooruddin',en:'Chief Nooruddin'},lhp:34,ldmg:2.2,gold:650,pop:26,trib:10,walls:'stone',houses:7,army:2900},
+ {id:'chamanpur',name:{ur:'Chamanpur',en:'Chamanpur'},x:435,z:440,r:25,def:17,hp:11,dmg:1.65,col:0x1f6e3a,leader:{ur:'Raja Chaman Lal',en:'Raja Chaman Lal'},lhp:40,ldmg:2.4,gold:750,pop:28,trib:11,walls:'stone',houses:8,army:3020},
+ {id:'kohsar',name:{ur:'Kohsar',en:'Kohsar'},x:565,z:-305,r:26,def:19,hp:11,dmg:1.75,col:0x4a4a52,leader:{ur:'Sardar Kohi Khan',en:'Chief Kohi Khan'},lhp:46,ldmg:2.6,gold:900,pop:30,trib:13,walls:'stone',houses:8,army:3140},
+ {id:'daryanagar',name:{ur:'Daryanagar',en:'Daryanagar'},x:-465,z:-465,r:25,def:18,hp:11,dmg:1.7,col:0x0e3a5a,leader:{ur:'Daku Darya Singh',en:'Bandit Darya Singh'},lhp:44,ldmg:2.5,gold:850,pop:29,trib:12,walls:'stone',houses:8,army:3080},
+ {id:'gulshanabad',name:{ur:'Gulshanabad',en:'Gulshanabad'},x:125,z:595,r:24,def:16,hp:10,dmg:1.6,col:0x7a1a4a,leader:{ur:'Begum Gulshan',en:'Begum Gulshan'},lhp:38,ldmg:2.3,gold:700,pop:27,trib:11,walls:'stone',houses:7,army:2960},
+ {id:'sarhadpur',name:{ur:'Sarhadpur',en:'Sarhadpur'},x:-625,z:-70,r:26,def:20,hp:12,dmg:1.8,col:0x5a2a0e,leader:{ur:'Sardar Sarhadi',en:'Chief Sarhadi'},lhp:52,ldmg:2.8,gold:1000,pop:32,trib:14,walls:'stone',houses:9,army:3200},
+ {id:'baharabad',name:{ur:'Baharabad',en:'Baharabad'},x:625,z:125,r:25,def:18,hp:11,dmg:1.7,col:0x2a6a2a,leader:{ur:'Raja Bahar Singh',en:'Raja Bahar Singh'},lhp:44,ldmg:2.5,gold:850,pop:29,trib:12,walls:'stone',houses:8,army:3080},
+ {id:'mehtabgarh',name:{ur:'Mehtab Garh',en:'Mehtab Garh'},x:-145,z:-605,r:27,def:22,hp:12,dmg:1.9,col:0x10101e,leader:{ur:'Shahzada Mehtab',en:'Prince Mehtab'},lhp:60,ldmg:3.2,gold:1200,pop:34,trib:16,walls:'stone',houses:9,boss:true,army:3320},
+ // v29: 24 modern sheher 3 halqon mein — pehla halqa capital se ~7.8km, aakhri mega-sheher capital se bhi bare, hazaron ki foj
+ {id:'shahjahanabad',name:{ur:'Shahjahanabad',en:'Shahjahanabad'},x:248,z:1364,r:62,def:28,hp:14,dmg:2.0,col:0x7a1a2a,leader:{ur:'Sardar Shahjahan',en:'Chief Shahjahan'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'noorjahan',name:{ur:'Noor Jahan Nagar',en:'Noor Jahan Nagar'},x:1139,z:789,r:64,def:29,hp:14,dmg:2.0,col:0x8a5a10,leader:{ur:'Begum Noor Jahan',en:'Begum Noor Jahan'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'sitaraabad',name:{ur:'Sitaraabad',en:'Sitaraabad'},x:1377,z:-251,r:66,def:30,hp:15,dmg:2.1,col:0x1a3a7a,leader:{ur:'Raja Sitara Singh',en:'Raja Sitara Singh'},lhp:88,ldmg:3.6,gold:1800,pop:64,trib:24,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'chandnagar',name:{ur:'Chand Nagar',en:'Chand Nagar'},x:804,z:-1163,r:62,def:28,hp:14,dmg:2.0,col:0x3a3a6a,leader:{ur:'Sardar Chand Khan',en:'Chief Chand Khan'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'surajpur',name:{ur:'Surajpur',en:'Surajpur'},x:-251,z:-1377,r:64,def:29,hp:14,dmg:2.0,col:0xa85a10,leader:{ur:'Raja Suraj Mal',en:'Raja Suraj Mal'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'badshahpur',name:{ur:'Badshahpur',en:'Badshahpur'},x:-1151,z:-797,r:66,def:30,hp:15,dmg:2.1,col:0x5a1a5a,leader:{ur:'Badshah Quli Khan',en:'Badshah Quli Khan'},lhp:88,ldmg:3.6,gold:1800,pop:64,trib:24,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'tajabad',name:{ur:'Tajabad',en:'Tajabad'},x:-1391,z:253,r:62,def:28,hp:14,dmg:2.0,col:0x1a6a6a,leader:{ur:'Sardar Tajuddin',en:'Chief Tajuddin'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'mughalpura',name:{ur:'Mughalpura',en:'Mughalpura'},x:-789,z:1139,r:64,def:29,hp:14,dmg:2.0,col:0x6a2a10,leader:{ur:'Mirza Mughal Beg',en:'Mirza Mughal Beg'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:2300},
+ {id:'sikandarpur',name:{ur:'Sikandarpur',en:'Sikandarpur'},x:1226,z:1913,r:72,def:34,hp:16,dmg:2.3,col:0x2a2a2a,leader:{ur:'Sikandar-e-Azam II',en:'Sikandar the Great II'},lhp:110,ldmg:4.0,gold:2600,pop:80,trib:32,walls:'stone',houses:10,modern:true,army:2900,boss:true},
+ {id:'fatehnagar',name:{ur:'Fateh Nagar',en:'Fateh Nagar'},x:2220,z:486,r:70,def:33,hp:16,dmg:2.2,col:0x1a5a2a,leader:{ur:'Sardar Fateh Khan',en:'Chief Fateh Khan'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2900},
+ {id:'azadpur',name:{ur:'Azadpur',en:'Azadpur'},x:1875,z:-1203,r:70,def:33,hp:16,dmg:2.2,col:0x0e4a3a,leader:{ur:'Raja Azad Singh',en:'Raja Azad Singh'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2900},
+ {id:'iqbalnagar',name:{ur:'Iqbal Nagar',en:'Iqbal Nagar'},x:482,z:-2198,r:68,def:32,hp:15,dmg:2.2,col:0x14406a,leader:{ur:'Sardar Iqbal Shah',en:'Chief Iqbal Shah'},lhp:100,ldmg:3.8,gold:2400,pop:76,trib:30,walls:'stone',houses:10,modern:true,army:2900},
+ {id:'jinnahabad',name:{ur:'Jinnahabad',en:'Jinnahabad'},x:-1202,z:-1875,r:72,def:34,hp:16,dmg:2.3,col:0x0a3a2a,leader:{ur:'Qaid Jinnah Khan',en:'Qaid Jinnah Khan'},lhp:110,ldmg:4.0,gold:2600,pop:80,trib:32,walls:'stone',houses:10,modern:true,army:2900,boss:true},
+ {id:'liaqatpur',name:{ur:'Liaqatpur',en:'Liaqatpur'},x:-2176,z:-476,r:70,def:33,hp:16,dmg:2.2,col:0x4a2a6a,leader:{ur:'Nawab Liaqat Ali',en:'Nawab Liaqat Ali'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2900},
+ {id:'sultanabad',name:{ur:'Sultanabad',en:'Sultanabad'},x:-1894,z:1214,r:70,def:33,hp:16,dmg:2.2,col:0x7a3a0e,leader:{ur:'Sultan Mahmud II',en:'Sultan Mahmud II'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2900},
+ {id:'akbarpur',name:{ur:'Akbarpur',en:'Akbarpur'},x:-485,z:2220,r:68,def:32,hp:15,dmg:2.2,col:0x8a1a1a,leader:{ur:'Shahenshah Akbar II',en:'Emperor Akbar II'},lhp:100,ldmg:3.8,gold:2400,pop:76,trib:30,walls:'stone',houses:10,modern:true,army:2900},
+ {id:'jahangirabad',name:{ur:'Jahangirabad',en:'Jahangirabad'},x:2318,z:1623,r:97,def:40,hp:18,dmg:2.6,col:0x10101e,leader:{ur:'Shahenshah Jahangir',en:'Emperor Jahangir'},lhp:150,ldmg:4.6,gold:5100,pop:145,trib:57,walls:'stone',houses:12,modern:true,army:4400,boss:true},
+ {id:'aurangabad',name:{ur:'Aurangabad',en:'Aurangabad'},x:2787,z:-491,r:99,def:42,hp:18,dmg:2.7,col:0x1a1a1a,leader:{ur:'Alamgir Aurangzeb',en:'Alamgir Aurangzeb'},lhp:160,ldmg:4.8,gold:5400,pop:150,trib:60,walls:'stone',houses:12,modern:true,army:4600,boss:true},
+ {id:'babarpur',name:{ur:'Babarpur',en:'Babarpur'},x:1640,z:-2341,r:95,def:39,hp:17,dmg:2.5,col:0x2a4a1a,leader:{ur:'Zahiruddin Babar II',en:'Zahiruddin Babar II'},lhp:145,ldmg:4.5,gold:4900,pop:140,trib:55,walls:'stone',houses:12,modern:true,army:4200,boss:true},
+ {id:'humayunnagar',name:{ur:'Humayun Nagar',en:'Humayun Nagar'},x:-486,z:-2759,r:93,def:38,hp:17,dmg:2.5,col:0x3a2a5a,leader:{ur:'Shahenshah Humayun',en:'Emperor Humayun'},lhp:140,ldmg:4.4,gold:4800,pop:137,trib:54,walls:'stone',houses:12,modern:true,army:4100},
+ {id:'shershahabad',name:{ur:'Sher Shahabad',en:'Sher Shahabad'},x:-2341,z:-1640,r:95,def:39,hp:17,dmg:2.5,col:0x5a3a10,leader:{ur:'Sher Shah Suri II',en:'Sher Shah Suri II'},lhp:145,ldmg:4.5,gold:4900,pop:140,trib:55,walls:'stone',houses:12,modern:true,army:4200,boss:true},
+ {id:'tipupur',name:{ur:'Tipu Sultanpur',en:'Tipu Sultanpur'},x:-2815,z:496,r:99,def:42,hp:18,dmg:2.7,col:0x0e2a4a,leader:{ur:'Tipu Sultan II',en:'Tipu Sultan II'},lhp:160,ldmg:4.8,gold:5400,pop:150,trib:60,walls:'stone',houses:12,modern:true,army:4600,boss:true},
+ {id:'haiderabad',name:{ur:'Haiderabad',en:'Haiderabad'},x:-1607,z:2295,r:93,def:38,hp:17,dmg:2.5,col:0x6a1a3a,leader:{ur:'Nawab Haider Ali',en:'Nawab Haider Ali'},lhp:140,ldmg:4.4,gold:4800,pop:137,trib:54,walls:'stone',houses:12,modern:true,army:4100},
+ {id:'nizamnagar',name:{ur:'Nizam Nagar',en:'Nizam Nagar'},x:492,z:2787,r:95,def:39,hp:17,dmg:2.5,col:0x8a6a10,leader:{ur:'Nizam-ul-Mulk II',en:'Nizam-ul-Mulk II'},lhp:145,ldmg:4.5,gold:4900,pop:140,trib:55,walls:'stone',houses:12,modern:true,army:4200,boss:true},
 ];
+// har sheher ka ilaqa + maeeshat (economy): fatah par lagaan isi se aata hai
+const ECO=[{ur:'Zarkhez Zameen',en:'Fertile Land'},{ur:'Lakdi ki Tijarat',en:'Timber Trade'},{ur:'Sona aur Tel',en:'Gold & Oil'},{ur:'Kaan-kuni',en:'Mining'},{ur:'Namak aur Oon',en:'Salt & Wool'},{ur:'Anaaj ki Mandi',en:'Grain Market'},{ur:'Machli aur Chawal',en:'Fish & Rice'}];
+for(const c of CITIES){ c.biome=biomeAt(c.x,c.z); c.eco=ECO[c.biome]; }
 function makeFort(c){ const g=new THREE.Group(),S2=c.boss?9:7,H=c.boss?6:5,st=TM('stone',0xb8b0a4);
  g.add(box(S2,H,S2,st,0,H/2,0)); for(let x=-S2/2+0.4;x<=S2/2-0.39;x+=0.9) for(const z of [S2/2-0.2,-S2/2+0.2]){ g.add(box(0.45,0.55,0.45,st,x,H+0.27,z)); g.add(box(0.45,0.55,0.45,st,z,H+0.27,x)); }
  for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]){ g.add(cyl(1.0,1.15,H+2.2,10,st,x*S2/2,(H+2.2)/2,z*S2/2)); g.add(mk(new THREE.ConeGeometry(1.25,1.6,10),TM('roof',0x8a6a60),x*S2/2,H+3.0,z*S2/2)); }
@@ -2930,14 +2977,21 @@ function ninjaGeo(){ if(_ninjaGeo) return _ninjaGeo;
   part(0.05,0.9,0.05,0.38,1.25,0.1,0x8a8f96),
  ]);
  _ninjaMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.9});
+ _ninjaMat.onBeforeCompile=sh=>{ sh.uniforms.uTime=U.time; sh.vertexShader='uniform float uTime;\n'+sh.vertexShader.replace('#include <begin_vertex>',`#include <begin_vertex>
+  #ifdef USE_INSTANCING
+  float ph=instanceMatrix[3][0]*1.7+instanceMatrix[3][2]*2.3;
+  transformed.x+=sin(uTime*2.1+ph)*0.035*step(0.7,position.y);
+  transformed.y+=abs(sin(uTime*2.6+ph))*0.03*step(0.7,position.y);
+  #endif`); };
+ _ninjaMat.customProgramCacheKey=()=>'crowdsway';
  return _ninjaGeo; }
-function armyFormation(c,g,cx,cz,cols,rows,face){ const n=cols*rows;
+function armyFormation(c,g,cx,cz,cols,rows,face,yBase=0.24,sp=1.15,spR=1.25){ const n=cols*rows;
  const im=new THREE.InstancedMesh(ninjaGeo(),_ninjaMat,n);
  const m4=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,face,0)),v=new THREE.Vector3(),sc=new THREE.Vector3(1,1,1);
  const fx=Math.sin(face),fz=Math.cos(face),rx=fz,rz=-fx; let i=0;
  for(let r=0;r<rows;r++) for(let col=0;col<cols;col++){
-  const a=(col-(cols-1)/2)*1.15,b=(r-(rows-1)/2)*1.25;
-  v.set(cx+rx*a-fx*b,0.24,cz+rz*a-fz*b); m4.compose(v,q,sc); im.setMatrixAt(i++,m4); }
+  const a=(col-(cols-1)/2)*sp,b=(r-(rows-1)/2)*spR;
+  v.set(cx+rx*a-fx*b,yBase,cz+rz*a-fz*b); m4.compose(v,q,sc); im.setMatrixAt(i++,m4); }
  im.instanceMatrix.needsUpdate=true; im.castShadow=false; im.receiveShadow=true; im.frustumCulled=false;
  g.add(im); return im; }
 function buildModernCity(c,g,R){
@@ -2999,14 +3053,23 @@ function buildModernCity(c,g,R){
  g.add(box(15,2.2,2.0,wallMat,0,10.5,R));
  // parade ground: hazaron kaale ninja sipahi formation mein (instanced, halke)
  const ground=box(R*0.86,0.18,R*0.86,M(0x8a7a5c,{roughness:1}),R*0.45,0.14,R*0.45); g.add(ground);
- const cols=Math.min(56,Math.floor(R*0.8/1.15)), rows=Math.max(10,Math.round((c.army||1500)/cols));
- c.armyMesh=armyFormation(c,g,R*0.45,R*0.45,cols,rows,0);
+ const cols=Math.min(64,Math.floor(R*0.84/0.92)), rows=Math.max(10,Math.ceil((c.army||2200)/cols));
+ c.armyMesh=armyFormation(c,g,R*0.45,R*0.45,cols,rows,0,0.24,0.92,1.0);
  c.towers=[];
 }
+const CITY_LOD_MAT=new THREE.MeshBasicMaterial({color:0x33404f,transparent:true,opacity:0.5,fog:false,depthWrite:false});
+function addCityLOD(c){ const g=new THREE.Group(); g.position.set(c.x,c.y,c.z); g.rotation.y=c.rot; const R=c.r;
+ if(c.modern){ let sd=Math.abs(Math.round(c.x*3+c.z*7))+11; const sr=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
+  for(let i=0;i<9;i++){ const x=(sr()-0.5)*R*1.5,z=(sr()-0.5)*R*1.5,h=R*(0.45+sr()*0.65);
+   g.add(box(9+sr()*8,h,9+sr()*8,CITY_LOD_MAT,x,h/2,z)); }
+  g.add(cyl(3,5,R*0.95,8,CITY_LOD_MAT,-R*0.42,R*0.47,-R*0.42)); }
+ else { g.add(box(9,7,9,CITY_LOD_MAT,0,3.5,0)); for(let i=0;i<5;i++){ const a=i/5*6.28; g.add(box(5,4.5,5,CITY_LOD_MAT,Math.sin(a)*R*0.6,2.2,Math.cos(a)*R*0.6)); } }
+ mergeStatic(g); g.traverse(o=>{ o.castShadow=false; o.receiveShadow=false; o.renderOrder=1; });
+ g.visible=false; scene.add(g); c.lod=g; }
 function buildCity(c){ let s=0; for(const [sx,sz] of [[0,0],[0.6,0],[-0.6,0],[0,0.6],[0,-0.6]]) s+=baseHeight(c.x+sx*c.r,c.z+sz*c.r); c.y=Math.max(s/5,WATER_Y+1.2);
  FLAT.push({x:c.x,z:c.z,r:c.r+2,y:c.y}); applyFlatten(c.x,c.z,c.r+7); clearAround(c.x,c.z,c.r+3); adjustVeg(c.x,c.z,c.r+7);
  c.rot=Math.atan2(-c.x,-c.z); const g=new THREE.Group(); g.position.set(c.x,c.y,c.z); g.rotation.y=c.rot; scene.add(g); c.g=g; const R=c.r-1;
- if(c.modern){ buildModernCity(c,g,R); mergeStatic(g); c.alive=0; c.spawned=false; c.units=[]; return; }
+ if(c.modern){ buildModernCity(c,g,R); mergeStatic(g); addCityLOD(c); c.alive=0; c.spawned=false; c.units=[]; return; }
  const wl=c.walls==='wood'; const n=Math.floor(Math.PI*2*R/(wl?0.55:2.4));
  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; if(Math.abs(angDiff(a,0))<0.2) continue; const x=Math.sin(a)*R,z=Math.cos(a)*R;
   if(wl){ const h=rr(3.0,3.7); g.add(cyl(0.24,0.26,h,6,MAT.log,x,h/2,z)); g.add(mk(new THREE.ConeGeometry(0.24,0.5,6),MAT.log,x,h+0.25,z)); }
@@ -3020,9 +3083,14 @@ function buildCity(c){ let s=0; for(const [sx,sz] of [[0,0],[0.6,0],[-0.6,0],[0,
   const wx=c.x+x*Math.cos(c.rot)+z*Math.sin(c.rot),wz=c.z-x*Math.sin(c.rot)+z*Math.cos(c.rot); STATIC_COL.push(i%3===2?{x:wx,z:wz,c:2.15}:{x:wx,z:wz,rot:c.rot+a+Math.PI,b:[2.75,2.35]}); }
  for(const s2 of [-1,1]){ const x=s2*R*0.45,z=R*0.6; const t=makeTower(); t.position.set(x,0,z); t.rotation.y=Math.PI; g.add(t); c.towers.push({x:c.x+x*Math.cos(c.rot)+z*Math.sin(c.rot),z:c.z-x*Math.sin(c.rot)+z*Math.cos(c.rot),y:c.y,cd:rrR(0,2)}); STATIC_COL.push({x:c.towers[c.towers.length-1].x,z:c.towers[c.towers.length-1].z,rot:c.rot,b:[1.4,1.4]}); }
  const cf=makeCampfire(); cf.position.set(R*0.3,0,-R*0.2); g.add(cf); c.fire=cf;
- mergeStatic(g); c.alive=0; c.spawned=false; c.units=[]; }
-function spawnDefenders(c){ if(c.spawned||c.conquered) return; c.spawned=true; const placed=[];
- for(let i=0;i<c.def;i++){ let px=c.x,pz=c.z; for(let t=0;t<24;t++){ const a=rrR(0,6.28),r=rrR(c.camp?3.6:7.2,c.r*0.66); px=c.x+Math.sin(a)*r; pz=c.z+Math.cos(a)*r;
+ // darwaze ke bahar parade ground: hazaron sipahi instanced formation mein
+ { const cols=42,rows=Math.max(8,Math.ceil((c.army||2200)/cols)),gz=R+34;
+   const wx=c.x+gz*Math.sin(c.rot),wz=c.z+gz*Math.cos(c.rot),gy=heightAt(wx,wz)-c.y;
+   g.add(box(cols*1.0+5,0.18,rows*1.1+5,M(0x8a7a5c,{roughness:1}),0,gy-0.04,gz));
+   c.armyMesh=armyFormation(c,g,0,gz,cols,rows,0,gy+0.1,1.0,1.1); }
+ mergeStatic(g); addCityLOD(c); c.alive=0; c.spawned=false; c.units=[]; }
+function spawnDefenders(c){ if(c.spawned||c.conquered) return; c.spawned=true; const placed=[]; const nDef=Math.min(c.def,18); // asal larne walay 18 tak, baaki hazaron instanced crowd
+ for(let i=0;i<nDef;i++){ let px=c.x,pz=c.z; for(let t=0;t<24;t++){ const a=rrR(0,6.28),r=rrR(c.camp?3.6:7.2,c.r*0.66); px=c.x+Math.sin(a)*r; pz=c.z+Math.cos(a)*r;
    if(placed.every(q=>Math.hypot(q[0]-px,q[1]-pz)>1.6)&&!blockedAt(px,pz,0.7)) break; } placed.push([px,pz]);
   const u=new Unit('enemy','defender',px,pz,{look:c.modern?{skin:pickR(SKINS),shirt:0x14141c,pants:0x0c0c10,shoes:0x080808,boots:true,outfit:'jacket',ninja:true,ninjaBand:c.col,hairStyle:'none',hairCol:0x101014,scale:rrR(1.05,1.12)}:BANDIT_LOOK(),hp:c.hp,dmg:c.dmg,city:c,shield:i%2?c.col:null,weapon:i%3===0?'spear':'sword'}); units.push(u); c.units.push(u); }
  const ln=c.leader?c.leader.ur:''; const leaderLook=ln.includes('Jabbar')?CHAR_LOOK.jabbar:ln.includes('Zulfiqar')?CHAR_LOOK.zulfiqar:ln==='Shahzada Haris'?CHAR_LOOK.haris:(ln.includes('Jafar')&&!ln.includes('ka '))?CHAR_LOOK.jafar:(ln.includes('Timur')&&!ln.includes('ka '))?CHAR_LOOK.timur:Object.assign(BANDIT_LOOK(0xa01a1a),{shirt:0x141414,scale:c.boss?1.16:1.08,beard:0x141414,mustache:true});
@@ -3033,11 +3101,11 @@ function spawnCityFolk(c){ if(c.folk) return; c.folk=[]; for(let i=0;i<5;i++){ c
 const _vPick=Villager.prototype.pickTarget; Villager.prototype.pickTarget=function(){ if(this.cityHome){ const c=this.cityHome,a=rrR(0,6.28),r=rrR(3,c.r*0.6); return {x:c.x+Math.sin(a)*r,z:c.z+Math.cos(a)*r}; } return _vPick.call(this); };
 let cityT=0,warnedCity=null;
 function updateCities(dt){ cityT-=dt; const tick=cityT<=0; if(tick) cityT=0.5;
- for(const c of CITIES){ const d=pd(c); if(c.g) c.g.visible=d<scene.fog.far*1.12+c.r; if(c.board) c.board.visible=d<scene.fog.far*1.12+c.r; if(c.conquered) continue;
+ for(const c of CITIES){ const d=pd(c),full=d<scene.fog.far*1.12+c.r; if(c.g) c.g.visible=full; if(c.board) c.board.visible=full; if(c.lod) c.lod.visible=!full&&d<1150; if(c.conquered) continue;
   if(tick&&d<(c.modern?260:170)) spawnDefenders(c);
   if(tick&&c.spawned){ c.alive=c.units.filter(u=>!u.dead).length; if(c.alive===0) conquer(c);
    else if(c.alive!==c.lastA){ c.lastA=c.alive; c.stallT=0; }
-   else if(c.alive<=Math.max(2,Math.ceil((c.def||10)*0.15))){ const R=c.r+24,near=d<R||units.some(u=>u.team==='ally'&&!u.dead&&Math.hypot(u.pos.x-c.x,u.pos.z-c.z)<R); c.stallT=near?(c.stallT||0)+0.5:0;
+   else if(c.alive<=Math.max(2,Math.ceil(Math.min(c.def||10,18)*0.15))){ const R=c.r+24,near=d<R||units.some(u=>u.team==='ally'&&!u.dead&&Math.hypot(u.pos.x-c.x,u.pos.z-c.z)<R); c.stallT=near?(c.stallT||0)+0.5:0;
     if(c.stallT>=18){ for(const u of c.units) if(!u.dead) u.dead=0.001; c.alive=0; toast('🏳️ '+T({ur:'Aakhri muhafiz bhi gir gaye — ilaqa fatah!',en:'The last defenders have fallen — the place is taken!'})); conquer(c); } } }
   if(d<c.r+14&&warnedCity!==c){ warnedCity=c; toast('⚔️ '+T(UI2.enterCity)+' — '+T(c.name)); }
   if(c.spawned&&c.alive>0&&(S.flags.war||c.provoked)) for(const t of c.towers){ t.cd-=dt; if(t.cd>0) continue; let best=null,bd=32*32; for(const f of [PT,...units.filter(u=>u.team==='ally'&&!u.dead)]){ if(f.dead) continue; const dd=(f.pos.x-t.x)**2+(f.pos.z-t.z)**2; if(dd<bd){ bd=dd; best=f; } }
@@ -3098,7 +3166,7 @@ function renderArmy(){ if(modalOpen!=='army') return; setText('pmTitle',T(UI2.ar
   <div class="sec">🎯</div><div class="taxrow"><button class="tbtn ${S.armyMode==='follow'?'on':''}" data-m="follow">🚶 ${T(UI2.follow)}</button><button class="tbtn ${S.armyMode==='guard'?'on':''}" data-m="guard">🛡️ ${T(UI2.guard)}</button></div>`;
  h+=`<div class="sec">🏰 ${T(UI2.cities)}</div>`;
  for(const c of CITIES){ const won=c.conquered,alive=c.spawned?c.units.filter(u=>!u.dead).length:c.def+1,d=Math.round(pd(c));
-  h+=`<div class="crow ${won?'won':''}"><div class="ci">${won?'🟢':c.boss?'💀':'🏴'}</div><div class="cn"><b>${T(c.name)}${c.modern?' 🏙️':''}</b><span>${won?T(UI2.conqueredT)+' · '+T(UI2.tribute)+' +'+c.trib+'🪙/10s':T(c.leader)+' · '+T(UI2.defenders)+': '+(c.army?c.army.toLocaleString()+' ⚔️':alive)}</span></div><div style="opacity:.75;font-size:13px">${(d*KM_M/1000).toFixed(1)} km</div></div>`; }
+  h+=`<div class="crow ${won?'won':''}"><div class="ci" style="color:#${(c.col||0x888888).toString(16).padStart(6,'0')}">${won?'🟢':c.boss?'💀':'🏴'}</div><div class="cn"><b>${T(c.name)}${c.modern?' 🏙️':''}</b><span>${won?T(UI2.conqueredT)+' · '+T(UI2.tribute)+' +'+c.trib+'🪙/10s':T(c.leader)+' · ⚔️ '+(c.army?c.army.toLocaleString():alive)}${c.eco?' · '+T(BIOME_NAME[c.biome])+' · '+T(c.eco):''}</span></div><div style="opacity:.75;font-size:13px">${(d*KM_M/1000).toFixed(1)} km</div></div>`; }
  h+=`<div class="hint">${T(UI2.armyHint)}</div>`;
  const body=$('pmBody'); body.innerHTML=h;
  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>recruit(+b.dataset.r));
@@ -3151,7 +3219,19 @@ function updateUnitLabels(){ const host=$('labels'); for(const u of units){ if(!
   if(!u.lbl){ u.lbl=document.createElement('div'); u.lbl.className='lbl'; u.lbl.innerHTML='<div class="nm" style="color:#ffb0a0"></div>'; host.appendChild(u.lbl); }
   _lv.set(u.pos.x,u.pos.y+2.2*u.h.g.scale.y,u.pos.z); const sc=project(_lv); if(!sc){ u.lbl.style.display='none'; continue; }
   u.lbl.style.display=''; u.lbl.style.left=clamp(sc.x,64,viewSize().w-64)+'px'; u.lbl.style.top=sc.y+'px'; setText(u.lbl.firstChild,'☠ '+T(u.name)+' · '+Math.max(1,Math.ceil(u.hp/u.maxHp*100))+'%'); } }
-function drawMinimapKingdom(ctx,toM,W){ drawMinimapRoads(ctx,toM,W); for(const c of CITIES){ const [x,y]=toM(c.x,c.z); if(x<-20||y<-20||x>W+20||y>W+20) continue; const s=Math.max(6,c.r*W/140); ctx.strokeStyle=c.conquered?'#5ad06a':'#ff5a4a'; ctx.lineWidth=2; ctx.beginPath(); ctx.arc(x,y,s,0,7); ctx.stroke(); }
+function drawMinimapKingdom(ctx,toM,W){ drawMinimapRoads(ctx,toM,W);
+ const line=(pts,col,wd)=>{ ctx.strokeStyle=col; ctx.lineWidth=wd; ctx.beginPath(); let pen=false;
+  for(const q of pts){ const [x,y]=toM(q.x,q.z); if(x<-30||y<-30||x>W+30||y>W+30){ pen=false; continue; }
+   if(pen) ctx.lineTo(x,y); else ctx.moveTo(x,y); pen=true; } ctx.stroke(); };
+ for(const tr of TRACKS) line(tr.pts,'rgba(232,224,200,0.8)',2.4);
+ for(const rp of RING_ROADS) line(rp,'rgba(255,214,120,0.9)',3);
+ for(const rl of RAIL_LINES) line(rl,'rgba(180,190,205,0.9)',1.6);
+ if(TRAIN&&TRAIN.g.visible){ const [x,y]=toM(TRAIN.cars[0].position.x,TRAIN.cars[0].position.z);
+  ctx.fillStyle='#7fe0a8'; ctx.fillRect(x-3,y-3,6,6); }
+ for(const c of CITIES){ const [x,y]=toM(c.x,c.z); if(x<-20||y<-20||x>W+20||y>W+20) continue; const s=Math.max(6,c.r*W/300);
+  ctx.strokeStyle=c.conquered?'#5ad06a':'#'+(c.col||0xff5a4a).toString(16).padStart(6,'0'); ctx.lineWidth=2.4;
+  ctx.beginPath(); ctx.arc(x,y,s,0,7); ctx.stroke();
+  ctx.fillStyle=c.conquered?'#5ad06a':'#ff5a4a'; ctx.beginPath(); ctx.arc(x,y,2.6,0,7); ctx.fill(); }
  { const [x,y]=toM(BRIDGE.x,BRIDGE.z); const s=BRIDGE.hl*W/140; ctx.fillStyle='#c8a070'; ctx.fillRect(x-1.5,y-s,3,2*s); }
  for(const u of units){ if(u.dead) continue; const [x,y]=toM(u.pos.x,u.pos.z); ctx.fillStyle=u.team==='ally'?'#5ad06a':'#ff3a2a'; ctx.fillRect(x-1.5,y-1.5,3,3); }
  for(const v of vehicles){ const [x,y]=toM(v.pos.x,v.pos.z); ctx.fillStyle='#6ab0ff'; ctx.fillRect(x-2.5,y-2.5,5,5); }
@@ -3160,7 +3240,7 @@ function drawMinimapKingdom(ctx,toM,W){ drawMinimapRoads(ctx,toM,W); for(const c
 // ---------- missions helpers ----------
 const CITY=Object.fromEntries(CITIES.map(c=>[c.id,c]));
 function cityTarget(id){ const c=CITY[id]; const south=p=>p.z<riverZ(p.x); if(!south(c)&&south(player.pos)&&!player.swim){ const e={x:BRIDGE.x,z:BRIDGE.z-BRIDGE.hl}; if(Math.hypot(player.pos.x-e.x,player.pos.z-e.z)>4) return {x:e.x,z:e.z,h:3}; } return {x:c.x,z:c.z,h:9}; }
-function cityProgress(id){ const c=CITY[id],tot=c.def+1; if(c.conquered) return [tot,tot]; return [c.spawned?tot-c.units.filter(u=>!u.dead).length:0,tot]; }
+function cityProgress(id){ const c=CITY[id],tot=Math.min(c.def,18)+1; if(c.conquered) return [tot,tot]; return [c.spawned?tot-c.units.filter(u=>!u.dead).length:0,tot]; }
 function ensureUnlocks(){ const m=S.mission; const add=a=>{ for(const t of a) if(!S.unlocked.includes(t)) S.unlocked.push(t); };
  if(m>13) add(['pen']); if(m>15) S.flags.autoHouse=true; if(S.flags.crowned) add(['stable']); if(m>=21){ add(['barracks']); S.flags.war=true; } if(m>24) add(['garage']); }
 
@@ -3969,7 +4049,7 @@ function fitView(){ const vs=viewSize(),a=vs.w/vs.h; camera.fov=isTouch?(a>1.6?6
 async function goLandscape(){ try{ const el=document.documentElement; if(!document.fullscreenElement&&el.requestFullscreen) await el.requestFullscreen({navigationUI:'hide'}); if(screen.orientation&&screen.orientation.lock) await screen.orientation.lock('landscape'); }catch(e){ toast(T(UI3.noFull)); } S._rotOk=true; refitSoon(); }
 
 // ---------- minimap roads, citizens strolling the streets ----------
-function drawMinimapRoads(ctx,toM,W){ if(!PLAN.edges.length) return; ctx.strokeStyle='rgba(225,205,160,0.75)'; ctx.lineWidth=Math.max(1.5,PLAN.rw*W/140); ctx.beginPath();
+function drawMinimapRoads(ctx,toM,W){ if(!PLAN.edges.length) return; ctx.strokeStyle='rgba(225,205,160,0.75)'; ctx.lineWidth=Math.max(1.5,PLAN.rw*W/300); ctx.beginPath();
  for(const [a,b] of PLAN.edges){ const [x1,y1]=toM(a.x,a.z),[x2,y2]=toM(b.x,b.z); if((x1<-10&&x2<-10)||(y1<-10&&y2<-10)||(x1>W+10&&x2>W+10)||(y1>W+10&&y2>W+10)) continue; ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); } ctx.stroke();
  const p=palaceB(); if(p&&(S.royal.pal||1)>=2){ const [x,y]=toM(p.x,p.z); ctx.fillStyle='rgba(240,210,120,0.9)'; ctx.fillRect(x-3,y-3,6,6); } }
 const _vPick2=Villager.prototype.pickTarget; Villager.prototype.pickTarget=function(){ if(!this.comp&&!this.cityHome&&PLAN.nodes.size&&Math.random()<0.4){ const h=this.home||S.center; let best=null,bd=1e9; for(const n of PLAN.nodes.values()){ const d=(n.x-h.x)**2+(n.z-h.z)**2+Math.random()*900; if(d<bd){ bd=d; best=n; } } if(best){ const a=rrR(0,6.28); return {x:best.x+Math.sin(a)*1.6+rrR(-6,6)*(Math.random()<0.5?1:0),z:best.z+Math.cos(a)*1.6}; } } return _vPick2.call(this); };
@@ -4382,6 +4462,10 @@ function progSave(){ return {rb:Object.keys(S.rb||{}),hw:S.hw||{},clv:S.clv??nul
 function progLoad(k){ if(!k) k={}; if(planOn()&&!S.flags.tidyV2) PLAN.loadedOld=true; if(k.rb){ S.rb={}; for(const key of k.rb) S.rb[key]=1; } S.hw=k.hw||{}; S.clv=k.clv??null; S.ch13Base=k.ch13Base??null; S.dasta=k.dasta??6; S.wp=k.wp||null; S.wall=k.wall||null; S.wallN=k.wallN??8; S.atkN=k.atkN??10; S.ch14Base=k.ch14Base??null; S.ch15Base=k.ch15Base??null; S.prisoners=k.pris||0; S.sqN=k.sqN??null; S.m15thief=k.m15t||0; if(k.zone&&!S.flags.zoneV2){ k={...k,zone:null}; S.zone=null; S.cflat={}; S.wall=null; }
  if(k.zone){ S.zone=k.zone; S.cflat=k.tver===TVER?(k.cflat||S.cflat||{}):(S.cflat||{}); protectPads(); const p=palaceB(); if(p){ const c=toWorld(p,0,40); applyFlatten(c.x,c.z,52); adjustVeg(c.x,c.z,52); } buildGarden(); buildClockTower(); }
  if(S.wall&&S.wall.started) wallRebuild();
+ if(k.tver&&k.tver<TVER){ for(const id of Object.keys(S.hw)){ const c=CITY[id],sv=S.hw[id];
+   if(c&&c.modern&&sv&&sv.p){ const oldLen=sv.p.reduce((a,q,i)=>i?a+Math.hypot(q[0]-sv.p[i-1][0],q[1]-sv.p[i-1][1]):0,0);
+    const np=planHighway(id); if(np){ const newLen=np.reduce((a,q,i)=>i?a+Math.hypot(q[0]-np[i-1][0],q[1]-np[i-1][1]):0,0);
+     sv.done=oldLen>0?sv.done/oldLen*newLen:sv.done; sv.p=np; } } } } // v29: sheher door hue, shahrah naye raste par, progress barqarar
  for(const h of HW.values()){ for(const m of h.meshes||[]){ scene.remove(m); freeObj(m); } if(h.crew){ h.crew.dispose(); CREWS.splice(CREWS.indexOf(h.crew),1); } } HW.clear(); for(const id of Object.keys(S.hw)) loadHighway(id); PLAN.dirty=true; }
 let lvT=0,smT=0;
 function updateProgress(dt){ const PO=PROF.on; let t0=PO?performance.now():0; const m=PO?(n=>{ const t=performance.now(); PROF.t['p.'+n]=(PROF.t['p.'+n]||0)+t-t0; t0=t; }):(()=>{});
@@ -5030,18 +5114,125 @@ function buildCityRoads(){ if(TRACKS.length) return;
   wps.sort((a,b)=>(a.t||0)-(b.t||0)); wps.push(B);
   const pts=[]; for(let i=0;i<wps.length-1;i++){ const a=wps[i],b=wps[i+1],L=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(2,Math.ceil(L/14));
    for(let k=(i?1:0);k<=n;k++){ const t=k/n; pts.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}); } }
-  const mesh=roadStripMesh(pts,c.modern?4.4:2.7,rmat(c.modern?'st':'gr')); scene.add(mesh);
+  const meshes=[]; // sarak chunkon mein — door ke tukre unload (streaming)
+  for(let si=0;si<pts.length-1;si+=10){ const seg=pts.slice(si,Math.min(pts.length,si+11)); if(seg.length<2) continue;
+   const m=roadStripMesh(seg,c.modern?4.4:2.7,rmat(c.modern?'st':'gr')); scene.add(m); meshes.push(m);
+   const mid=seg[Math.floor(seg.length/2)]; streamAdd(m,mid.x,mid.z,95); }
   vegClear([],pts.filter((_,i)=>i%2===0).map(q=>({x:q.x,z:q.z,r:c.modern?6.4:4.6})),{small:false});
+  buildBridgesAlong(pts,c.modern?5:3.4);
   const board=nameBoard(c.name.en); const bx=B.x+dz*5.2,bz=B.z-dx*5.2;
   board.position.set(bx,heightAt(bx,bz),bz); board.rotation.y=Math.atan2(-dx,-dz); if(c.modern) board.scale.setScalar(1.9); scene.add(board); c.board=board;
-  TRACKS.push({id:c.id,pts,mesh}); } }
+  TRACKS.push({id:c.id,pts,mesh:meshes[0],meshes}); } }
+// ---------- v29: pul, ring highways, railway + train ----------
+const RING_ROADS=[],RAIL_LINES=[]; let TRAIN=null;
+function buildBridgesAlong(pts,hw){ let i=0;
+ while(i<pts.length){ if(baseHeight(pts[i].x,pts[i].z)>=WATER_Y+0.25){ i++; continue; }
+  let j=i; while(j<pts.length&&baseHeight(pts[j].x,pts[j].z)<WATER_Y+0.25) j++;
+  const A=pts[Math.max(0,i-3)],B=pts[Math.min(pts.length-1,j+2)];
+  const dx=B.x-A.x,dz=B.z-A.z,len=Math.hypot(dx,dz);
+  if(len>12){ const ux=dx/len,uz=dz/len,cx=(A.x+B.x)/2,cz=(A.z+B.z)/2;
+   const y=Math.max(heightAt(A.x,A.z),heightAt(B.x,B.z),WATER_Y+1.6)+0.9;
+   const g=new THREE.Group(); g.position.set(cx,y,cz); g.rotation.y=Math.atan2(ux,uz);
+   g.add(box(hw*2,0.55,len+4,TM('stone',0xcac0aa),0,-0.28,0));
+   g.add(box(hw*2-0.6,0.14,len+4,rmat('st'),0,0.05,0));
+   for(const sd of [-1,1]){ g.add(box(0.32,0.85,len+4,TM('stone',0xb8ac94),sd*(hw-0.2),0.55,0));
+    g.add(cyl(1.1,1.4,4.6,8,TM('stone',0xb8ac94),sd*(hw-0.4),1.6,-len/2-1));
+    g.add(cyl(1.1,1.4,4.6,8,TM('stone',0xb8ac94),sd*(hw-0.4),1.6,len/2+1)); }
+   const np=Math.max(1,Math.floor(len/16));
+   for(let k=1;k<=np;k++){ const lz=-len/2+len*k/(np+1);
+    g.add(box(hw*1.5,y-WATER_Y+2.4,1.6,TM('stone',0xa89c86),0,-(y-WATER_Y+2.4)/2+0.4,lz)); }
+   scene.add(g); mergeStatic(g); streamAdd(g,cx,cz,len/2+26);
+   BRIDGES.push({x:cx,z:cz,c:uz,s:ux,hw:hw+0.3,hl:len/2+2,y0:y,y1:y,arch:0.22}); }
+  i=j+1; } }
+function arcPts(a,b,offR=0){ const a1=Math.atan2(a.z,a.x),a2=a1+angDiff(a1,Math.atan2(b.z,b.x));
+ const r1=Math.hypot(a.x,a.z)+offR,r2=Math.hypot(b.x,b.z)+offR;
+ const steps=Math.max(4,Math.ceil(Math.abs(a2-a1)*((r1+r2)/2)/26)),pts=[];
+ for(let k=0;k<=steps;k++){ const t=k/steps,ang=a1+(a2-a1)*t,r=r1+(r2-r1)*t;
+  pts.push({x:Math.cos(ang)*r,z:Math.sin(ang)*r}); } return pts; }
+function stripChunks(pts,hw,mat,chunk=8){ for(let si=0;si<pts.length-1;si+=chunk){
+  const seg=pts.slice(si,Math.min(pts.length,si+chunk+1)); if(seg.length<2) continue;
+  const m=roadStripMesh(seg,hw,mat); scene.add(m);
+  const mid=seg[Math.floor(seg.length/2)]; streamAdd(m,mid.x,mid.z,120); } }
+function buildRail(pts,closed){ RAIL_LINES.push(pts);
+ stripChunks(pts,2.3,rmat('gr'),8); // ballast
+ const railMat=M(0x9aa0a6,{metalness:0.85,roughness:0.32});
+ for(const sd of [-0.78,0.78]){ const off=pts.map((q,i)=>{ const nq=pts[Math.min(pts.length-1,i+1)],pq=pts[Math.max(0,i-1)];
+   let dx=nq.x-pq.x,dz=nq.z-pq.z; const L=Math.hypot(dx,dz)||1; dx/=L; dz/=L;
+   return {x:q.x-dz*sd,z:q.z+dx*sd}; });
+  stripChunks(off,0.1,railMat,8); }
+ // sleepers: instanced, chunkon mein
+ const spots=[]; let acc=0;
+ for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i],L=Math.hypot(b.x-a.x,b.z-a.z);
+  for(let d=acc;d<L;d+=3.4){ const t=d/L; spots.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,rot:Math.atan2(b.x-a.x,b.z-a.z)}); }
+  acc=(acc+L)%3.4; }
+ const sGeo=new THREE.BoxGeometry(2.7,0.13,0.55),sMat=TM('wood',0x6a5138);
+ for(let si=0;si<spots.length;si+=42){ const seg=spots.slice(si,si+42); if(!seg.length) continue;
+  const im=new THREE.InstancedMesh(sGeo,sMat,seg.length);
+  seg.forEach((q,k)=>{ dummy.position.set(q.x,heightAt(q.x,q.z)+0.14,q.z);
+   dummy.rotation.set(0,q.rot,0); dummy.scale.set(1,1,1); dummy.updateMatrix(); im.setMatrixAt(k,dummy.matrix); });
+  im.instanceMatrix.needsUpdate=true; im.receiveShadow=true; scene.add(im);
+  const mid=seg[Math.floor(seg.length/2)]; streamAdd(im,mid.x,mid.z,95); }
+ vegClear([],pts.filter((_,i)=>i%2===0).map(q=>({x:q.x,z:q.z,r:4.2})),{small:false});
+ buildBridgesAlong(pts,3.1); }
+function buildWorldLinks(){ if(RING_ROADS.length) return;
+ const modern=CITIES.filter(c=>c.modern&&!c.camp).slice().sort((a,b)=>Math.hypot(a.x,a.z)-Math.hypot(b.x,b.z));
+ const rings=[modern.slice(0,8),modern.slice(8,16),modern.slice(16,24)];
+ for(const ring of rings){ const sorted=ring.slice().sort((a,b)=>Math.atan2(a.z,a.x)-Math.atan2(b.z,b.x));
+  for(let i=0;i<sorted.length;i++){ const a=sorted[i],b=sorted[(i+1)%sorted.length];
+   let pts=arcPts(a,b).filter(q=>Math.hypot(q.x-a.x,q.z-a.z)>a.r+3&&Math.hypot(q.x-b.x,q.z-b.z)>b.r+3);
+   if(pts.length<2) continue; RING_ROADS.push(pts);
+   stripChunks(pts,4.6,rmat('av'),8);
+   vegClear([],pts.filter((_,k)=>k%2===0).map(q=>({x:q.x,z:q.z,r:6.8})),{small:false});
+   buildBridgesAlong(pts,5.2); } }
+ // railway: doosre halqe ke bahar gol chakkar + capital tak do shaakhein
+ const ring2=rings[1].slice().sort((a,b)=>Math.atan2(a.z,a.x)-Math.atan2(b.z,b.x));
+ let loop=[]; for(let i=0;i<ring2.length;i++){ const seg=arcPts(ring2[i],ring2[(i+1)%ring2.length],105);
+  loop=loop.concat(i?seg.slice(1):seg); }
+ loop.push({...loop[0]}); buildRail(loop,true);
+ const east=ring2.reduce((m,c)=>c.x>m.x?c:m),west=ring2.reduce((m,c)=>c.x<m.x?c:m);
+ for(const c of [east,west]){ const A={x:Math.sign(c.x)*250,z:c.z*0.12},B={x:c.x-Math.sign(c.x)*(c.r+120),z:c.z};
+  const L=Math.hypot(B.x-A.x,B.z-A.z),n=Math.ceil(L/26),pts=[];
+  for(let k=0;k<=n;k++) pts.push({x:A.x+(B.x-A.x)*k/n,z:A.z+(B.z-A.z)*k/n});
+  buildRail(pts,false); }
+ // train: engine + 4 dabbe, gol chakkar par chalti hai
+ const g=new THREE.Group(); const cars=[];
+ const mkCar=(col,len,h)=>{ const cg=new THREE.Group();
+  cg.add(box(2.5,h,len,M(col,{roughness:0.45,metalness:0.25}),0,h/2+0.55,0));
+  cg.add(box(2.7,0.3,len+0.3,M(0x22242a,{roughness:0.7}),0,h+0.7,0));
+  cg.add(box(2.54,0.7,len*0.92,winMat,0,h*0.72+0.55,0));
+  for(const wz of [-len/2+1.2,len/2-1.2]) for(const wx of [-0.85,0.85]){
+   const w=cyl(0.48,0.48,0.22,10,MAT.dark,wx,0.48,wz); w.rotation.z=Math.PI/2; cg.add(w); }
+  g.add(cg); cars.push(cg); return cg; };
+ const loco=mkCar(0x14532d,11,2.9); loco.add(box(2.2,1.5,2.6,M(0x0f3d22,{roughness:0.5}),0,3.6,-3.4));
+ loco.add(cyl(0.32,0.42,1.3,8,MAT.dark,0,4.1,3.6));
+ for(let i=0;i<4;i++) mkCar(i%2?0x7a1a1a:0x1a3a6a,9.5,2.6);
+ scene.add(g);
+ const cum=[0]; for(let i=1;i<loop.length;i++) cum.push(cum[i-1]+Math.hypot(loop[i].x-loop[i-1].x,loop[i].z-loop[i-1].z));
+ TRAIN={g,cars,pts:loop,cum,total:cum[cum.length-1],dist:0,speed:17}; }
+function trainAt(d){ const T=TRAIN; d=((d%T.total)+T.total)%T.total;
+ let lo=0,hi=T.cum.length-1; while(lo<hi){ const mid=(lo+hi)>>1; if(T.cum[mid]<d) lo=mid+1; else hi=mid; }
+ const i=Math.max(1,lo),a=T.pts[i-1],b=T.pts[i],L=Math.max(0.001,T.cum[i]-T.cum[i-1]),t=(d-T.cum[i-1])/L;
+ return {x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t,rot:Math.atan2(b.x-a.x,b.z-a.z)}; }
+let _trainSmoke=0;
+function updateTrain(dt){ if(!TRAIN) return; TRAIN.dist+=TRAIN.speed*dt;
+ const head=trainAt(TRAIN.dist),near=pd(head)<760; TRAIN.g.visible=near; if(!near) return;
+ TRAIN.cars.forEach((cg,i)=>{ const q=trainAt(TRAIN.dist-i*11.6);
+  cg.position.set(q.x,heightAt(q.x,q.z)+0.32,q.z); cg.rotation.y=q.rot; });
+ _trainSmoke-=dt; if(_trainSmoke<=0&&pd(head)<220){ _trainSmoke=0.16;
+  spawnPart(head.x,heightAt(head.x,head.z)+4.6,head.z,{color:0xd8d8d8,vy:2.6,vx:0.5,life:2.2,size:0.8,grow:3,op:0.4}); } }
 function trackNodes(){ for(const tr of TRACKS){ let prev=null;
   for(let i=0;i<tr.pts.length;i+=3){ const q=tr.pts[i],n={k:'trk:'+tr.id+':'+i,x:q.x,z:q.z,adj:[],hw:true};
    PLAN.nodes.set(n.k,n); if(prev){ n.adj.push(prev); prev.adj.push(n); PLAN.edges.push([prev,n]); } prev=n; }
   const first=PLAN.nodes.get('trk:'+tr.id+':0');
-  if(first){ let best=null,bd=90*90; for(const n of PLAN.nodes.values()){ if(n.k.startsWith('trk:')) continue;
+  if(first){ let best=null,bd=90*90; for(const n of PLAN.nodes.values()){ if(n.k.startsWith('trk:')||n.k.startsWith('ring:')) continue;
     const dd=(n.x-first.x)**2+(n.z-first.z)**2; if(dd<bd){ bd=dd; best=n; } }
-   if(best){ first.adj.push(best); best.adj.push(first); PLAN.edges.push([first,best]); } } } }
+   if(best){ first.adj.push(best); best.adj.push(first); PLAN.edges.push([first,best]); } } }
+ // ring highways bhi GPS graph mein, radial sarkon se juri hui
+ for(let ri=0;ri<RING_ROADS.length;ri++){ const rp=RING_ROADS[ri]; let prev=null;
+  for(let i=0;i<rp.length;i+=2){ const q=rp[i],n={k:'ring:'+ri+':'+i,x:q.x,z:q.z,adj:[],hw:true};
+   PLAN.nodes.set(n.k,n); if(prev){ n.adj.push(prev); prev.adj.push(n); PLAN.edges.push([prev,n]); } prev=n;
+   const near=nearestNode(q.x,q.z,o=>o.k.startsWith('trk:'));
+   if(near&&Math.hypot(near.x-q.x,near.z-q.z)<85&&!n.adj.includes(near)){ n.adj.push(near); near.adj.push(n); PLAN.edges.push([n,near]); } } } }
 function gateRoad(){ const W=S.wall; if(!W||W.built<1) return; const _grc0=WALL._grc;
  for(const m of WALL.roads||[]) dropObj(m); WALL.roads=[];
  const builtGates=WALL.gates.slice(0,Math.min(WALL.gateCount,W.built));
@@ -5186,9 +5377,25 @@ const UI7={
 };
 // ---------- GPS ----------
 const GPS={pts:null,len:0,t:0,kind:null,turn:null};
+// ---------- v29 fog of war: jahan gaye, wahan ka naqsha khulta hai ----------
+const FOG_CELL=150,FOG_N=Math.ceil(TSIZE/FOG_CELL);
+S.fogCells=S.fogCells||[];
+const FOG_SET=new Set(S.fogCells);
+function fogKey(x,z){ const ix=clamp(Math.floor((x+WHALF)/FOG_CELL),0,FOG_N-1),iz=clamp(Math.floor((z+WHALF)/FOG_CELL),0,FOG_N-1); return iz*FOG_N+ix; }
+function fogSeen(x,z){ return FOG_SET.has(fogKey(x,z)); }
+let _fogT=0,_biomeShown=-1;
+function fogReveal(dt){ _fogT-=dt; if(_fogT>0) return; _fogT=0.8;
+ const px=player.pos.x,pz=player.pos.z,R=300; let added=0;
+ for(let x=px-R;x<=px+R;x+=FOG_CELL*0.7) for(let z=pz-R;z<=pz+R;z+=FOG_CELL*0.7){
+  if((x-px)**2+(z-pz)**2>R*R) continue; const k=fogKey(x,z);
+  if(!FOG_SET.has(k)){ FOG_SET.add(k); added++; } }
+ if(added) S.fogCells=[...FOG_SET];
+ const b=biomeAt(px,pz);
+ if(b!==_biomeShown){ const first=_biomeShown<0; _biomeShown=b;
+  if(!first&&Math.hypot(px,pz)>340&&mode==='play') showArea('🗺️ '+T(BIOME_NAME[b])); } }
 const NAV={tg:null,pts:null,len:0,next:null,kind:null,turn:null}; // ek manzil, ek route, ek faasla — card/pill/compass/minimap sab yahin se
 function gpsTarget(){ if(S.gwp) return {x:S.gwp.x,z:S.gwp.z,h:2.6,kind:'c'}; const w=wayTarget(); if(w) return {x:w.x,z:w.z,h:w.h||3,kind:'m'}; const m=MS[S.mission]; const t=(m&&m.target)?m.target():null; return t?{x:t.x,z:t.z,h:t.h||3,kind:'m'}:null; }
-function fmtDist(d){ return d>=1000?(d/1000).toFixed(1)+' km':Math.round(d)+' m'; }
+function fmtDist(d){ const m=d*KM_M; return m>=1000?(m/1000).toFixed(1)+' km':Math.round(m)+' m'; }
 function gpsUpdate(dt){ GPS.t-=dt; if(GPS.t>0) return; GPS.t=0.6; const pill=$('gpsPill'); const tg=mode==='play'?gpsTarget():null;
  if(S.gwp&&pd(S.gwp)<9){ S.gwp=null; toast(T(UI7.arrived),'gold'); SFX.fanfare(); }
  if(!tg){ GPS.pts=null; GPS.next=null; GPS.tg=null; NAV.tg=null; NAV.pts=null; NAV.len=0; NAV.next=null; if(pill) pill.classList.add('hidden'); document.body.classList.remove('gpsOn'); return; }
@@ -5212,8 +5419,8 @@ function drawGPS(ctx,toM,W){ if(GPS.pts&&GPS.pts.length>1){ ctx.lineJoin='round'
 const ZCOL={house:'rgba(230,163,90,0.42)',farm:'rgba(154,205,74,0.45)',pen:'rgba(200,160,112,0.45)',ind:'rgba(138,138,160,0.5)',bazaar:'rgba(255,207,58,0.5)',mil:'rgba(90,130,70,0.55)',royal:'rgba(63,191,106,0.5)'};
 const BM={W:640};
 function w2m(x,z){ return [(x+WHALF)/TSIZE*BM.W,(WHALF-z)/TSIZE*BM.W]; }
-function openBigMap(){ if(mode!=='play'||DLG) return; audioInit(); cancelPlace(); closeModal(); modalOpen='map'; $('bigMap').classList.remove('hidden'); setText('bgT',T(UI7.map)); setText('bgClear',T(UI7.clear)); setText('bgHint',T(UI7.hint)); drawBigMap(); SFX.click(); }
-function drawBigMap(){ const c=$('bigMapC'); if(!c) return; const W=BM.W; c.width=c.height=W; const x=c.getContext('2d'); x.fillStyle='#1d2a1a'; x.fillRect(0,0,W,W); x.imageSmoothingEnabled=true; x.drawImage(mapImg,0,0,200,200,0,0,W,W);
+function openBigMap(){ if(mode!=='play'||DLG) return; audioInit(); renderMapBase(); cancelPlace(); closeModal(); modalOpen='map'; $('bigMap').classList.remove('hidden'); setText('bgT',T(UI7.map)); setText('bgClear',T(UI7.clear)); setText('bgHint',T(UI7.hint)); drawBigMap(); SFX.click(); }
+function drawBigMap(){ const c=$('bigMapC'); if(!c) return; const W=BM.W; c.width=c.height=W; const x=c.getContext('2d'); x.fillStyle='#1d2a1a'; x.fillRect(0,0,W,W); x.imageSmoothingEnabled=true; x.drawImage(mapImg,0,0,320,320,0,0,W,W);
  for(const st of PLAN.blockList||[]){ if(st.comp) continue; const [a,b]=w2m(st.x-14,st.z-14),[c2,d]=w2m(st.x+14,st.z+14); x.fillStyle=ZCOL[st.zone]||ZCOL.house; x.fillRect(Math.min(a,c2),Math.min(b,d),Math.abs(c2-a),Math.abs(d-b)); }
  x.lineCap='round'; x.lineJoin='round';
  const roadPath=pts=>{ x.beginPath(); pts.forEach((q,i)=>{ const [a,b]=w2m(q.x,q.z); if(i) x.lineTo(a,b); else x.moveTo(a,b); }); };
@@ -5222,6 +5429,14 @@ function drawBigMap(){ const c=$('bigMapC'); if(!c) return; const W=BM.W; c.widt
  for(const sg of PLAN.segList||[]){ if(!sg.built) continue; for(const r of sg.runs||[]) if(r.length>1) allRoads.push(r); }
  for(const h of HW.values()){ if(h.s&&h.s.length>1) allRoads.push(h.s); }
  for(const [wd,col] of [[5,'rgba(30,30,34,0.95)'],[2.6,'#e8e0c8']]){ x.strokeStyle=col; x.lineWidth=wd; for(const r of allRoads){ roadPath(r); x.stroke(); } }
+ for(const tr of TRACKS){ x.strokeStyle='rgba(30,30,34,0.9)'; x.lineWidth=4; roadPath(tr.pts); x.stroke();
+  x.strokeStyle='#e8e0c8'; x.lineWidth=2; roadPath(tr.pts); x.stroke(); }
+ for(const rp of RING_ROADS){ x.strokeStyle='rgba(30,30,34,0.95)'; x.lineWidth=5.5; roadPath(rp); x.stroke();
+  x.strokeStyle='#ffd678'; x.lineWidth=2.8; roadPath(rp); x.stroke(); }
+ for(const rl of RAIL_LINES){ x.strokeStyle='#20242c'; x.lineWidth=3.4; roadPath(rl); x.stroke();
+  x.strokeStyle='#b8c4d4'; x.lineWidth=1.4; x.setLineDash([6,4]); roadPath(rl); x.stroke(); x.setLineDash([]); }
+ if(TRAIN){ const [tx2,ty2]=w2m(TRAIN.cars[0].position.x,TRAIN.cars[0].position.z);
+  x.fillStyle='#7fe0a8'; x.strokeStyle='#0a2a16'; x.lineWidth=2; x.fillRect(tx2-5,ty2-5,10,10); x.strokeRect(tx2-5,ty2-5,10,10); }
  x.fillStyle='#f0c869'; for(const b of buildings){ const [a,b2]=w2m(b.x,b.z); const sz=b.type==='palace'?7:3.4; x.fillRect(a-sz/2,b2-sz/2,sz,sz); }
  if(S.wall&&S.wall.R){ const W2=S.wall,R=W2.R,[a,b]=w2m(W2.cx-R.xn,W2.cz-R.zn),[c2,d]=w2m(W2.cx+R.xp,W2.cz+R.zp); x.strokeStyle='#8a6a3a'; x.lineWidth=4; x.setLineDash([10,3]); x.strokeRect(Math.min(a,c2),Math.min(b,d),Math.abs(c2-a),Math.abs(d-b)); x.setLineDash([]); }
  if(trtOn()){ let any=false; for(const b of buildings){ let col=null; if(b.wreck) col='#ff9a2a'; else if((b.trt||b.replaces)&&!isBuilt(b)) col='#ffe04a'; else if(isBuilt(b)&&(LOT_OF[b.type]||DECOR_T.has(b.type))&&trtBad(b)>0) col='#ff4a3a'; if(!col) continue; any=true; const [a,c3]=w2m(b.x,b.z); x.fillStyle=col; x.strokeStyle='rgba(0,0,0,0.8)'; x.lineWidth=1.5; x.beginPath(); x.arc(a,c3,4.5,0,7); x.fill(); x.stroke(); }
@@ -5233,10 +5448,29 @@ function drawBigMap(){ const c=$('bigMapC'); if(!c) return; const W=BM.W; c.widt
  const p=palaceB(); if(p) label('🏰 '+T(UI7.palace),p.x,p.z,'#ffe08a',15); if(S.zone){ label('🕰️ '+T(UI7.clock),S.center.x,S.center.z+9,'#ffffff',13); if(p&&GARDEN){ const g=toWorld(p,0,(GZ0+gz1())/2); label('⛲ '+T(UI7.garden),g.x,g.z,'#c8ffd0',12); } }
  if(S.wall&&WALL.gpt) label('🚧 '+T(UI7.gate),WALL.gpt.x,WALL.gpt.z,'#ffd0a0',13); label('⛩ '+T(UI7.temple),TEMPLE.x,TEMPLE.z,'#ddd',12); if(MELA.st) label('🎡 '+T(UI8.melaPlace),MELA.st.x,MELA.st.z,'#ffd0f0',13); for(const b of buildings) if(b.type==='school') label('🏫 '+T(UI8.school),b.x,b.z,'#d8f0ff',12); label('✈ '+T(UI7.wreck),WRECK.x,WRECK.z,'#ddd',11);
  label('🏙️ '+(LANG==='ur'?'Zarnoor (Sheher)':'Zarnoor (City)'),S.center.x,S.center.z+16,'#ffe9a8',15);
- for(const cty of CITIES){ const [a,b]=w2m(cty.x,cty.z),r=Math.max(7,cty.r/TSIZE*W); x.fillStyle=cty.conquered?'rgba(90,208,106,0.25)':'rgba(255,74,58,0.28)'; x.beginPath(); x.arc(a,b,r,0,7); x.fill(); x.strokeStyle=cty.conquered?'#5ad06a':'#ff4a3a'; x.lineWidth=3; x.beginPath(); x.arc(a,b,r,0,7); x.stroke(); x.font='15px system-ui,sans-serif'; x.textAlign='center'; x.fillText(cty.camp?'⛺':'🏰',a,b+5); label((cty.conquered?'':'⚔ ')+T(cty.name),cty.x,cty.z+cty.r+6,cty.conquered?'#bfffc8':'#ffb0a8',13); }
+ // fog of war: jo ilaqa nahi dekha, woh andhera — sheher ka nishan afwah ki tarah halka dikhta hai
+ { const cs=W/FOG_N; x.fillStyle='rgba(8,12,20,0.84)';
+   for(let iz=0;iz<FOG_N;iz++) for(let ix=0;ix<FOG_N;ix++){ if(FOG_SET.has(iz*FOG_N+ix)) continue;
+    x.fillRect(ix*cs,(FOG_N-1-iz)*cs,cs+0.6,cs+0.6); } }
+ for(const cty of CITIES){ const [a,b]=w2m(cty.x,cty.z),r=Math.max(7,cty.r/TSIZE*W),seen=cty.conquered||fogSeen(cty.x,cty.z);
+  x.fillStyle=cty.conquered?'rgba(90,208,106,0.25)':'rgba(255,74,58,0.28)'; x.beginPath(); x.arc(a,b,r,0,7); x.fill();
+  x.strokeStyle=cty.conquered?'#5ad06a':'#'+(cty.col||0xff4a3a).toString(16).padStart(6,'0'); x.lineWidth=3;
+  x.beginPath(); x.arc(a,b,r,0,7); x.stroke(); x.font='15px system-ui,sans-serif'; x.textAlign='center';
+  x.globalAlpha=seen?1:0.45; x.fillText(cty.camp?'⛺':'🏰',a,b+5); x.globalAlpha=1;
+  if(seen) label((cty.conquered?'':'⚔ ')+T(cty.name),cty.x,cty.z+cty.r+6,cty.conquered?'#bfffc8':'#ffb0a8',13); }
+ label('👑 '+(LANG==='ur'?'Zarnoor — Darulhukumat':'Zarnoor — Capital'),S.center.x,S.center.z-34,'#ffe9a8',14);
+ { const pct=Math.round(FOG_SET.size/(FOG_N*FOG_N)*100);
+   x.font='700 13px system-ui,sans-serif'; x.textAlign='left'; x.lineWidth=4; x.strokeStyle='rgba(0,0,0,0.8)';
+   const ft='🗺️ '+(LANG==='ur'?'Dekha hua naqsha: ':'Explored: ')+pct+'% · 40×40 km · '+CITIES.filter(c=>!c.camp).length+(LANG==='ur'?' sheher':' cities');
+   x.strokeText(ft,10,20); x.fillStyle='#fff'; x.fillText(ft,10,20); }
  for(const tg of [S.gwp?{x:S.gwp.x,z:S.gwp.z,c:'#4fd8ff'}:null,(()=>{ const w=wayTarget(); return w?{x:w.x,z:w.z,c:'#ff4fb8'}:null; })()]){ if(!tg) continue; const [a,b]=w2m(tg.x,tg.z); x.fillStyle=tg.c; x.strokeStyle='#000'; x.lineWidth=2; x.beginPath(); x.moveTo(a,b); x.lineTo(a-7,b-16); x.lineTo(a+7,b-16); x.closePath(); x.fill(); x.stroke(); x.beginPath(); x.arc(a,b-18,7,0,7); x.fill(); x.stroke(); }
  const [px,py]=w2m(player.pos.x,player.pos.z); x.save(); x.translate(px,py); x.rotate(player.rot); x.fillStyle='#fff'; x.strokeStyle='#000'; x.lineWidth=2; x.beginPath(); x.moveTo(0,-11); x.lineTo(8,8); x.lineTo(0,3); x.lineTo(-8,8); x.closePath(); x.fill(); x.stroke(); x.restore(); }
-function setupBigMap(){ const c=$('bigMapC'); if(!c) return; c.addEventListener('pointerdown',e=>{ const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*TSIZE-WHALF,mz=WHALF-(e.clientY-r.top)/r.height*TSIZE; if(Math.abs(mx)>WLIM||Math.abs(mz)>WLIM) return; S.gwp={x:mx,z:mz}; GPS.t=0; gpsUpdate(0); drawBigMap(); toast(T(UI7.set)); SFX.click(); });
+function setupBigMap(){ const c=$('bigMapC'); if(!c) return; c.addEventListener('pointerdown',e=>{ const r=c.getBoundingClientRect(),mx=(e.clientX-r.left)/r.width*TSIZE-WHALF,mz=WHALF-(e.clientY-r.top)/r.height*TSIZE; if(Math.abs(mx)>WLIM||Math.abs(mz)>WLIM) return; S.gwp={x:mx,z:mz}; GPS.t=0; gpsUpdate(0); drawBigMap();
+  const cty=CITIES.find(q=>!q.camp&&Math.hypot(q.x-mx,q.z-mz)<Math.max(q.r,90));
+  if(cty&&(cty.conquered||fogSeen(cty.x,cty.z))){ const km=(Math.hypot(cty.x-player.pos.x,cty.z-player.pos.z)*KM_M/1000).toFixed(1);
+   setText('bgHint','🏰 '+T(cty.name)+' · 👑 '+T(cty.leader)+' · ⚔️ '+(cty.army?cty.army.toLocaleString():'—')+' · '+T(BIOME_NAME[cty.biome])+' · '+T(cty.eco)+' · '+(cty.conquered?T(UI2.conqueredT)+' · +'+cty.trib+'🪙/10s':km+' km')); }
+  else setText('bgHint',T(UI7.hint));
+  toast(T(UI7.set)); SFX.click(); });
  $('bgX').onclick=()=>closeModal(); $('bgClear').onclick=()=>{ S.gwp=null; GPS.t=0; gpsUpdate(0); drawBigMap(); SFX.click(); }; $('mapWrap').onclick=()=>openBigMap(); $('bMap').onclick=()=>openBigMap(); }
 // ---------- district name, bottom-right like a sat-nav caption ----------
 let areaT=0; function showArea(t){ const e=$('areaName'); if(!e) return; e.textContent=t; e.classList.remove('hidden'); e.style.opacity='1'; areaT=3.2; }
@@ -7348,16 +7582,22 @@ function updateCompass(){ const tg=mode==='play'?gpsTarget():null; const c=$('co
  if(MARK.userData.ring){ MARK.userData.ring.position.y=0.09; const rs=1+Math.sin(elapsed*3.2)*0.14; MARK.userData.ring.scale.set(rs,1,rs); }
  MARK.userData.beam.visible=d>18; MARK.userData.beam.position.y=mh/2+14; }
 // minimap
-const mmc=$('minimap'),mctx=mmc.getContext('2d'); const mapImg=document.createElement('canvas'); mapImg.width=mapImg.height=200;
-function renderMapBase(){ const x=mapImg.getContext('2d'); const id=x.createImageData(200,200);
- for(let py=0;py<200;py++) for(let px=0;px<200;px++){ const wx=-WHALF+(px+0.5)*TSIZE/200,wz=WHALF-(py+0.5)*TSIZE/200,h=baseHeight(wx,wz); let r,g,b;
-  if(h<WATER_Y){ r=42;g=98;b=124; } else if(h>6){ const k=Math.min(1,(h-6)/8); r=g=b=105+k*80; } else { const t=clamp((h+1)/7,0,1); r=62+28*t; g=104+22*t; b=46+14*t; }
-  const i=(py*200+px)*4; id.data[i]=r; id.data[i+1]=g; id.data[i+2]=b; id.data[i+3]=255; }
- x.putImageData(id,0,0); x.fillStyle='rgba(20,52,20,0.55)'; for(const t of trees) x.fillRect((t.x+WHALF)*200/TSIZE-0.5,(WHALF-t.z)*200/TSIZE-0.5,1.5,1.5); }
+const mmc=$('minimap'),mctx=mmc.getContext('2d'); const mapImg=document.createElement('canvas'); mapImg.width=mapImg.height=320;
+const BIOME_MAP=[[86,128,62],[44,86,44],[214,182,116],[128,124,118],[232,238,244],[154,176,74],[74,104,78]];
+let _mapBaseDone=false;
+function renderMapBase(){ if(_mapBaseDone) return; _mapBaseDone=true; const x=mapImg.getContext('2d'); const id=x.createImageData(320,320);
+ for(let py=0;py<320;py++) for(let px=0;px<320;px++){ const wx=-WHALF+(px+0.5)*TSIZE/320,wz=WHALF-(py+0.5)*TSIZE/320,h=baseHeight(wx,wz); let r,g,b;
+  if(h<WATER_Y){ r=42;g=98;b=124; }
+  else { const bw=biomeW(wx,wz); r=g=b=0;
+   for(let bi=0;bi<7;bi++){ r+=BIOME_MAP[bi][0]*bw[bi]; g+=BIOME_MAP[bi][1]*bw[bi]; b+=BIOME_MAP[bi][2]*bw[bi]; }
+   if(h>9){ const k=clamp((h-9)/9,0,1)*0.65; r=lerp(r,238,k); g=lerp(g,240,k); b=lerp(b,244,k); }
+   const sh=clamp(0.9+h*0.03,0.82,1.12); r*=sh; g*=sh; b*=sh; }
+  const i=(py*320+px)*4; id.data[i]=r; id.data[i+1]=g; id.data[i+2]=b; id.data[i+3]=255; }
+ x.putImageData(id,0,0); x.fillStyle='rgba(20,52,20,0.5)'; for(const t of trees) x.fillRect((t.x+WHALF)*320/TSIZE-0.5,(WHALF-t.z)*320/TSIZE-0.5,1.6,1.6); }
 let mmT=0;
-function drawMinimap(dt){ mmT-=dt; if(mmT>0) return; mmT=0.12; const W=mmc.width,R=70,px=player.pos.x,pz=player.pos.z; const toM=(x,z)=>[(x-px+R)/(2*R)*W,(R-(z-pz))/(2*R)*W];
+function drawMinimap(dt){ mmT-=dt; if(mmT>0) return; mmT=0.12; renderMapBase(); const W=mmc.width,R=150,px=player.pos.x,pz=player.pos.z; const toM=(x,z)=>[(x-px+R)/(2*R)*W,(R-(z-pz))/(2*R)*W];
  mctx.save(); mctx.clearRect(0,0,W,W); mctx.beginPath(); mctx.arc(W/2,W/2,W/2,0,Math.PI*2); mctx.clip(); mctx.fillStyle='#24331f'; mctx.fillRect(0,0,W,W);
- mctx.drawImage(mapImg,(px-R+WHALF)*200/TSIZE,(WHALF-(pz+R))*200/TSIZE,R*400/TSIZE,R*400/TSIZE,0,0,W,W);
+ mctx.drawImage(mapImg,(px-R+WHALF)*320/TSIZE,(WHALF-(pz+R))*320/TSIZE,R*640/TSIZE,R*640/TSIZE,0,0,W,W);
  mctx.fillStyle='#f0c869'; for(const b of buildings){ const [x,y]=toM(b.x,b.z); const s=Math.max(3,b.def.r*W/(2*R)*1.1); mctx.fillRect(x-s/2,y-s/2,s,s); }
  const [tx,ty]=toM(TEMPLE.x,TEMPLE.z); mctx.fillStyle='#9a9080'; mctx.beginPath(); mctx.moveTo(tx,ty-6); mctx.lineTo(tx+6,ty+5); mctx.lineTo(tx-6,ty+5); mctx.fill();
  const [wx,wy]=toM(WRECK.x,WRECK.z); mctx.fillStyle='#c9ccd1'; mctx.fillRect(wx-3,wy-1.5,6,3);
@@ -7919,7 +8159,7 @@ function gameUpdate(dt){ if(!isFinite(player.pos.x)||!isFinite(player.pos.z)){ p
  const frozen=!!DLG||mode==='cutscene';
  updFar(villagers,dt); updFar(extras,dt); m('villagers');
  if(!frozen){ updateWolves(dt); }
- updateKingdom(dt); m('kingdom'); updateEndless(dt); m('endless'); updateProgress(dt); m('progress');
+ updateKingdom(dt); m('kingdom'); updateEndless(dt); m('endless'); updateProgress(dt); m('progress'); updateTrain(dt); fogReveal(dt);
  updateTowers(dt); updateBuildings(dt); updatePlacing(); m('buildings');
  if(mode==='play'){ updateEconomy(dt); checkMission(); checkPages(); } m('econ');
  updatePrompt(); updateHUD(dt); updateFocusTip(dt); updateCompass(); drawMinimap(dt); updateLabels(); ambientAudio(dt); m('hud');
@@ -7956,7 +8196,8 @@ function dbgTick(){ const now=performance.now();
  el.textContent='FPS '+DBG.fps+' · '+DBG.ms+'ms · Q'+PERF.level+'\n'
   +'draw '+ri.calls+' · tri '+Math.round(ri.triangles/1000)+'k\n'
   +'units '+units.length+' · veh '+(vehicles.length+ESC.cars.length+AESC.trucks.length)+' · parts '+PARTS.length+'\n'
-  +'pos '+Math.round(player.pos.x)+','+Math.round(player.pos.z)+' · save '+(DBG.saveAt?Math.round((Date.now()-DBG.saveAt)/1000)+'s':'-')
+  +'pos '+Math.round(player.pos.x)+','+Math.round(player.pos.z)+' · chunks '+STREAM.filter(i=>i.o.visible).length+'/'+STREAM.length+' · map '+Math.round(FOG_SET.size/(FOG_N*FOG_N)*100)+'%\n'
+  +'save '+(DBG.saveAt?Math.round((Date.now()-DBG.saveAt)/1000)+'s':'-')
   +(DBG.err?'\nerr '+DBG.err+': '+DBG.lastErr:''); }
 function loop(){ requestAnimationFrame(loop);
  const _f0=performance.now();
@@ -8086,7 +8327,7 @@ function continueGame(){ if(!CLOUD.ready&&!CLOUD.off){ toast(T({ur:'☁️ Cloud
 $('btnNew').onclick=()=>{ if(hasSave()) confirmBox(T(UI.newQ),()=>newGame()); else newGame(); };
 $('btnCont').onclick=()=>continueGame();
 $('btnLang').onclick=()=>{ LANG=LANG==='ur'?'en':'ur'; LS.set('zarnoor_lang',LANG); applyLang(); };
-function init(){ buildCityRoads(); createPlayer(); computeSky(S.time); refreshEnv(true); renderMapBase(); applyLang(); updatePetBadge();
+function init(){ buildCityRoads(); createPlayer(); computeSky(S.time); refreshEnv(true); setTimeout(()=>{ try{ buildWorldLinks(); PLAN.dirty=true; }catch(e){ dbgError(e); } },900); applyLang(); updatePetBadge(); // ring highway/rail title ke baad bante hain, load halka rehta hai
  if(isTouch) document.body.classList.add('touch'); refreshTitleBtns(); cloudInit(); setupJoyZone(); setupDriveUI(); setupBigMap(); refit(); refreshSideBtns(); setText('rtTx',T(UI3.rotate)); setText('rtFull',T(UI3.fullBtn)); setText('rtSkip',T(UI3.keepPlay)); $('rtFull').onclick=()=>goLandscape(); $('rtSkip').onclick=()=>{ S._rotOk=true; fitView(); };
  mode='title'; cine={tx:WRECK.x-6,ty:heightAt(WRECK.x,WRECK.z)+2.2,tz:WRECK.z-4,r:27,h:8.5,ang:2.55,spd:0}; S.time=0.34; cam.snap=true;
  player.wake=0; player.h.body.rotation.x=-1.45; player.h.g.position.copy(player.pos);
