@@ -21,7 +21,7 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 .hidden{display:none!important}
 .panel{background:var(--panel);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;box-shadow:0 6px 22px rgba(0,0,0,.35)}
-button{font:inherit;color:inherit}
+button{font:inherit;color:inherit;touch-action:manipulation}
 #hud{position:fixed;inset:0;pointer-events:none;height:var(--appH);z-index:var(--z-hud)}
 #hud .pe{pointer-events:auto}
 #res .row span{white-space:nowrap}
@@ -238,6 +238,7 @@ body.dlgOn #toasts{top:auto;bottom:22%}
 body.modalOn #mission{display:none}
 body.modalOn #compass{display:none}
 body.modalOn #prompt{display:none}
+#fpsBox{position:absolute;left:8px;top:calc(72px + env(safe-area-inset-top,0px));z-index:60;background:rgba(6,10,8,.78);border:1px solid rgba(255,233,168,.35);border-radius:8px;color:#c8f0c0;font:600 11px/1.5 ui-monospace,Menlo,Consolas,monospace;padding:5px 8px;pointer-events:none;white-space:pre;font-variant-numeric:tabular-nums}
 #ver{position:absolute;right:10px;bottom:calc(6px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));font-size:11px;opacity:.55;font-weight:700}
 #bAxe.off{opacity:.55;filter:grayscale(.6)}
 @media (prefers-reduced-motion:reduce){
@@ -388,6 +389,7 @@ body.touch.gpsOn #compass{display:none}
   <button id="bJump" class="mb" aria-label="Jump">⤒</button>
  </div>
  <div id="speedo" class="hidden"></div>
+ <div id="fpsBox" class="hidden"></div>
  <button id="dDrv" class="ibtn pe hidden" aria-label="Chauffeur">🧑‍✈️</button>
  <div id="buildBar" class="panel pe hidden">
   <button id="bbRot">⟳</button><button id="bbOk" class="ok">✔</button><button id="bbNo">✖</button>
@@ -410,6 +412,7 @@ body.touch.gpsOn #compass{display:none}
   <button class="btn sec" id="pDay"></button>
   <button class="btn sec" id="pCam"></button>
   <button class="btn sec" id="pQual"></button>
+  <button class="btn sec" id="pFps"></button>
   <button class="btn sec" id="pApp">📱 Mobile App / Full Screen</button>
   <button class="btn sec" id="pRestart"></button>
  </div>
@@ -428,7 +431,7 @@ body.touch.gpsOn #compass{display:none}
   <button class="btn sec" id="btnFull">⛶ Poori Screen</button>
  </div>
  <div class="ctl" id="tCloud" style="margin-top:10px;opacity:.85"></div>
- <div class="ctl" id="tCtl"></div><div id="ver">v27</div>
+ <div class="ctl" id="tCtl"></div><div id="ver">v28</div>
 </div>
 <div id="story" class="hidden"><img id="storyPor" src="data:image/webp;base64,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" alt="" decoding="async" onerror="this.style.display='none'"><div id="storyNm">WAQAS</div><div id="storyTx"></div><div id="storySkip"></div></div>
 <div id="chapter"><div class="c1" id="chA"></div><div class="c2" id="chB"></div></div>
@@ -537,7 +540,8 @@ try{ renderer=new THREE.WebGLRenderer({canvas,antialias:QUALITY==='mid',stencil:
 catch(e){ $('loadTx').textContent='WebGL is not available on this device/browser.'; throw e; }
 // resolution ki bunyaad unchi rakhi hai taake tasveer dhundli na lage; auto-quality
 // (DRS) isay chalte hue achanak nahi girata — neeche DRS wala hissa dekhein
-renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,HQ?2:MQ?(isTouch?1.75:1.5):1.4));
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1,HQ?2:MQ?(isTouch?1.6:1.5):1.35));
+canvas.addEventListener('webglcontextlost',e=>{ e.preventDefault(); try{ saveNowOnLeave(); }catch(_){} const lt=$('loadTx'); if(lt) lt.textContent='Graphics ruk gaya — game dobara kholo, progress save hai.'; });
 { const _vs0=viewSize(); renderer.setSize(_vs0.w,_vs0.h,false); canvas.style.width=_vs0.w+'px'; canvas.style.height=_vs0.h+'px'; }
 renderer.toneMapping=THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure=1.05;
@@ -643,14 +647,14 @@ function computeSky(t){
 }
 
 // ---------- terrain ----------
-const WATER_Y=-1.0, TSIZE=1400, TSEG=HQ?320:MQ?260:200, TVER=4; const WHALF=TSIZE/2, WLIM=WHALF-26; const NORIVER=TVER>=3; // v27: map 800 -> 1400
+const WATER_Y=-1.0, TSIZE=4800, TSEG=HQ?560:MQ?420:340, TVER=5; const KM_M=3.4; const WHALF=TSIZE/2, WLIM=WHALF-26; const NORIVER=TVER>=3; // v28: map 1400 -> 4800, door sheher ~7-8 km (game scale)
 const riverZ0=x=>86+Math.sin(x*0.018)*16+Math.sin(x*0.051+1)*4; const riverZ=x=>NORIVER?-1e6:riverZ0(x);
 const TEMPLE={x:-215,z:-198}; const TEMPLE_H=NORIVER?0.95:3.2; const POND={x:-54,z:68,r:17};
 function baseHeight(x,z){
  if(NORIVER){ let h=0.62+fbm(x*0.03+11,z*0.03-7)*0.1; const d=Math.hypot(x,z);
   h+=(fbm(x*0.011+4,z*0.011-2)*1.9+0.3)*smooth(42,130,d);
   h+=fbm(x*0.045-9,z*0.045+6)*0.35*smooth(24,65,d);
-   h+=(fbm(x*0.008-21,z*0.008+13)*1.5+0.2)*smooth(300,520,d); // bahar ki zameen: halki lehrain, sheheron par FLAT hamwaar karta hai
+   h+=(fbm(x*0.008-21,z*0.008+13)*1.1+0.15)*smooth(300,900,d); // bahar ki zameen: halki lehrain, sheheron par FLAT hamwaar karta hai
   const mx=Math.max(Math.abs(x),Math.abs(z));
   const e=smooth(WHALF-72,WHALF-14,mx+fbm(x*0.025,z*0.025)*16)*(1-smooth(WHALF-10,WHALF,mx)); h+=e*e*6.5+e*fbm(x*0.04+5,z*0.04)*2; // pahariyan khatam: sirf kinare par halki si unchai, qilon ke aas paas hamwaar zameen
   const td=Math.hypot(x-TEMPLE.x,z-TEMPLE.z); h=lerp(TEMPLE_H,h,smooth(15,36,td));
@@ -766,8 +770,8 @@ function colorTerrainVertex(i){
  const x=tPos.getX(i),z=tPos.getZ(i),h=tPos.getY(i),slope=1-tGeo.attributes.normal.getY(i);
  const n=fbm(x*0.06+3,z*0.06-7)*0.5+0.5,n2=vnoise(x*0.35,z*0.35)*0.5+0.5;
  let r=0.88+0.07*n+0.025*n2,g=0.89+0.06*n+0.02*n2,b=0.87+0.05*n;
- const dry=smooth(0.42,0.98,fbm(x*0.016-40,z*0.016+12)*0.5+0.5); r*=1+0.07*dry; g*=1+0.02*dry; b*=1-0.04*dry;
- let wd=smooth(0.5,0.99,fbm(x*0.032+7,z*0.032-3)*0.5+0.5)*0.05;
+ const dry=smooth(0.42,0.98,fbm(x*0.016-40,z*0.016+12)*0.5+0.5); r*=1+0.025*dry; g*=1+0.008*dry; b*=1-0.015*dry;
+ let wd=smooth(0.62,0.99,fbm(x*0.032+7,z*0.032-3)*0.5+0.5)*0.018;
  wd=Math.max(wd,1-smooth(WATER_Y+0.2,WATER_Y+1.6,h));
  if(h<WATER_Y){ wd=1; const k=smooth(WATER_Y,WATER_Y-2.5,h); // pani ke neeche raitli teh, sabz nahi
    r=lerp(0.72,0.3,k); g=lerp(0.66,0.32,k); b=lerp(0.52,0.34,k); }
@@ -794,7 +798,7 @@ terrainMat.onBeforeCompile=sh=>{ Object.assign(sh.uniforms,{tG:{value:TX.grass.m
   float zbr=texture2D(tG,vTW.xz*0.11+vec2(0.53,0.21)).g;
   float zn1=fract(sin(dot(floor(vTW.xz*1.7),vec2(127.1,311.7)))*43758.5453);
   float zn2=texture2D(tD,vTW.xz*0.045+vec2(0.71,0.13)).r;
-  zw.y=clamp(zw.y+(zbr-0.32)*0.1+(zn2-0.5)*0.08+(zn1-0.5)*0.03,0.0,1.0); zw.x=max(0.0,1.0-zw.y-zw.z); zw/=max(zw.x+zw.y+zw.z,0.001);
+  zw.y=clamp(zw.y+(zbr-0.32)*0.035+(zn2-0.5)*0.03,0.0,1.0); zw.x=max(0.0,1.0-zw.y-zw.z); zw/=max(zw.x+zw.y+zw.z,0.001);
   vec3 ztex=zg*zw.x+zd*zw.y+zr*zw.z; ztex=mix(ztex,vec3(0.3,0.4,0.19)*zw.x+vec3(0.42,0.33,0.2)*zw.y+vec3(0.42,0.42,0.4)*zw.z,smoothstep(80.0,200.0,zdist)*0.16);
   float zsp=texture2D(tD,vTW.xz*0.9+vec2(0.17,0.71)).g; ztex*=0.94+0.12*zsp; diffuseColor.rgb*=ztex;`)
   .replace('#include <normal_fragment_maps>',`
@@ -818,14 +822,23 @@ function roadY(x,z){ const c=meshHeight(x,z); let m=c;
  return Math.min(m,c+0.05)+0.065; }
 const groundY=heightAt; // oonchai ka ek hi hisaab (zameen + pul)
 function applyFlatten(cx,cz,R){
- for(let i=0;i<NV;i++){ const x=tPos.getX(i),z=tPos.getZ(i); if(Math.abs(x-cx)>R||Math.abs(z-cz)>R) continue; tPos.setY(i,terrainH(x,z)); }
- tGeo.computeVertexNormals();
- for(let i=0;i<NV;i++){ const x=tPos.getX(i),z=tPos.getZ(i); if(Math.abs(x-cx)>R||Math.abs(z-cz)>R) continue; colorTerrainVertex(i); }
- tPos.needsUpdate=true; tGeo.attributes.color.needsUpdate=true; tGeo.attributes.splat.needsUpdate=true; tGeo.computeBoundingSphere();
+ // v28: sirf mutasir hisa dobara banta hai — pehle har imarat par poori
+ // terrain (160k+ vertices) ke normals dobara bante thay, yahi jhatka/crash tha
+ const st=TSIZE/TSEG,W=TSEG+1;
+ const ix0=Math.max(0,Math.floor((cx-R+TSIZE/2)/st)),ix1=Math.min(TSEG,Math.ceil((cx+R+TSIZE/2)/st));
+ const iz0=Math.max(0,Math.floor((cz-R+TSIZE/2)/st)),iz1=Math.min(TSEG,Math.ceil((cz+R+TSIZE/2)/st));
+ for(let iz=iz0;iz<=iz1;iz++) for(let ix=ix0;ix<=ix1;ix++){ const i=iz*W+ix; tPos.setY(i,terrainH(tPos.getX(i),tPos.getZ(i))); }
+ const nrm=tGeo.attributes.normal;
+ for(let iz=iz0;iz<=iz1;iz++) for(let ix=ix0;ix<=ix1;ix++){ const i=iz*W+ix;
+  const xl=tPos.getY(iz*W+Math.max(0,ix-1)),xr=tPos.getY(iz*W+Math.min(TSEG,ix+1));
+  const zu=tPos.getY(Math.max(0,iz-1)*W+ix),zd=tPos.getY(Math.min(TSEG,iz+1)*W+ix);
+  let nx=(xl-xr)/(2*st),nz=(zu-zd)/(2*st); const l=Math.hypot(nx,1,nz); nrm.setXYZ(i,nx/l,1/l,nz/l);
+  colorTerrainVertex(i); }
+ tPos.needsUpdate=true; nrm.needsUpdate=true; tGeo.attributes.color.needsUpdate=true; tGeo.attributes.splat.needsUpdate=true;
 }
 
 // ---------- water (depth-tinted, foam at shores, scrolling ripples) ----------
-const water=(()=>{ const g=new THREE.PlaneGeometry(TSIZE,TSIZE,HQ?260:MQ?180:130,HQ?260:MQ?180:130); g.rotateX(-Math.PI/2); const p=g.attributes.position,dep=new Float32Array(p.count);
+const water=(()=>{ const g=new THREE.PlaneGeometry(TSIZE,TSIZE,HQ?180:MQ?120:90,HQ?180:MQ?120:90); g.rotateX(-Math.PI/2); const p=g.attributes.position,dep=new Float32Array(p.count);
  for(let i=0;i<p.count;i++) dep[i]=clamp(WATER_Y-baseHeight(p.getX(i),p.getZ(i)),-1,6); g.setAttribute('wdepth',new THREE.BufferAttribute(dep,1));
  const m=new THREE.MeshStandardMaterial({color:0xffffff,roughness:0.14,metalness:0,transparent:true,normalMap:TX.water,normalScale:new THREE.Vector2(0.34,0.34),envMapIntensity:0.5});
  m.onBeforeCompile=sh=>{ sh.uniforms.uTime=U.time;
@@ -970,7 +983,7 @@ function instM(it,x,y,z,rx,ry,rz,sx,sy,sz){ dummy.position.set(x,y,z); dummy.rot
 
 // ---------- place vegetation ----------
 const trees=[],rocks=[],bushes=[];
-{ let att=0; while(trees.length<(HQ?2700:MQ?2050:1450)&&att<70000){ att++; const x=rr(-655,655),z=rr(-655,655); const h=baseHeight(x,z); if(h<WATER_Y+0.5) continue; const d=Math.hypot(x,z); if(d<15||reserved(x,z,2)) continue;
+{ let att=0; while(trees.length<(HQ?2700:MQ?2050:1450)&&att<90000){ att++; const oR=rand()<0.55?680:2280; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.5) continue; const d=Math.hypot(x,z); if(d<15||reserved(x,z,2)) continue;
   const dens=d<35?0.4:d<60?0.62:0.9; if(rand()>dens) continue;
   const sl=Math.abs(baseHeight(x+1,z)-h)+Math.abs(baseHeight(x,z+1)-h); if(sl>1.3) continue;
   let ok=true; gQuery(x,z,3.3,o=>{ if(o.kind==='tree'&&(o.x-x)**2+(o.z-z)**2<3.3*3.3) ok=false; }); if(!ok) continue;
@@ -982,12 +995,12 @@ for(let i=0;i<3;i++){ const its=trees.filter(t=>t.type===i); chunked(TREE_GEO[i]
 const stumpItems=trees.map(t=>({x:t.x,z:t.z,y:t.y,ry:t.ry,s:t.s,tree:t}));
 function setStump(st,k){ instM(st,st.x,st.y-0.05,st.z,0,st.ry,0,st.s*k,st.s*k,st.s*k); }
 chunked(stumpGeo,stumpMat,stumpItems,VCH,(st,k)=>setStump(st,k)); stumpItems.forEach(st=>{ st.tree.stump=st; setStump(st,0); });
-{ let att=0; while(rocks.length<430&&att<16000){ att++; const near=rocks.length<16; const a=rand()*Math.PI*2, dd=near?rr(16,42):rr(20,180); const x=near?START.x+Math.cos(a)*dd:rr(-645,645), z=near?START.z+Math.sin(a)*dd:rr(-645,645);
+{ let att=0; while(rocks.length<430&&att<16000){ att++; const near=rocks.length<16; const a=rand()*Math.PI*2, dd=near?rr(16,42):rr(20,180); const x=near?START.x+Math.cos(a)*dd:rr(-2200,2200), z=near?START.z+Math.sin(a)*dd:rr(-2200,2200);
   const h=baseHeight(x,z); if(h<WATER_Y+0.4||reserved(x,z,2)||Math.hypot(x,z)<13) continue; let ok=true; gQuery(x,z,3,o=>{ if((o.x-x)**2+(o.z-z)**2<9) ok=false; }); if(!ok) continue;
   const s=rr(0.6,1.4),sx=rr(0.8,1.4),sy=rr(0.7,1.1),sz=rr(0.8,1.3); const r={kind:'rock',x,z,y:meshHeight(x,z),s,sx,sy,sz,ry:rr(0,6.28),hp:4,state:'alive',re:0,rad:0.95*s*Math.max(sx,sz)}; rocks.push(r); gAdd(r); } }
 function setRock(r,k){ instM(r,r.x,r.y-0.25*r.s,r.z,0,r.ry,0,r.s*r.sx*k,r.s*r.sy*k,r.s*r.sz*k); }
 chunked(rockGeo,rockMat,rocks,VCH,(r,k)=>setRock(r,k));
-{ let att=0; while(bushes.length<310&&att<14000){ att++; const near=bushes.length<12; const a=rand()*Math.PI*2, dd=near?rr(11,36):rr(20,150); const x=near?START.x+Math.cos(a)*dd:rr(-630,630), z=near?START.z+Math.sin(a)*dd:rr(-630,630);
+{ let att=0; while(bushes.length<310&&att<14000){ att++; const near=bushes.length<12; const a=rand()*Math.PI*2, dd=near?rr(11,36):rr(20,150); const x=near?START.x+Math.cos(a)*dd:rr(-2200,2200), z=near?START.z+Math.sin(a)*dd:rr(-2200,2200);
   const h=baseHeight(x,z); if(h<WATER_Y+0.5||reserved(x,z,1.5)||Math.hypot(x,z)<12) continue; let ok=true; gQuery(x,z,2.5,o=>{ if((o.x-x)**2+(o.z-z)**2<6.25) ok=false; }); if(!ok) continue;
   const b={kind:'bush',x,z,y:meshHeight(x,z),s:rr(0.85,1.2),ry:rr(0,6.28),berries:true,state:'alive',re:0}; bushes.push(b); gAdd(b); } }
 function setBush(b,k){ instM(b,b.x,b.y-0.14,b.z,0,b.ry,0,b.s*k,b.s*k,b.s*k); }
@@ -1002,9 +1015,9 @@ chunked(aoGeo,aoMat,aoItems,VCH,(a,k)=>setAO(a,k),{cast:false,recv:false}); aoIt
 
 // small vegetation (chunked + distance culled)
 const grassItems=[],fernItems=[],flowerItems=[];
-{ const NG=HQ?19000:MQ?11500:6000; let att=0; while(grassItems.length<NG&&att<NG*4){ att++; const oR=rand()<0.45?655:215; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6) continue; if(Math.abs(baseHeight(x+1,z)-h)>0.9) continue; grassItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.65,1.05)}); }
-  const NF=HQ?2200:MQ?1250:750; att=0; while(fernItems.length<NF&&att<NF*5){ att++; const oR=rand()<0.4?640:200; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.65||Math.hypot(x,z)<11||reserved(x,z)) continue; fernItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.6,1.0)}); }
-  const NFl=HQ?950:MQ?560:340; att=0; while(flowerItems.length<NFl&&att<NFl*5){ att++; const oR=rand()<0.35?620:130; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6) continue; flowerItems.push({x,z,y:meshHeight(x,z),ry:0,s:rr(0.55,0.85),c:pick([0xe8d24a,0xf2eee0,0xd86a92,0xe07a34,0xa87fc8])}); } }
+{ const NG=HQ?19000:MQ?11500:6000; let att=0; while(grassItems.length<NG&&att<NG*4){ att++; const oR=rand()<0.3?1500:260; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6) continue; if(Math.abs(baseHeight(x+1,z)-h)>0.9) continue; grassItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.65,1.05)}); }
+  const NF=HQ?2200:MQ?1250:750; att=0; while(fernItems.length<NF&&att<NF*5){ att++; const oR=rand()<0.3?1400:230; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.65||Math.hypot(x,z)<11||reserved(x,z)) continue; fernItems.push({x,z,y:meshHeight(x,z),ry:rr(0,6.28),s:rr(0.6,1.0)}); }
+  const NFl=HQ?950:MQ?560:340; att=0; while(flowerItems.length<NFl&&att<NFl*5){ att++; const oR=rand()<0.3?1300:160; const x=rr(-oR,oR),z=rr(-oR,oR); const h=baseHeight(x,z); if(h<WATER_Y+0.6) continue; flowerItems.push({x,z,y:meshHeight(x,z),ry:0,s:rr(0.55,0.85),c:pick([0xe8d24a,0xf2eee0,0xd86a92,0xe07a34,0xa87fc8])}); } }
 const setSmall=(it,k)=>instM(it,it.x,it.y-0.04,it.z,0,it.ry,0,it.s*k,it.s*k,it.s*k);
 const smallMeshes=[...chunked(grassGeo,grassMat,grassItems,GCH,setSmall,{cast:false}),...chunked(fernGeo,fernMat,fernItems,GCH,setSmall,{cast:false}),...chunked(flowerGeo,flowerMat,flowerItems,GCH,setSmall,{cast:false,color:it=>new THREE.Color(it.c)})];
 let cullT=0;
@@ -1012,7 +1025,8 @@ function cullSmall(){ const cx=camera.position.x,cz=camera.position.z,cm=PERF.cu
  const sd=(HQ?125:MQ?100:82)*cm, vd=(scene.fog.far*1.03)*cm;
  for(const m of vegMeshes){ const c=m.userData.c,d=(m.userData.cs<=GCH?sd:vd)+m.userData.cs*0.72; m.visible=(c.x-cx)**2+(c.z-cz)**2<d*d; }
  const bd=(scene.fog.far*1.06)*cm,bd2=bd*bd;
- for(const b of buildings){ if(b.g) b.g.visible=(b.x-cx)**2+(b.z-cz)**2<bd2; } }
+ for(const b of buildings){ if(b.g) b.g.visible=(b.x-cx)**2+(b.z-cz)**2<bd2; }
+ if(typeof CAP!=='undefined'&&CAP.g&&S.center) CAP.g.visible=(S.center.x-cx)**2+(S.center.z-cz)**2<(scene.fog.far*1.35+240)**2; }
 
 function clearAround(x,z,r){
  const r2=r*r;
@@ -1198,6 +1212,13 @@ function makeHuman(o={}){
  if(o.hat){ hpart(P.cloth,xf(new THREE.CylinderGeometry(0.074,0.088,0.08,segs(18)),[0,1.8,0.0],[-0.05,0,0]),o.hat,'head',3); hpart(P.cloth,xf(new THREE.CylinderGeometry(0.16,0.16,0.008,segs(22)),[0,1.765,0.0],[-0.05,0,0]),shade(o.hat,0.9),'head',3); hpart(P.cloth,xf(new THREE.CylinderGeometry(0.089,0.089,0.016,segs(18)),[0,1.775,0.0],[-0.05,0,0]),0x3a2a1a,'head',3); }
  if(o.pilotCap){ hpart(P.cloth,xf(new THREE.SphereGeometry(0.09,segs(16),segs(10),0,Math.PI*2,0,Math.PI*0.5),[0,1.725,0.005],[-0.1,0,0],[1,0.7,1.08]),0x23324a,'head',3); hpart(P.cloth,xf(new THREE.BoxGeometry(0.11,0.008,0.06),[0,1.735,0.1],[-0.25,0,0]),0x18202e,'head',2); }
  if(o.helmet) hpart(P.cloth,xf(new THREE.SphereGeometry(0.098,segs(16),segs(10),0,Math.PI*2,0,Math.PI*0.55),[0,1.7,0.008]),o.helmetCol??0x7a7f86,'head',2);
+ if(o.ninja){ const nc=o.ninjaCol??0x101014;
+  hpart(P.cloth,xf(new THREE.SphereGeometry(0.094,segs(16),segs(12),0,Math.PI*2,0,Math.PI*0.62),[0,1.705,-0.004]),nc,'head',3);
+  hpart(P.cloth,xf(new THREE.CylinderGeometry(0.088,0.082,0.17,segs(16),1,true,Math.PI*0.62,Math.PI*1.76),[0,1.615,0.0]),nc,'head',3);
+  hpart(P.cloth,xf(new THREE.BoxGeometry(0.13,0.075,0.03),[0,1.612,0.078],[0.12,0,0]),nc,'head',3);
+  hpart(P.cloth,xf(new THREE.TorusGeometry(0.09,0.014,6,segs(18)),[0,1.728,0.0],[Math.PI/2-0.08,0,0],[1,1.05,1]),o.ninjaBand??0xc1121f,'head',3);
+  hpart(P.cloth,xf(new THREE.BoxGeometry(0.03,0.2,0.012),[-0.055,1.56,-0.085],[0.15,0,0.12]),o.ninjaBand??0xc1121f,'head',3);
+  hpart(P.cloth,xf(new THREE.BoxGeometry(0.03,0.16,0.012),[-0.02,1.58,-0.09],[0.15,0,-0.08]),o.ninjaBand??0xc1121f,'head',3); }
  if(o.glasses){ for(const s of [-1,1]){ hpart(P.cloth,new THREE.TorusGeometry(0.016,0.0022,6,14).translate(s*0.031,1.684,0.098),0x1a1a1a,'head'); hpart(P.cloth,xf(new THREE.BoxGeometry(0.003,0.003,0.09),[s*0.076,1.688,0.055]),0x1a1a1a,'head'); } hpart(P.cloth,new THREE.BoxGeometry(0.016,0.003,0.003).translate(0,1.687,0.1),0x1a1a1a,'head'); }
  // --- arms ---
  for(const [s,sx] of [['L',-1],['R',1]]){ const ax=sx*sh;
@@ -1263,10 +1284,10 @@ function makeHuman(o={}){
   const scar=()=>BX(0.006,0.045,0.006,-0.048,1.66,0.088,0x8a4a3a,'head',[0,0,0.65]);
   switch(D){
    case 'waqas': case 'waqasRoyal': { const royal=D==='waqasRoyal';
-    sash(0x8e1f24,royal?GOLD:null); belt(); trimV(royal?GOLD:BRASS); necklace(BRASS,0xd8c8a0);
+    sash(0x141414,GOLD); belt(0x141414,GOLD); trimV(GOLD); necklace(BRASS,0xd8c8a0);
     if(!royal) headband(); scar(); wrists(LEATHER); bootCuffs(LEATHER);
     book(-0.198,0.9,0.025,0x6a3d1e,'hips',[0,-0.4,0.06]); sheath(1,0.44); pouch(0.17,0.93,-0.05);
-    TO(0.238,0.013,0,0.565,0,royal?GOLD:0xa8232a,'hips',[Math.PI/2,0,0],[1.05,0.74,1]);
+    TO(0.238,0.013,0,0.565,0,GOLD,'hips',[Math.PI/2,0,0],[1.05,0.74,1]);
     break; }
    case 'sameer': BX(0.17,0.42,0.016,0,1.28,0.112,0xe8dcc4); vest(0x54381e); scarf(0x5a3a26); necklace(0x8a6a3a);
     BX(0.37,0.25,0.014,0,1.12,0.168,0xd8c096,'chest',[-0.12,0,0]); CY(0.027,0.027,0.41,0,0.995,0.182,0xb89868,'chest',[0,0,Math.PI/2]);
@@ -1426,8 +1447,8 @@ function makeLanternProp(){ const g=new THREE.Group(); g.add(box(0.11,0.15,0.11,
 function makeCrown(){ const g=new THREE.Group(); const gm=M(0xe0b13a,{metalness:0.9,roughness:0.25,side:THREE.DoubleSide}); g.add(mk(new THREE.CylinderGeometry(0.094,0.088,0.06,16,1,true),gm,0,0,0)); for(let i=0;i<8;i++){ const a=i/8*Math.PI*2; g.add(mk(new THREE.ConeGeometry(0.018,0.06,5),MAT.gold,Math.sin(a)*0.091,0.058,Math.cos(a)*0.091)); g.add(sph(0.011,M(i%2?0xc8102e:0x1f6fd0,{roughness:0.2,metalness:0.3}),Math.sin(a)*0.095,0.008,Math.cos(a)*0.095,6,4)); } g.position.set(0,0.205,0.005); g.rotation.x=-0.06; return g; }
 // Main characters dressed from their design sheets (colours, pagri/taaj, sash, props).
 const CHAR_LOOK={
- waqas:{skin:0xb57a52,shirt:0x2e5a38,pants:0xd9cdb2,shoes:0x6a4526,sole:0x241610,outfit:'kurta',boots:true,rolled:true,hairCol:0x120d0a,beard:0x17110c,mustache:true,design:'waqas',scale:1.02},
- waqasRoyal:{skin:0xb57a52,shirt:0x174a34,pants:0xcfc4a8,shoes:0x4a2e1a,sole:0x241610,outfit:'kurta',boots:true,rolled:true,hairCol:0x120d0a,beard:0x17110c,mustache:true,design:'waqasRoyal',scale:1.03},
+ waqas:{skin:0xb57a52,shirt:0xc1121f,pants:0x8f0f1a,shoes:0x6a4526,sole:0x241610,outfit:'kurta',boots:true,rolled:true,hairCol:0x120d0a,beard:0x17110c,mustache:true,design:'waqas',scale:1.02},
+ waqasRoyal:{skin:0xb57a52,shirt:0xd90429,pants:0x8f0f1a,shoes:0x4a2e1a,sole:0x241610,outfit:'kurta',boots:true,rolled:true,hairCol:0x120d0a,beard:0x17110c,mustache:true,design:'waqasRoyal',scale:1.03},
  rehmat:{skin:0xb57d56,shirt:0xe9dfc8,pants:0xe9dfc8,shoes:0x6a3d20,outfit:'kurta',hairCol:0xe9e5dc,beard:0xeeeae2,beardLong:true,stick:true,design:'rehmat',scale:0.97,hunch:0.12},
  zoya:{female:true,skin:0xc98f66,shirt:0x59613c,pants:0x3a3128,shoes:0x4a2c18,boots:true,outfit:'jacket',hairCol:0x1a120c,hairStyle:'long',design:'zoya',scale:0.99},
  sameer:{skin:0xb57d56,shirt:0x6a4a2e,pants:0x4a3a28,shoes:0x4a2c18,outfit:'explorer',rolled:true,hairCol:0x6a625a,beard:0x8a8378,mustache:true,glasses:true,design:'sameer',scale:1.01},
@@ -1740,7 +1761,7 @@ function collideWorld(pos,rad){ gQuery(pos.x,pos.z,5,o=>{ if(o.state!=='alive') 
  for(const c of TRAFFIC) carBox(pos,rad,c.m.g.position.x,c.m.g.position.z,c.m.g.rotation.y,0.92,2.1);
  if(horse&&!horse.ridden&&!horse.dead) pushCircle(pos,horse.pos.x,horse.pos.z,0.85+rad);
  for(const h of RHORSES) if(!h.dead) pushCircle(pos,h.pos.x,h.pos.z,0.85+rad);
- for(const w of WALL_COL) pushCircle(pos,w.x,w.z,w.c+rad); // qila/camp ki baarh paidal ko bhi roke
+ for(const w of WALL_COL){ const dx=pos.x-w.x,dz=pos.z-w.z,rr=w.c+rad; if(dx*dx+dz*dz<rr*rr) pushCircle(pos,w.x,w.z,rr); } // qila/camp ki baarh paidal ko bhi roke
  if(typeof WALL!=='undefined'&&S.wall&&S.wall.started&&WALL.pieces){ const built=Math.max(0,(S.wall.built||0)-1-(WALL.gateCount||1)+1);
   for(let i=0;i<Math.min(built,WALL.pieces.length);i++){ const q=WALL.pieces[i],dx=pos.x-q.x,dz=pos.z-q.z; if(dx*dx+dz*dz>36) continue;
    if(q.ax==='x') pushBox(pos,q.x,q.z,0,4.03,0.85,rad); else pushBox(pos,q.x,q.z,Math.PI/2,4.03,0.85,rad); } } }
@@ -1858,7 +1879,7 @@ function updateTrees(dt){
  for(let i=FALLING.length-1;i>=0;i--){ const f=FALLING[i]; f.time+=dt; const a=Math.min(1.5,1.1*f.time*f.time); f.inner.rotation.x=a;
   if(!f.landed&&a>=1.5){ f.landed=true; const t=f.t; SFX.treeFall(t); t.state='stump'; t.re=elapsed+160; S.stats.trees++; addRes('w',6,t.x,t.y+2.5,t.z); const ox=t.x+Math.sin(f.outer.rotation.y)*4,oz=t.z+Math.cos(f.outer.rotation.y)*4; burst(ox,heightAt(ox,oz)+0.3,oz,18,0x8a7a5a,{sp:3.5,up:1.2,size:0.6,grow:2,life:1.2,g:1,op:0.5}); }
   if(f.time>2.2) f.outer.position.y-=dt*1.6;
-  if(f.time>3.4){ scene.remove(f.outer); FALLING.splice(i,1); } }
+  if(f.time>3.4){ scene.remove(f.outer); freeObj(f.outer); FALLING.splice(i,1); } }
  for(const t of trees){ if(t.shake>0&&t.state==='alive'){ t.shake-=dt; setTree(t,1,t.shake>0?Math.sin(elapsed*45)*0.045*(t.shake/0.3):0); } }
  for(let i=GROWING.length-1;i>=0;i--){ const t=GROWING[i]; t.k=Math.min(1,t.k+dt*0.45); setTree(t,t.k); if(t.k>=1){ t.state='alive'; GROWING.splice(i,1); } }
 }
@@ -1915,7 +1936,7 @@ class Villager{
    else { this.wait-=dt; if(this.wait<=0) this.walk=this.pickTarget(); } }
   if(this.hidden) return;
   if(pd(this.pos)<42){ for(const v of villagers){ if(v===this||v.hidden) continue; const dx=this.pos.x-v.pos.x,dz=this.pos.z-v.pos.z,d2=dx*dx+dz*dz; if(d2<1.21&&d2>1e-6){ const d=Math.sqrt(d2),k=(1.1-d)*0.5; this.pos.x+=dx/d*k; this.pos.z+=dz/d*k; } }
-   for(const u of units){ if(u.dead) continue; const dx=this.pos.x-u.pos.x,dz=this.pos.z-u.pos.z,d2=dx*dx+dz*dz; if(d2<1.44&&d2>1e-6){ const d=Math.sqrt(d2),k=(1.2-d)*0.45; this.pos.x+=dx/d*k; this.pos.z+=dz/d*k; } }
+   for(const u of units){ if(u.dead||u.hidden) continue; const dx=this.pos.x-u.pos.x,dz=this.pos.z-u.pos.z,d2=dx*dx+dz*dz; if(d2<1.44&&d2>1e-6){ const d=Math.sqrt(d2),k=(1.2-d)*0.45; this.pos.x+=dx/d*k; this.pos.z+=dz/d*k; } }
    const dx=this.pos.x-player.pos.x,dz=this.pos.z-player.pos.z,d2=dx*dx+dz*dz,pr=player.mount?2.2:0.9; if(d2<pr*pr&&d2>1e-6&&!this.comp){ const d=Math.sqrt(d2),k=(pr-d)*0.55; this.pos.x+=dx/d*k; this.pos.z+=dz/d*k; }
    }
   this.pos.y=Math.max(groundY(this.pos.x,this.pos.z)+0.02,WATER_Y-1.05);
@@ -1990,12 +2011,17 @@ class Wolf{
 }
 function spawnPack(n,cx=S.center.x,cz=S.center.z,dd=[52,70]){ const a=rrR(0,6.28); for(let i=0;i<n;i++){ const aa=a+rrR(-0.5,0.5),d=rrR(dd[0],dd[1]); const p=findLand(cx+Math.sin(aa)*d,cz+Math.cos(aa)*d); wolves.push(new Wolf(p.x,p.z)); } SFX.howl(); toast('🐺 '+T(UI.wolvesCome)); }
 function wolfRaid(n,force){ if(isNightTime()||NO_NIGHT){ spawnPack(n); if(NO_NIGHT&&mode==='play') toast('🐺 '+T(UI.wolvesCome)); } else { S.pendingRaid=n; if(force) S.ffTo=0.8; } }
-function updateWolves(dt){ for(let i=wolves.length-1;i>=0;i--){ const w=wolves[i]; w.update(dt); if(w.remove){ scene.remove(w.m.g); wolves.splice(i,1); } } }
+function updateWolves(dt){ for(let i=wolves.length-1;i>=0;i--){ const w=wolves[i]; w.update(dt); if(w.remove){ scene.remove(w.m.g); freeObj(w.m.g); wolves.splice(i,1); } } }
 function nearestWolf(){ let b=null,bd=1e9; for(const w of wolves){ if(w.dead) continue; const d=pd(w.pos); if(d<bd){bd=d;b=w;} } return b?{x:b.pos.x,z:b.pos.z,h:2.2}:null; }
+const ARROW_POOL=[],_av1=new THREE.Vector3(),_av2=new THREE.Vector3();
+function spawnArrow(from,w,dur){ let m=ARROW_POOL.pop();
+ if(!m){ m=new THREE.Mesh(arrowGeo,arrowMat); m.frustumCulled=false; }
+ m.position.copy(from); m.visible=true; scene.add(m);
+ ARROWS.push({m,from:from.clone(),w,t:0,dur}); }
 function updateTowers(dt){ for(const b of buildings){ if(b.type!=='tower'||b.rise<1) continue; b.cd-=dt; if(b.cd>0) continue; let best=null,bd=40*40; for(const w of wolves){ if(w.dead||w.flee) continue; const d=(w.pos.x-b.x)**2+(w.pos.z-b.z)**2; if(d<bd){bd=d;best=w;} } for(const u of units){ if(u.team!=='enemy'||u.dead) continue; const d=(u.pos.x-b.x)**2+(u.pos.z-b.z)**2; if(d<bd){bd=d;best=u;} }
-  if(best){ b.cd=S.flags.towerBoost?0.9:1.5; const from=new THREE.Vector3(b.x,b.y+7.4,b.z); const m=new THREE.Mesh(arrowGeo,arrowMat); m.position.copy(from); scene.add(m); ARROWS.push({m,from,w:best,t:0,dur:Math.max(0.3,Math.sqrt(bd)/40)}); if(pd(b)<50) SFX.arrow(b); } else b.cd=0.4; }
- for(let i=ARROWS.length-1;i>=0;i--){ const a=ARROWS[i]; a.t+=dt; const k=Math.min(1,a.t/a.dur); const to=_lv.set(a.w.pos.x,a.w.pos.y+0.8,a.w.pos.z); const prev=a.m.position.clone(); a.m.position.lerpVectors(a.from,to,k); a.m.position.y+=Math.sin(k*Math.PI)*2.5; a.m.lookAt(prev.lerp(a.m.position,2));
-  if(k>=1){ if(!a.w.dead) a.w.hit(1,a.from); scene.remove(a.m); ARROWS.splice(i,1); } } }
+  if(best){ b.cd=S.flags.towerBoost?0.9:1.5; spawnArrow(_av1.set(b.x,b.y+7.4,b.z),best,Math.max(0.3,Math.sqrt(bd)/40)); if(pd(b)<50) SFX.arrow(b); } else b.cd=0.4; }
+ for(let i=ARROWS.length-1;i>=0;i--){ const a=ARROWS[i]; a.t+=dt; const k=Math.min(1,a.t/a.dur); const to=_lv.set(a.w.pos.x,a.w.pos.y+0.8,a.w.pos.z); _av2.copy(a.m.position); a.m.position.lerpVectors(a.from,to,k); a.m.position.y+=Math.sin(k*Math.PI)*2.5; a.m.lookAt(_av2.lerp(a.m.position,2));
+  if(k>=1){ if(!a.w.dead) a.w.hit(1,a.from); scene.remove(a.m); a.m.visible=false; ARROW_POOL.push(a.m); ARROWS.splice(i,1); } } }
 
 // ---------- buildings ----------
 function counts(){ const n={}; for(const k in BDEF) n[k]=0; for(const b of buildings) n[b.type]++; return n; }
@@ -2056,7 +2082,7 @@ function updatePlacing(){ if(!placing) return; const d=BDEF[placing.type]; const
  const m=placing.ok?ghostOk:ghostBad; if(placing.m!==m){ placing.g.traverse(o=>{ if(o.isMesh) o.material=m; }); placing.m=m; } }
 function confirmPlace(){ if(!placing) return; const d=BDEF[placing.type]; if(!placing.ok){ toast('⚠️ '+T(UI.cantPlace)); SFX.error(); return; } if(!canAfford(d.cost)){ toast(T(UI.notEnough)); SFX.error(); return; }
  pay(d.cost); const t=placing.type,x=placing.x,z=placing.z,rot=placing.g.rotation.y; cancelPlace(); placeBuilding(t,x,z,rot); }
-function cancelPlace(){ if(!placing) return; scene.remove(placing.g); placing=null; $('buildBar').classList.add('hidden'); }
+function cancelPlace(){ if(!placing) return; scene.remove(placing.g); freeObj(placing.g); placing=null; $('buildBar').classList.add('hidden'); }
 
 // ---------- time, raids, sleep ----------
 const passed=(a,b,x)=>a<=b?(a<x&&b>=x):(a<x||b>=x);
@@ -2070,7 +2096,7 @@ function advanceTime(dt){ if(NO_NIGHT){ S.ffTo=null; if(S.time>0.76||S.time<0.24
  if(mode==='play'||mode==='cutscene'){ if(passed(prev,S.time,0.79)) onNightStart(); if(passed(prev,S.time,0.21)) onMorning(); } }
 function onNightStart(){ if(mode!=='play') return; toast('🌙 '+T(UI.nightFalls)); if(S.pendingRaid){ const n=S.pendingRaid; S.pendingRaid=0; spawnPack(n); } else if(S.flags.wolves&&villagers.length>1&&!(S.flags.war&&Math.random()<0.5)) spawnPack(Math.min(2+Math.floor(S.day/3),6)); maybeRaid(); }
 function onMorning(){ if(mode!=='play') return; toast('☀️ '+T(UI.morning)); for(const w of wolves) w.flee=true; }
-async function sleepNight(){ if(!isNightTime()) return; const prevMode=mode; mode='cutscene'; await fade(1,700); if(S.time>0.5) S.day++; S.time=0.25; for(const w of wolves) scene.remove(w.m.g); wolves.length=0; S.pendingRaid=0; player.hp=100; computeSky(S.time); refreshEnv(true); await wait(500); mode=prevMode==='cutscene'?'play':prevMode; await fade(0,700); toast('☀️ '+T(UI.morning)); saveSoon(); }
+async function sleepNight(){ if(!isNightTime()) return; const prevMode=mode; mode='cutscene'; await fade(1,700); if(S.time>0.5) S.day++; S.time=0.25; for(const w of wolves){ scene.remove(w.m.g); freeObj(w.m.g); } wolves.length=0; S.pendingRaid=0; player.hp=100; computeSky(S.time); refreshEnv(true); await wait(500); mode=prevMode==='cutscene'?'play':prevMode; await fade(0,700); toast('☀️ '+T(UI.morning)); saveSoon(); }
 
 // ---------- economy ----------
 let econT=0,migT=0,leaveT=0,noRoomT=0;
@@ -2253,7 +2279,7 @@ async function coronation(){
  player.pos.set(step.x,heightAt(step.x,step.z),step.z); player.rot=pal.rot; player.vel.set(0,0,0);
  const face={x:step.x,z:step.z};
  villagers.forEach((v,i)=>{ const row=Math.floor(i/9),col=(i%9)-4; const gx=pal.x+fx*(16.5+row*1.7)+sx*(col*1.5+(row%2)*0.7)+sx*rrR(-0.2,0.2), gz=pal.z+fz*(16.5+row*1.7)+sz*(col*1.5+(row%2)*0.7); const p=findLand(gx,gz); v.pos.set(p.x,heightAt(p.x,p.z),p.z); v.gather={x:p.x,z:p.z,face}; v.hidden=false; v.h.g.visible=true; v.walk=null; v.rot=Math.atan2(face.x-p.x,face.z-p.z); });
- for(const w of wolves) scene.remove(w.m.g); wolves.length=0;
+ for(const w of wolves){ scene.remove(w.m.g); freeObj(w.m.g); } wolves.length=0;
  S.time=0.69; computeSky(S.time); refreshEnv(true);
  cine={tx:step.x+fx*3,ty:heightAt(step.x,step.z)+2.5,tz:step.z+fz*3,r:17,h:6.5,ang:pal.rot+0.55,spd:0.05};
  await wait(300); await fade(0,900); SFX.fanfare();
@@ -2267,7 +2293,7 @@ async function coronation(){
 }
 async function endingScene(){
  if(player.mount) dismount(true); mode='cutscene'; cancelPlace(); closeModal();
- for(const w of wolves) scene.remove(w.m.g); wolves.length=0;
+ for(const w of wolves){ scene.remove(w.m.g); freeObj(w.m.g); } wolves.length=0;
  const dy=heightAt(TEMPLE_DOOR.x,TEMPLE_DOOR.z);
  player.rot=TEMPLE_ROT+Math.PI; player.vel.set(0,0,0);
  cine={tx:TEMPLE_DOOR.x,ty:dy+2.2,tz:TEMPLE_DOOR.z,r:13,h:4.5,ang:TEMPLE_ROT+0.6,spd:0.04};
@@ -2312,10 +2338,10 @@ function missionIdOf(i){ try{ ensureMission(i); const m=MS[i]; return m?(m.ch+':
 function saveGame(silent){ if(mode==='title'||mode==='loading') return; try{
  const data={v:1,res:S.res,happy:S.happy,happyBonus:S.happyBonus,tax:S.tax,mission:S.mission,mid:missionIdOf(S.mission),axeOut:S.axeOut!==false,gateCamp:S.gateCamp||null,gk0:S.gk0??null,claimed:S.claimed||{},stats:S.stats,base:S.base,time:S.time,day:S.day,flags:S.flags,unlocked:S.unlocked,pages:S.pagesFound,petQueue:S.petQueue,center:S.center,
   player:{x:player.pos.x,z:player.pos.z,hp:Math.max(30,player.hp)},buildings:buildings.map(b=>{ const o={t:b.type,x:+b.x.toFixed(2),z:+b.z.toFixed(2),r:+b.rot.toFixed(3)}; if(b.build!==undefined&&b.build<1) o.p=+b.build.toFixed(3); if(b.replaces){ const i=buildings.indexOf(b.replaces); if(i>=0) o.rp=i; } if(b.trt&&o.p!=null) o.tr=1; return o; }),k:kingdomSave(),pop:villagers.filter(v=>!v.comp).length,comps:villagers.filter(v=>v.comp).map(v=>v.comp)};
- data.ts=Date.now(); const js=JSON.stringify(data);
+ data.ts=Date.now(); const js=JSON.stringify(data); JSON.parse(js); // kharab data purani save par kabhi nahi likhega
  const prev=LS.get(SAVE_KEY,null);
  if(prev){ try{ const pd2=JSON.parse(prev); if(pd2&&pd2.v===1) LS.set(SAVE_KEY+'_bak',prev); }catch(e){} }
- LS.set(SAVE_KEY,js); CLOUD.mem=js; cloudQueue(js); if(!silent) toast('💾 '+T(UI.saved)+(CLOUD.ready?' ☁️':'')); }catch(e){} }
+ LS.set(SAVE_KEY,js); CLOUD.mem=js; cloudQueue(js); if(typeof DBG!=='undefined') DBG.saveAt=Date.now(); if(!silent) toast('💾 '+T(UI.saved)+(CLOUD.ready?' ☁️':'')); }catch(e){} }
 // ---- cloud save: the player's progress lives in their Claude account, not only in this browser ----
 const CLOUD={doc:null,ready:false,busy:false,pending:null,sent:'',last:0,mem:null,tries:0};
 function rawSave(){ const l=LS.get(SAVE_KEY,null),c=CLOUD.mem,bak=LS.get(SAVE_KEY+'_bak',null);
@@ -2343,16 +2369,22 @@ document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==
 addEventListener('pagehide',saveNowOnLeave);
 const hasSave=()=>{ try{ const d=JSON.parse(rawSave()||'null'); return !!(d&&d.v===1); }catch(e){ return false; } };
 function loadGame(){ let d; try{ d=JSON.parse(rawSave()||'null'); }catch(e){ d=null; } if(!d||d.v!==1) return false;
+ try{ return loadGameInner(d); }
+ catch(e){ console.error('[LifeWar] load fail, backup try',e);
+  try{ const bak=JSON.parse(LS.get(SAVE_KEY+'_bak','null'));
+   if(bak&&bak.v===1&&bak!==d) return loadGameInner(bak); }catch(e2){}
+  return false; } }
+function loadGameInner(d){
  Object.assign(S.res,d.res||{}); for(const k of ['w','s','f','g']){ const v=+S.res[k]; S.res[k]=isFinite(v)?Math.max(0,Math.floor(v)):0; } S.happy=d.happy??60; S.happyBonus=d.happyBonus||0; S.tax=d.tax??1; Object.assign(S.stats,d.stats||{}); S.base=d.base||{}; S.time=d.time??0.3; S.day=d.day||1; S.flags=d.flags||{}; S.unlocked=d.unlocked||[]; S.pagesFound=d.pages||[]; S.petQueue=d.petQueue||[]; if(d.center) S.center=d.center;
  preloadCity(d.k);
  const LB=(d.buildings||[]).map(b=>BDEF[b.t]?placeBuilding(b.t,b.x,b.z,b.r,b.p!=null?{instant:true,site:true,build:b.p}:{instant:true}):null);
  (d.buildings||[]).forEach((b,i)=>{ if(b.tr&&LB[i]) LB[i].trt=true; const nb=LB[i],old=b.rp!=null?LB[b.rp]:null; if(nb&&old&&old!==nb&&!(nb.build>=1)){ nb.replaces=old; nb.trt=true; old.doomed=true; } });
- const _pp=d.player||{x:START.x,z:START.z,hp:100}; player.pos.set(_pp.x||0,0,_pp.z||0); player.pos.y=heightAt(player.pos.x,player.pos.z); player.hp=_pp.hp||100; S.axeOut=d.axeOut!==false; refreshGear();
+ const _pp=d.player||{x:START.x,z:START.z,hp:100}; player.pos.set(isFinite(_pp.x)?clamp(_pp.x,-WLIM,WLIM):START.x,0,isFinite(_pp.z)?clamp(_pp.z,-WLIM,WLIM):START.z); player.pos.y=heightAt(player.pos.x,player.pos.z); player.hp=_pp.hp||100; S.axeOut=d.axeOut!==false; refreshGear();
  for(const c of d.comps||[]) spawnCompanion(c);
  for(let i=0;i<(d.pop||0);i++){ const b=buildings.length?pickR(buildings):null; spawnVillager({near:b?homeDoor(b,2):S.center}); }
  if(S.flags.king) $('bDarbar').classList.remove('hidden'); if(S.unlocked.length) $('bBuild').classList.remove('hidden');
  if(S.flags.axe&&wreck.userData.bag) wreck.userData.bag.visible=false;
- S.mission=d.mission||0; S.axeOut=d.axeOut!==false; S.gateCamp=d.gateCamp||null;
+ S.mission=isFinite(d.mission)?Math.max(0,Math.floor(d.mission)):0; S.axeOut=d.axeOut!==false; S.gateCamp=d.gateCamp||null;
  if(d.gk0!=null) S.gk0=d.gk0; S.claimed=d.claimed||{};
  kingdomLoad(d.k);
  if(d.mid){ for(let i=Math.max(0,S.mission-40);i<S.mission+40;i++){ if(missionIdOf(i)===d.mid){ S.mission=i; break; } } } try{ ensureMission(S.mission); }catch(e){} wallValidate(); refreshSideBtns(); return true; }
@@ -2434,8 +2466,9 @@ function mergeStatic(group){ group.updateMatrixWorld(true); const inv=new THREE.
  group.traverse(o=>{ if(!o.isMesh||o.isInstancedMesh||o.isSkinnedMesh||o.userData.keep) return; let p=o.parent,skip=false; while(p&&p!==group){ if(p.userData.keep||p.isBone) skip=true; p=p.parent; } if(skip) return;
   const g=o.geometry.clone(); for(const k of Object.keys(g.attributes)) if(!['position','normal','uv'].includes(k)) g.deleteAttribute(k);
   g.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld)); let b=buckets.get(o.material); if(!b){ b=[]; buckets.set(o.material,b); } b.push(g); rm.push(o); });
- for(const o of rm) if(o.parent) o.parent.remove(o);
- for(const [mat,list] of buckets){ const m=new THREE.Mesh(mergeStd(list),mat); m.castShadow=true; m.receiveShadow=true; group.add(m); } }
+ for(const o of rm){ if(o.parent) o.parent.remove(o); if(o.geometry&&!o.geometry.userData.keep) o.geometry.dispose(); }
+ for(const [mat,list] of buckets){ const m=new THREE.Mesh(mergeStd(list),mat); m.castShadow=true; m.receiveShadow=true; m.frustumCulled=false; group.add(m);
+  for(const g of list) g.dispose(); } }
 
 // ---------- jobs ----------
 const JOBS={
@@ -2498,7 +2531,7 @@ function makeShield(col){ const g=new THREE.Group(); g.add(mk(new THREE.Cylinder
 function makeScaffold(r){ const g=new THREE.Group(),w=MAT.wood; for(const [x,z] of [[-1,-1],[1,-1],[-1,1],[1,1]]) g.add(cyl(0.06,0.06,4.2,5,w,x*r,2.1,z*r)); for(const y of [1.3,2.6,3.8]){ g.add(box(2*r,0.06,0.06,w,0,y,r)); g.add(box(2*r,0.06,0.06,w,0,y,-r)); g.add(box(0.06,0.06,2*r,w,r,y,0)); g.add(box(0.06,0.06,2*r,w,-r,y,0)); } return g; }
 function updateSites(dt){ for(const b of buildings){ if(isBuilt(b)) continue; if(!b.scaf){ b.scaf=makeScaffold(b.def.r*0.82); b.scaf.position.set(b.x,b.y,b.z); b.scaf.rotation.y=b.rot; scene.add(b.scaf); }
   if(!(b.workers>0)) b.build=Math.min(1,b.build+dt/240); b.g.scale.y=0.06+0.94*b.build;
-  if(b.build>=1){ scene.remove(b.scaf); b.scaf=null; b.g.scale.y=1; if(pd(b)<80){ SFX.build(b); toast((b.type==='farm'?'🌾 ':'🏠 ')+T(UI2.houseDone)); } onSiteDone(b); rehome(); saveSoon(); } } }
+  if(b.build>=1){ scene.remove(b.scaf); freeObj(b.scaf); b.scaf=null; b.g.scale.y=1; if(pd(b)<80){ SFX.build(b); toast((b.type==='farm'?'🌾 ':'🏠 ')+T(UI2.houseDone)); } onSiteDone(b); rehome(); saveSoon(); } } }
 let autoHT=10;
 function autoHouses(dt){ if(!S.flags.autoHouse||S.flags.autoHouseOff||!S.flags.migrate||planOn()) return; autoHT-=dt; if(autoHT>0) return; autoHT=12;
  if(villagers.length<capacity()-1||buildings.some(b=>!isBuilt(b))||!autoAfford({w:25,s:10})) return;
@@ -2543,7 +2576,7 @@ class Animal{
  constructor(kind,x,z,area){ this.kind=kind; this.m=AMAKE[kind](); this.m.g.traverse(o=>{ if(o.isMesh){ o.castShadow=kind!=='chicken'; o.receiveShadow=true; } }); scene.add(this.m.g); this.pos=new THREE.Vector3(x,heightAt(x,z),z); this.rot=rrR(0,6.28); this.area=area; this.target=null; this.wait=rrR(0,4); this.phase=rrR(0,6); this.spd=0; this.hp=kind==='deer'?2:99; this.dead=0; this.ridden=false; this.flee=0; }
  update(dt){ const g=this.m.g;
   if(this.dead>0){ this.dead+=dt; g.rotation.z=Math.min(1.5,this.dead*3); if(this.dead>2) g.position.y-=dt; if(this.dead>3.5){ scene.remove(g); freeObj(g); this.remove=true; } return; }
-  const far=(this.pos.x-camera.position.x)**2+(this.pos.z-camera.position.z)**2>(scene.fog.far*0.92)**2; g.visible=!far;
+  const _cd2=(this.pos.x-camera.position.x)**2+(this.pos.z-camera.position.z)**2; const far=_cd2>7225&&_cd2>(scene.fog.far*0.92)**2; g.visible=!far||!!this.ridden;
   if(!this.ridden){ let tx,tz,sp=ASPD[this.kind];
    if(this.kind==='deer'){ const dp=pd(this.pos); if(dp<15&&!player.dead){ this.flee=3; } if(this.flee>0){ this.flee-=dt; const dx=this.pos.x-player.pos.x,dz=this.pos.z-player.pos.z,l=Math.hypot(dx,dz)||1; tx=this.pos.x+dx/l*5; tz=this.pos.z+dz/l*5; sp=7.5; this.target=null; } }
    if(tx===undefined){ if(this.target){ tx=this.target.x; tz=this.target.z; } else { this.wait-=dt; if(this.wait<=0&&this.area){ this.target=this.area(); this.wait=rrR(3,9); } } }
@@ -2623,28 +2656,81 @@ function makeSUV(kind){ const rr=kind==='rangerover';
   const arch=mk(new THREE.TorusGeometry(0.52,0.07,6,12,Math.PI),dk,x,0.5,z); arch.rotation.y=Math.PI/2; g.add(arch); }
  return {g,wheels,seat:{x:-0.42,y:1.08,z:-0.2}}; }
 class Vehicle{
- constructor(type,x,z,rot,o={}){ this.type=type; const m=type==='jeep'?makeJeep(o.col):type==='car'?makeCar(o.col):type==='truck'?makeArmyTruck():(type==='rangerover'||type==='landcruiser')?makeSUV(type):makeTractor(); this.m=m; m.g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); scene.add(m.g); this.pos=new THREE.Vector3(x,heightAt(x,z),z); this.rot=rot||0; this.speed=0; this.ai=type==='tractor'; this.wp=null; this.stuck=0;
+ constructor(type,x,z,rot,o={}){ this.type=type; const m=type==='jeep'?makeJeep(o.col):type==='car'?makeCar(o.col):type==='truck'?makeArmyTruck():(type==='rangerover'||type==='landcruiser')?makeSUV(type):makeTractor(); this.m=m; m.g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); scene.add(m.g); this.pos=new THREE.Vector3(x,heightAt(x,z),z); this.rot=rot||0; this.speed=0; this.ai=type==='tractor'; this.wp=null; this.stuck=0; this.stuckT=0; this.steerA=0; this.stIn=0; this.thIn=0;
+  // gari kabhi culling se ghayab nahi hogi — merged geometry ka bounding sphere
+  // ghalat honay par qareeb ki gari bhi chhup jati thi
+  m.g.traverse(o=>{ o.frustumCulled=false; });
+  for(const w of m.wheels) w.userData.by=w.position.y;
+  this.brakeMat=new THREE.MeshStandardMaterial({color:0x7a0d0d,emissive:0xff1a1a,emissiveIntensity:0.25,roughness:0.4});
+  const _bd={jeep:[0.52,1.02,-1.72],car:[0.6,0.76,-2.08],truck:[0.85,0.95,-3.3],rangerover:[0.68,1.02,-2.5],landcruiser:[0.68,1.02,-2.45],tractor:[0.4,1.1,-1.35]}[type]||[0.55,0.9,-2];
+  for(const sd of [-1,1]) m.g.add(box(0.34,0.13,0.05,this.brakeMat,sd*_bd[0],_bd[1],_bd[2]));
   if(this.ai){ this.driver=makeHuman({skin:0xb07850,shirt:0x6a7a5a,pants:0x3a3a30,outfit:'kurta',topi:0xf0ece0,hairCol:0x1a1410}); this.driver.sit=true; m.g.add(this.driver.g); const s=m.seat; this.driver.g.position.set(s.x,s.y-0.5,s.z); } }
- drive(dt,thr,steer){ const J=this.type!=='tractor',max=J?26:9,acc=J?9:3.5;
-  if(Math.abs(thr)>0.05){ if(this.speed*thr<0) this.speed+=thr*acc*2.2*dt; else this.speed+=thr*acc*dt; } else this.speed*=Math.max(0,1-dt*(J?0.9:1.6));
-  this.speed=clamp(this.speed,-max*0.35,max); this.rot+=steer*(J?1.5:1.0)*dt*clamp(this.speed/(J?5:2.6),-1,1);
+ drive(dt,thr,steer){ this.stIn=steer||0; this.thIn=thr||0;
+  const J=this.type!=='tractor',max=this.convoy?37:J?26:9,acc=this.convoy?13:J?9:3.5;
+  // steering: pahiye asal angle par murtay hain, raftaar par angle kam ho jata hai
+  const maxSteer=(this.type==='truck'?0.46:0.58)/(1+Math.abs(this.speed)*0.045);
+  this.steerA=lerp(this.steerA||0,clamp(steer||0,-1,1)*maxSteer,1-Math.exp(-dt*7));
+  // accelerate / brake / reverse — teeno alag
+  if(thr>0.05){ if(this.speed<-0.3) this.speed+=acc*2.4*dt; // peeche ja rahi thi: pehle brake
+   else this.speed+=acc*thr*dt*(1-Math.max(0,this.speed)/(max*1.18)); }
+  else if(thr<-0.05){ if(this.speed>0.3) this.speed+=thr*acc*2.4*dt; // aage ja rahi thi: brake
+   else this.speed+=acc*thr*0.72*dt; } // reverse
+  else { const dec=(J?2.4:3.4)*dt; // engine braking: khud aage nahi sarakti
+   this.speed-=Math.sign(this.speed)*Math.min(Math.abs(this.speed),dec);
+   this.speed*=Math.max(0,1-dt*0.35); }
+  this.speed=clamp(this.speed,-max*0.32,max);
+  if(Math.abs(this.speed)<0.04&&Math.abs(thr)<=0.05) this.speed=0;
+  // bicycle model: mor sirf chalte hue, wheelbase ke hisaab se
+  const wb=this.type==='truck'?4.4:this.type==='tractor'?2.2:(this.type==='rangerover'||this.type==='landcruiser')?3.1:2.7;
+  if(Math.abs(this.speed)>0.02) this.rot+=(this.speed/wb)*Math.tan(this.steerA)*dt;
   const ox=this.pos.x,oz=this.pos.z; this.pos.x+=Math.sin(this.rot)*this.speed*dt; this.pos.z+=Math.cos(this.rot)*this.speed*dt;
   // gari darakht/pathar/building/deewar — kisi cheez mein atakti nahi, andar se guzar jati hai (sirf pani aur map ka kinara rokta hai)
   if(heightAt(this.pos.x,this.pos.z)<WATER_Y-0.5||Math.abs(this.pos.x)>WLIM||Math.abs(this.pos.z)>WLIM){ this.pos.x=ox; this.pos.z=oz; this.speed=0; }
+  // atak jaye (throttle hai, chaal nahi) to 3 second baad sadak par reset
+  if(Math.abs(thr)>0.35&&Math.abs(this.speed)<0.45&&!(player.mount&&player.mount.obj===this)){ this.stuckT=(this.stuckT||0)+dt;
+   if(this.stuckT>3){ this.stuckT=0; vehRecover(this); } }
+  else this.stuckT=0;
   this.pose(dt); }
- pose(dt){ const g=this.m.g,fx=Math.sin(this.rot),fz=Math.cos(this.rot),L=1.2; const hf=groundY(this.pos.x+fx*L,this.pos.z+fz*L),hb=groundY(this.pos.x-fx*L,this.pos.z-fz*L),hl=groundY(this.pos.x+fz*0.8,this.pos.z-fx*0.8),hr=groundY(this.pos.x-fz*0.8,this.pos.z+fx*0.8);
-  this.pos.y=Math.max((hf+hb)/2,WATER_Y-0.4); g.position.copy(this.pos); g.rotation.set(0,0,0); g.rotation.order='YXZ'; g.rotation.y=this.rot; g.rotation.x=-Math.atan2(hf-hb,2*L); g.rotation.z=Math.atan2(hl-hr,1.6);
-  for(const w of this.m.wheels) w.rotation.x+=this.speed*dt/(w.userData.r||0.42);
+ pose(dt){ const g=this.m.g;
+  if(!isFinite(this.pos.x)||!isFinite(this.pos.z)||!isFinite(this.rot)){ vehRecover(this); return; }
+  const fx=Math.sin(this.rot),fz=Math.cos(this.rot),L=1.2; const hf=groundY(this.pos.x+fx*L,this.pos.z+fz*L),hb=groundY(this.pos.x-fx*L,this.pos.z-fz*L),hl=groundY(this.pos.x+fz*0.8,this.pos.z-fx*0.8),hr=groundY(this.pos.x-fz*0.8,this.pos.z+fx*0.8);
+  this.pos.y=Math.max((hf+hb)/2,WATER_Y-0.4);
+  // suspension: pitch/roll zameen ko narmi se follow karte hain, had se zyada
+  // kabhi nahi (gari palat-ti hui nahi lagti), aur chalte hue halka bounce
+  const tPitch=clamp(-Math.atan2(hf-hb,2*L),-0.5,0.5),tRoll=clamp(Math.atan2(hl-hr,1.6),-0.42,0.42);
+  const sk=dt>0?1-Math.exp(-dt*7):1;
+  this.pitch=lerp(this.pitch??tPitch,tPitch,sk); this.roll=lerp(this.roll??tRoll,tRoll,sk);
+  const rough=Math.min(1,(Math.abs(hf-hb)+Math.abs(hl-hr))*0.5),spd=Math.abs(this.speed);
+  this.bobV=((this.bobV||0)+(((rough*spd*0.012)-((this.bob||0)))*dt*60-(this.bobV||0)*dt*9));
+  this.bob=clamp((this.bob||0)+this.bobV*dt,-0.09,0.09);
+  g.position.set(this.pos.x,this.pos.y+(spd>1?this.bob:0),this.pos.z);
+  g.rotation.order='YXZ'; g.rotation.y=this.rot; g.rotation.x=this.pitch; g.rotation.z=this.roll;
+  for(const w of this.m.wheels){ w.rotation.x+=this.speed*dt/(w.userData.r||0.42);
+   w.position.y=(w.userData.by??w.position.y)+clamp(((w.position.z>0?hf:hb)-this.pos.y)*0.3,-0.14,0.14); }
+  if(this.brakeMat) this.brakeMat.emissiveIntensity=(this.thIn<-0.05&&this.speed>0.3)||(this.thIn>0.05&&this.speed<-0.3)?2.6:0.25+NIGHT*0.5;
+  if(dt>0&&this.thIn>0.45&&spd<14&&pd(this.pos)<45&&Math.random()<dt*5)
+   spawnPart(this.pos.x-fx*2.1,this.pos.y+0.35,this.pos.z-fz*2.1,{color:0x8a8a8a,vy:0.9,vx:-fx*1.2,vz:-fz*1.2,life:1.1,size:0.32,grow:2.4,op:0.3});
   if(this.type==='tractor'&&Math.abs(this.speed)>0.5&&Math.random()<dt*6){ const e=this.m.exhaust; const wp=new THREE.Vector3(e.x,e.y,e.z).applyEuler(g.rotation).add(this.pos); spawnPart(wp.x,wp.y,wp.z,{color:0x555555,vy:1.2,vx:0.3,life:2,size:0.3,grow:3,op:0.35}); }
-  if(Math.abs(this.speed)>4&&Math.random()<dt*8&&pd(this.pos)<50) spawnPart(this.pos.x-fx*1.6,this.pos.y+0.2,this.pos.z-fz*1.6,{color:0x9a8a6a,vy:0.6,life:1.2,size:0.5,grow:2,op:0.3}); }
+  if(Math.abs(this.speed)>4&&Math.random()<dt*(4+spd*0.5)&&pd(this.pos)<50) spawnPart(this.pos.x-fx*1.6,this.pos.y+0.2,this.pos.z-fz*1.6,{color:0x9a8a6a,vy:0.6,life:1.2,size:0.5,grow:2,op:0.3});
+  vehFX(this,dt); }
  update(dt){ const mine=player.mount&&player.mount.obj===this; if(this.driver){ this.driver.g.visible=!mine; if(!mine&&pd(this.pos)<60) animHuman(this.driver,dt,0,elapsed); } if(mine){ return; }
   if(this.ai){ const farms=buildings.filter(b=>b.type==='farm'&&isBuilt(b)); if(!farms.length){ this.speed*=0.9; this.pose(dt); return; }
-   if(!this.wp||this.stuck>2.5){ if(this.stuck>2.5){ const f=pickR(farms); this.pos.set(f.x,0,f.z); } this.stuck=0; const f=pickR(farms); this.wp=[]; for(let r=-2;r<=2;r++){ const lz=r*1.2,a=r%2?1:-1; for(const lx of [-3.8*a,3.8*a]) this.wp.push({x:f.x+lx*Math.cos(f.rot)+lz*Math.sin(f.rot),z:f.z-lx*Math.sin(f.rot)+lz*Math.cos(f.rot)}); } }
+   if(!this.wp||this.stuck>3){ if(this.stuck>3){ vehRecover(this); } this.stuck=0; const f=pickR(farms); this.wp=[]; for(let r=-2;r<=2;r++){ const lz=r*1.2,a=r%2?1:-1; for(const lx of [-3.8*a,3.8*a]) this.wp.push({x:f.x+lx*Math.cos(f.rot)+lz*Math.sin(f.rot),z:f.z-lx*Math.sin(f.rot)+lz*Math.cos(f.rot)}); } }
    const t=this.wp[0],dx=t.x-this.pos.x,dz=t.z-this.pos.z,d=Math.hypot(dx,dz); if(d<1.2){ this.wp.shift(); if(!this.wp.length) this.wp=null; }
    const want=Math.atan2(dx,dz),diff=angDiff(this.rot,want); const ox=this.pos.x,oz=this.pos.z; this.drive(dt,Math.abs(diff)>1.2?0.3:0.8,clamp(diff*2,-1,1)); const mv=Math.hypot(this.pos.x-ox,this.pos.z-oz); this.stuck=mv<dt*0.4?this.stuck+dt:0;
    if(Math.random()<dt*4&&pd(this.pos)<40) spawnPart(this.pos.x-Math.sin(this.rot)*1.4,this.pos.y+0.3,this.pos.z-Math.cos(this.rot)*1.4,{color:0x6a4a2a,vy:0.5,life:1.4,size:0.6,grow:2,op:0.35}); }
-  else { this.speed*=Math.max(0,1-dt*2); this.pose(dt); } }
+  else { this.speed*=Math.max(0,1-dt*2); if(Math.abs(this.speed)<0.05)this.speed=0; this.thIn=0; this.pose(dt); } }
 }
+function vehRecover(v){ // atki/palti/NaN gari ko sab se qareeb sadak par wapas rakho
+ let best=null,bd=1e18;
+ try{ for(const n of PLAN.nodes.values()){ const d=(n.x-v.pos.x)**2+(n.z-v.pos.z)**2; if(d<bd&&heightAt(n.x,n.z)>WATER_Y+0.2){ bd=d; best=n; } } }catch(e){}
+ if(!best||bd>260*260){ const s=trailSlot(14,0); best={x:s.x,z:s.z,adj:[]}; }
+ const p=findLand(best.x,best.z); v.pos.set(p.x,heightAt(p.x,p.z),p.z);
+ if(best.adj&&best.adj.length) v.rot=Math.atan2(best.adj[0].x-best.x,best.adj[0].z-best.z);
+ v.speed=0; v.pitch=0; v.roll=0; v.bob=0; v.bobV=0; v.stuckT=0; v.wp=null;
+ v.pose(0);
+ for(let i=0;i<8;i++) spawnPart(v.pos.x+rrR(-1,1),v.pos.y+0.3,v.pos.z+rrR(-1,1),{color:0x9a8a6a,vy:0.8,life:0.9,size:0.55,grow:2,op:0.35});
+ if(player.mount&&player.mount.obj===v) toast('🚗 '+T({ur:'Gari atki hui thi — sadak par wapas rakh di',en:'The car was stuck — placed back on the road'})); }
 function hasTractor(){ return vehicles.some(v=>v.type==='tractor'); }
 function buyVehicle(type){ const cost={jeep:{g:120},tractor:{g:90},rangerover:{g:450},landcruiser:{g:420}}[type]; if(vehicles.some(v=>v.type===type)) return; if(!canAfford(cost)){ toast(T(UI.notEnough)+' — '+T(UI.need)+': '+missingText(cost)); SFX.error(); return; }
  pay(cost); const gb=buildings.find(b=>b.type==='garage'); const p=gb?homeDoor(gb,3.2):{x:player.pos.x+3,z:player.pos.z}; const v=new Vehicle(type,p.x,p.z,gb?gb.rot:0); vehicles.push(v); v.pose(0);
@@ -2652,7 +2738,7 @@ function buyVehicle(type){ const cost={jeep:{g:120},tractor:{g:90},rangerover:{g
 function mountNearest(){ let best=null,bd=1e9; const cand=[...vehicles.map(v=>({o:v,kind:v.type,r:3.4})),...ROYALCARS.map(v=>({o:v,kind:v.type,r:3.4})),...(horse&&!horse.dead?[{o:horse,kind:'horse',r:2.8}]:[])];
  for(const c of cand){ const d=pd(c.o.pos); if(d<c.r&&d<bd){ bd=d; best=c; } } return best; }
 let MTRANS=null;
-function mount(c){ if(!c) return; player.mount={kind:c.kind,obj:c.o}; MTRANS={t:0,dur:c.kind==='horse'?0.7:0.6,dir:1,kind:c.kind,from:player.h.g.position.clone(),fromRot:player.rot}; player.vel.set(0,0,0); if(c.kind==='horse'){ c.o.ridden=true; player.h.ride=true; S.flags.rodeHorse=true; toast('🐎 '+T(UI2.rodeHorse)); } else { player.h.sit=true; player.pack.visible=false; player.axe.visible=false; if(c.kind!=='tractor') S.flags.droveJeep=true; if(c.kind==='tractor') S.flags.droveTractor=true; } cam.dist=Math.max(cam.dist,c.kind==='horse'?8:10); audioInit(); if(c.kind==='horse'){ SFX.saddle(c.o.pos); SFX.snort(c.o.pos); } else { SFX.door(); setTimeout(()=>SFX.engineStart(),260); } }
+function mount(c){ if(!c) return; player.mount={kind:c.kind,obj:c.o}; dastaT=0; DISMOUNT.manual=false; MTRANS={t:0,dur:c.kind==='horse'?0.7:0.6,dir:1,kind:c.kind,from:player.h.g.position.clone(),fromRot:player.rot}; player.vel.set(0,0,0); if(c.kind==='horse'){ c.o.ridden=true; player.h.ride=true; S.flags.rodeHorse=true; toast('🐎 '+T(UI2.rodeHorse)); } else { player.h.sit=true; player.pack.visible=false; player.axe.visible=false; if(c.kind!=='tractor') S.flags.droveJeep=true; if(c.kind==='tractor') S.flags.droveTractor=true; } cam.dist=Math.max(cam.dist,c.kind==='horse'?8:10); audioInit(); if(c.kind==='horse'){ SFX.saddle(c.o.pos); SFX.snort(c.o.pos); } else { SFX.door(); setTimeout(()=>SFX.engineStart(),260); } }
 function dismount(now){ const m=player.mount; if(!m) return; const o=m.obj;
  if(!now&&mode==='play'&&!player.dead&&!MTRANS){ MTRANS={t:0,dur:m.kind==='horse'?0.65:0.55,dir:-1,kind:m.kind,from:player.h.g.position.clone(),fromRot:o.rot};
   if(m.kind==='horse'){ player.h.ride=false; SFX.saddle(o.pos); } else { player.h.sit=false; SFX.door(); } return; }
@@ -2676,19 +2762,23 @@ function driveMount(dt,ix,iz,lock){ const m=player.mount,o=m.obj,p=player;
    if(mag>0.08) o.rot=lerpAng(o.rot,Math.atan2(mx,mz),Math.min(dt*(2.4+Math.min(Math.abs(o.speed),20)*0.055),1));
    const ox=o.pos.x,oz=o.pos.z; o.pos.x+=Math.sin(o.rot)*o.speed*dt; o.pos.z+=Math.cos(o.rot)*o.speed*dt;
    if(heightAt(o.pos.x,o.pos.z)<WATER_Y-0.5||Math.abs(o.pos.x)>WLIM||Math.abs(o.pos.z)>WLIM){ o.pos.x=ox; o.pos.z=oz; o.speed=0; }
+   o.thIn=mag>0.08?1:0; o.stIn=clamp(angDiff(o._prevRot??o.rot,o.rot)/Math.max(dt,1e-3)*0.35,-1,1); o._prevRot=o.rot;
+   const moved=Math.hypot(o.pos.x-ox,o.pos.z-oz);
+   if(mag>0.55&&moved<dt*0.5){ o.stuckT=(o.stuckT||0)+dt; if(o.stuckT>3){ o.stuckT=0; vehRecover(o); } }
+   else o.stuckT=0;
    o.pose(dt); }
   p.pos.copy(o.pos); p.rot=o.rot; const s0=o.m.seat,s=CHF.on?{x:-s0.x,y:s0.y,z:s0.z-1.1}:s0; const v=new THREE.Vector3(s.x,s.y,s.z).applyEuler(o.m.g.rotation).add(o.pos); p.h.g.position.set(v.x,v.y-0.5,v.z); p.h.g.rotation.y=o.rot; } }
 
 // ---------- army, enemies, battles ----------
 const units=[]; const WALL_COL=[];
 const PT={team:'ally',isPlayer:true,get pos(){ return player.pos; },get dead(){ return player.dead||mode!=='play'; },hit(d){ damagePlayer(Math.round(d*3)); }};
-const SOLDIER_LOOK=()=>({skin:pickR(SKINS),shirt:0x2a5a3a,pants:0x2a2a22,shoes:0x1a140e,boots:true,outfit:'jacket',helmet:true,hairCol:pickR(HAIRS),mustache:Math.random()<0.4?true:null,scale:rrR(0.98,1.04)});
+const SOLDIER_LOOK=()=>({skin:pickR(SKINS),shirt:0x101014,pants:0x0c0c10,shoes:0x080808,boots:true,outfit:'jacket',ninja:true,hairStyle:'none',hairCol:0x101014,scale:rrR(1.04,1.1)});
 const BANDIT_LOOK=(c)=>({skin:pickR(SKINS),shirt:pickR([0x3a2a2a,0x5a1a1a,0x2a2a3a,0x4a3a2a]),pants:0x2a2a2a,shoes:0x1a140e,boots:true,outfit:'kurta',turban:c??pickR([0x8a1a1a,0x1a1a1a,0x5a4a2a]),beard:Math.random()<0.6?0x1a1410:null,hairCol:0x1a1410,scale:rrR(0.98,1.06)});
 class Unit{
  constructor(team,kind,x,z,o={}){ this.team=team; this.kind=kind; this.h=makeHuman(o.look); scene.add(this.h.g); this.pos=new THREE.Vector3(x,heightAt(x,z),z); this.rot=o.rot??rrR(0,6.28);
   this.hp=this.maxHp=o.hp||8; this.dmg=o.dmg||1.2; this.speed=o.speed||3.4; this.range=1.8; this.cd=rrR(0,1); this.target=null; this.ret=0; this.dead=0; this.city=o.city||null; this.kb=new THREE.Vector3(); this.spd=0; this.pend=0; this.calm=0; this.name=o.name||null;
   this.h.handR.add(makeTool(o.weapon||'sword')); if(o.shield) this.h.B.foreArmL.add(makeShield(o.shield)); this.h.g.position.copy(this.pos); }
- foes(){ const out=[]; if(this.team==='ally'){ for(const u of units) if(u.team==='enemy'&&!u.dead) out.push(u); for(const w of wolves) if(!w.dead) out.push(w); } else { for(const u of units) if(u.team==='ally'&&!u.dead) out.push(u); if(!PT.dead) out.push(PT); } return out; }
+ foes(){ const out=[]; if(this.team==='ally'){ for(const u of units) if(u.team==='enemy'&&!u.dead&&!u.hidden) out.push(u); for(const w of wolves) if(!w.dead) out.push(w); } else { for(const u of units) if(u.team==='ally'&&!u.dead&&!u.hidden) out.push(u); if(!PT.dead) out.push(PT); } return out; }
  inZone(p){ if(!this.city) return true; return Math.hypot(p.x-this.city.x,p.z-this.city.z)<this.city.r+16; }
  update(dt){ const h=this.h,g=h.g;
   if(this.dead>0){ const d=this.dead+=dt,B=h.B; if(!this.fall) this.fall={dir:Math.random()<0.5?-1:1,back:rrR(0.75,1.05),pool:false,hit:false};
@@ -2705,7 +2795,7 @@ class Unit{
    if(k>=1&&!F.hit){ F.hit=true; if(pd(this.pos)<45){ for(let i=0;i<6;i++) spawnPart(this.pos.x+rrR(-0.5,0.5),this.pos.y+0.12,this.pos.z+rrR(-0.5,0.5),{color:0x9a8a6a,vx:rrR(-1,1),vy:rrR(0.4,1.1),vz:rrR(-1,1),g:3,life:0.7,size:0.42,grow:2.2,op:0.4}); } }
    if(d>0.55&&!F.pool){ F.pool=true; bloodPool(this.pos.x-Math.sin(this.rot)*0.5,this.pos.z-Math.cos(this.rot)*0.5,rrR(0.8,1.15)); }
    if(this.dead>5) g.position.y-=dt*0.5; if(this.dead>7){ scene.remove(g); freeObj(g); this.remove=true; } return; }
-  const far=(this.pos.x-camera.position.x)**2+(this.pos.z-camera.position.z)**2>(scene.fog.far*0.92)**2; g.visible=!far;
+  const _cd2=(this.pos.x-camera.position.x)**2+(this.pos.z-camera.position.z)**2; const far=_cd2>7225&&_cd2>(scene.fog.far*0.92)**2; g.visible=!far;
   this.ret-=dt; if(this.ret<=0){ this.ret=0.4+Math.random()*0.2; const ag=this.team==='ally'?allyAggro(this):null; let best=null,bd=(ag?ag.r:this.kind==='bandit'?18:this.kind==='invader'?22:26)**2; const ox=ag&&ag.pc?player.pos.x:this.pos.x,oz=ag&&ag.pc?player.pos.z:this.pos.z; for(const f of this.foes()){ if(this.city&&!this.inZone(f.pos)) continue; if(f.isPlayer&&this.city&&!S.flags.war&&!this.city.provoked) continue; if(ag&&ag.city&&!inCityArea(f.pos)) continue; let d=(f.pos.x-ox)**2+(f.pos.z-oz)**2; if(ag&&ag.pc&&f.target===PT) d*=0.35; if(d<bd){ bd=d; best=f; } } this.target=best; }
   if(this.target&&this.target.dead) this.target=null;
   if(this.target&&this.team==='ally'){ const L=leashOf(this); if(L&&Math.hypot(this.target.pos.x-L.x,this.target.pos.z-L.z)>L.r) this.target=null; }
@@ -2743,14 +2833,14 @@ class Unit{
    if(this.stk>0.45){ this.stk=0; const dtr=this.det&&this.det.t>0; if(dtr) this.side=-(this.side||1); else if(!(this.det&&elapsed-this.det.until<4)) this.side=this.side||(Math.random()<0.5?1:-1); this.dcnt=(this.dcnt||0)+1; const t=Math.min(9,1.3*this.dcnt+rrR(0,0.6)); this.det={x:-m.mz*this.side+m.mx*0.15,z:m.mx*this.side+m.mz*0.15,t,until:elapsed+t}; } }
   if(far){ g.position.copy(this.pos); return; }
   animHuman(h,dt,this.spd,elapsed); g.position.copy(this.pos); g.rotation.y=this.rot; }
- hit(d,from,gun){ if(this.dead) return; this.hp-=d; const dx=this.pos.x-from.x,dz=this.pos.z-from.z,l=Math.hypot(dx,dz)||1; this.kb.set(dx/l*(gun?7.5:6),0,dz/l*(gun?7.5:6));
+ hit(d,from,gun){ if(this.dead||this.hidden) return; this.hp-=d; const dx=this.pos.x-from.x,dz=this.pos.z-from.z,l=Math.hypot(dx,dz)||1; this.kb.set(dx/l*(gun?7.5:6),0,dz/l*(gun?7.5:6));
   bloodBurst(this.pos.x,this.pos.y+1.22,this.pos.z,dx/l,dz/l,gun?1.25:0.75);
   this.h.hurt=1; this.h.hurtDir=Math.random()<0.5?-1:1; this.flinch=0.28; if(pd(this.pos)<34){ if(gun) SFX.punch(this.pos); if(Math.random()<0.65) SFX.gruntPos(this.pos); }
   if(this.team==='enemy'){ if(this.city) this.city.provoked=true; if(!this.target&&from===player.pos) this.target=PT.dead?null:PT; }
   if(this.hp<=0){ this.dead=0.001; this.h.act=0; if(this.team==='enemy') S.stats.kills=(S.stats.kills||0)+1; onUnitDown(this); if(pd(this.pos)<38){ SFX.gruntPos(this.pos); SFX.bodyFall(this.pos); } } }
 }
 function soldierCount(){ let n=0; for(const u of units) if(u.team==='ally'&&u.kind==='soldier'&&!u.dead) n++; return n; }
-function spawnSoldier(near){ const bb=buildings.find(b=>b.type==='barracks'); const p=near||(bb?homeDoor(bb,2.5):S.center); const sa=soldierCount()*2.399,sr=1.2+(soldierCount()%4)*0.9; const u=new Unit('ally','soldier',p.x+Math.sin(sa)*sr,p.z+Math.cos(sa)*sr,{look:SOLDIER_LOOK(),hp:11,dmg:1.5,shield:0x1f6e3a,weapon:Math.random()<0.3?'spear':'sword'}); units.push(u); applyUpgrades(u); return u; }
+function spawnSoldier(near){ const bb=buildings.find(b=>b.type==='barracks'); const p=near||(bb?homeDoor(bb,2.5):S.center); const sa=soldierCount()*2.399,sr=1.2+(soldierCount()%4)*0.9; const u=new Unit('ally','soldier',p.x+Math.sin(sa)*sr,p.z+Math.cos(sa)*sr,{look:SOLDIER_LOOK(),hp:26,dmg:3.4,shield:0x141414,weapon:Math.random()<0.3?'spear':'sword'}); units.push(u); applyUpgrades(u); return u; }
 function recruit(n){ if(!buildings.some(b=>b.type==='barracks'&&isBuilt(b))){ toast(T(UI2.needBarracks)); SFX.error(); return; }
  for(let i=0;i<n;i++){ if(soldierCount()>=armyCap()) break; if(!canAfford({g:10,f:5})){ toast(T(UI.notEnough)+' — '+T(UI.need)+': '+missingText({g:10,f:5})); SFX.error(); break; }
   if(S.vpop>0){ pay({g:10,f:5}); S.vpop--; spawnSoldier(); SFX.gavel(); continue; }
@@ -2759,9 +2849,15 @@ function recruit(n){ if(!buildings.some(b=>b.type==='barracks'&&isBuilt(b))){ to
  jobT=0; renderArmy(); saveSoon(); }
 const UNIT_GRID=new Map();
 function updateUnits(dt){ UNIT_GRID.clear();
- for(const u of units){ if(u.dead) continue; const k=Math.floor(u.pos.x/2)+':'+Math.floor(u.pos.z/2);
+ for(const u of units){ if(u.dead||u.hidden) continue; const k=Math.floor(u.pos.x/2)+':'+Math.floor(u.pos.z/2);
   let arr=UNIT_GRID.get(k); if(!arr){ arr=[]; UNIT_GRID.set(k,arr); } arr.push(u); }
- for(let i=units.length-1;i>=0;i--){ const u=units[i]; if(u.hidden&&!u.dead){ u.h.g.visible=false; continue; } u.update(dt); if(u.remove){ if(u.lbl) u.lbl.remove(); units.splice(i,1); } } }
+ const px=player.pos.x,pz=player.pos.z;
+ for(let i=units.length-1;i>=0;i--){ const u=units[i];
+  if(u.hidden&&!u.dead){ u.h.g.visible=false; continue; }
+  const d2=(u.pos.x-px)**2+(u.pos.z-pz)**2,step=d2>25600?6:d2>7225?3:1;
+  u._acc=(u._acc||0)+dt; u._n=(u._n||0)+1;
+  if(u._n>=step){ u.update(Math.min(u._acc,0.25)); u._acc=0; u._n=0; }
+  if(u.remove){ if(u.lbl) u.lbl.remove(); units.splice(i,1); } } }
 
 // ---------- enemy cities ----------
 const CITIES=[
@@ -2777,6 +2873,31 @@ const CITIES=[
  {id:'sarhadpur',name:{ur:'Sarhadpur',en:'Sarhadpur'},x:-625,z:-70,r:26,def:20,hp:12,dmg:1.8,col:0x5a2a0e,leader:{ur:'Sardar Sarhadi',en:'Chief Sarhadi'},lhp:52,ldmg:2.8,gold:1000,pop:32,trib:14,walls:'stone',houses:9},
  {id:'baharabad',name:{ur:'Baharabad',en:'Baharabad'},x:625,z:125,r:25,def:18,hp:11,dmg:1.7,col:0x2a6a2a,leader:{ur:'Raja Bahar Singh',en:'Raja Bahar Singh'},lhp:44,ldmg:2.5,gold:850,pop:29,trib:12,walls:'stone',houses:8},
  {id:'mehtabgarh',name:{ur:'Mehtab Garh',en:'Mehtab Garh'},x:-145,z:-605,r:27,def:22,hp:12,dmg:1.9,col:0x10101e,leader:{ur:'Shahzada Mehtab',en:'Prince Mehtab'},lhp:60,ldmg:3.2,gold:1200,pop:34,trib:16,walls:'stone',houses:9,boss:true},
+ // v28: 24 modern sheher — Waqas ke sheher se bare, unchi imaaratein, hazaron ki foj (instanced formation)
+ {id:'shahjahanabad',name:{ur:'Shahjahanabad',en:'Shahjahanabad'},x:166,z:915,r:62,def:28,hp:14,dmg:2.0,col:0x7a1a2a,leader:{ur:'Sardar Shahjahan',en:'Chief Shahjahan'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:1500},
+ {id:'noorjahan',name:{ur:'Noor Jahan Nagar',en:'Noor Jahan Nagar'},x:877,z:607,r:64,def:29,hp:14,dmg:2.0,col:0x8a5a10,leader:{ur:'Begum Noor Jahan',en:'Begum Noor Jahan'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:1600},
+ {id:'sitaraabad',name:{ur:'Sitaraabad',en:'Sitaraabad'},x:1007,z:-183,r:66,def:30,hp:15,dmg:2.1,col:0x1a3a7a,leader:{ur:'Raja Sitara Singh',en:'Raja Sitara Singh'},lhp:88,ldmg:3.6,gold:1800,pop:64,trib:24,walls:'stone',houses:9,modern:true,army:1700},
+ {id:'chandnagar',name:{ur:'Chand Nagar',en:'Chand Nagar'},x:558,z:-807,r:62,def:28,hp:14,dmg:2.0,col:0x3a3a6a,leader:{ur:'Sardar Chand Khan',en:'Chief Chand Khan'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:1500},
+ {id:'surajpur',name:{ur:'Surajpur',en:'Surajpur'},x:-168,z:-923,r:64,def:29,hp:14,dmg:2.0,col:0xa85a10,leader:{ur:'Raja Suraj Mal',en:'Raja Suraj Mal'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:1600},
+ {id:'badshahpur',name:{ur:'Badshahpur',en:'Badshahpur'},x:-884,z:-612,r:66,def:30,hp:15,dmg:2.1,col:0x5a1a5a,leader:{ur:'Badshah Quli Khan',en:'Badshah Quli Khan'},lhp:88,ldmg:3.6,gold:1800,pop:64,trib:24,walls:'stone',houses:9,modern:true,army:1700},
+ {id:'tajabad',name:{ur:'Tajabad',en:'Tajabad'},x:-1015,z:185,r:62,def:28,hp:14,dmg:2.0,col:0x1a6a6a,leader:{ur:'Sardar Tajuddin',en:'Chief Tajuddin'},lhp:80,ldmg:3.4,gold:1600,pop:60,trib:22,walls:'stone',houses:9,modern:true,army:1500},
+ {id:'mughalpura',name:{ur:'Mughalpura',en:'Mughalpura'},x:-563,z:813,r:64,def:29,hp:14,dmg:2.0,col:0x6a2a10,leader:{ur:'Mirza Mughal Beg',en:'Mirza Mughal Beg'},lhp:84,ldmg:3.4,gold:1700,pop:62,trib:23,walls:'stone',houses:9,modern:true,army:1600},
+ {id:'sikandarpur',name:{ur:'Sikandarpur',en:'Sikandarpur'},x:802,z:1251,r:72,def:34,hp:16,dmg:2.3,col:0x2a2a2a,leader:{ur:'Sikandar-e-Azam II',en:'Sikandar the Great II'},lhp:110,ldmg:4.0,gold:2600,pop:80,trib:32,walls:'stone',houses:10,modern:true,army:2200,boss:true},
+ {id:'fatehnagar',name:{ur:'Fateh Nagar',en:'Fateh Nagar'},x:1585,z:347,r:70,def:33,hp:16,dmg:2.2,col:0x1a5a2a,leader:{ur:'Sardar Fateh Khan',en:'Chief Fateh Khan'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
+ {id:'azadpur',name:{ur:'Azadpur',en:'Azadpur'},x:1330,z:-853,r:70,def:33,hp:16,dmg:2.2,col:0x0e4a3a,leader:{ur:'Raja Azad Singh',en:'Raja Azad Singh'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
+ {id:'iqbalnagar',name:{ur:'Iqbal Nagar',en:'Iqbal Nagar'},x:329,z:-1501,r:68,def:32,hp:15,dmg:2.2,col:0x14406a,leader:{ur:'Sardar Iqbal Shah',en:'Chief Iqbal Shah'},lhp:100,ldmg:3.8,gold:2400,pop:76,trib:30,walls:'stone',houses:10,modern:true,army:2000},
+ {id:'jinnahabad',name:{ur:'Jinnahabad',en:'Jinnahabad'},x:-806,z:-1258,r:72,def:34,hp:16,dmg:2.3,col:0x0a3a2a,leader:{ur:'Qaid Jinnah Khan',en:'Qaid Jinnah Khan'},lhp:110,ldmg:4.0,gold:2600,pop:80,trib:32,walls:'stone',houses:10,modern:true,army:2200,boss:true},
+ {id:'liaqatpur',name:{ur:'Liaqatpur',en:'Liaqatpur'},x:-1593,z:-349,r:70,def:33,hp:16,dmg:2.2,col:0x4a2a6a,leader:{ur:'Nawab Liaqat Ali',en:'Nawab Liaqat Ali'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
+ {id:'sultanabad',name:{ur:'Sultanabad',en:'Sultanabad'},x:-1337,z:857,r:70,def:33,hp:16,dmg:2.2,col:0x7a3a0e,leader:{ur:'Sultan Mahmud II',en:'Sultan Mahmud II'},lhp:104,ldmg:3.9,gold:2500,pop:78,trib:31,walls:'stone',houses:10,modern:true,army:2100},
+ {id:'akbarpur',name:{ur:'Akbarpur',en:'Akbarpur'},x:-330,z:1509,r:68,def:32,hp:15,dmg:2.2,col:0x8a1a1a,leader:{ur:'Shahenshah Akbar II',en:'Emperor Akbar II'},lhp:100,ldmg:3.8,gold:2400,pop:76,trib:30,walls:'stone',houses:10,modern:true,army:2000},
+ {id:'jahangirabad',name:{ur:'Jahangirabad',en:'Jahangirabad'},x:1738,z:1217,r:82,def:40,hp:18,dmg:2.6,col:0x10101e,leader:{ur:'Shahenshah Jahangir',en:'Emperor Jahangir'},lhp:150,ldmg:4.6,gold:4200,pop:110,trib:45,walls:'stone',houses:12,modern:true,army:3000,boss:true},
+ {id:'aurangabad',name:{ur:'Aurangabad',en:'Aurangabad'},x:2225,z:-392,r:84,def:42,hp:18,dmg:2.7,col:0x1a1a1a,leader:{ur:'Alamgir Aurangzeb',en:'Alamgir Aurangzeb'},lhp:160,ldmg:4.8,gold:4500,pop:115,trib:48,walls:'stone',houses:12,modern:true,army:3200,boss:true},
+ {id:'babarpur',name:{ur:'Babarpur',en:'Babarpur'},x:1271,z:-1815,r:80,def:39,hp:17,dmg:2.5,col:0x2a4a1a,leader:{ur:'Zahiruddin Babar II',en:'Zahiruddin Babar II'},lhp:145,ldmg:4.5,gold:4000,pop:105,trib:43,walls:'stone',houses:12,modern:true,army:2900,boss:true},
+ {id:'humayunnagar',name:{ur:'Humayun Nagar',en:'Humayun Nagar'},x:-377,z:-2140,r:78,def:38,hp:17,dmg:2.5,col:0x3a2a5a,leader:{ur:'Shahenshah Humayun',en:'Emperor Humayun'},lhp:140,ldmg:4.4,gold:3900,pop:102,trib:42,walls:'stone',houses:12,modern:true,army:2800},
+ {id:'shershahabad',name:{ur:'Sher Shahabad',en:'Sher Shahabad'},x:-1745,z:-1222,r:80,def:39,hp:17,dmg:2.5,col:0x5a3a10,leader:{ur:'Sher Shah Suri II',en:'Sher Shah Suri II'},lhp:145,ldmg:4.5,gold:4000,pop:105,trib:43,walls:'stone',houses:12,modern:true,army:2900,boss:true},
+ {id:'tipupur',name:{ur:'Tipu Sultanpur',en:'Tipu Sultanpur'},x:-2233,z:394,r:84,def:42,hp:18,dmg:2.7,col:0x0e2a4a,leader:{ur:'Tipu Sultan II',en:'Tipu Sultan II'},lhp:160,ldmg:4.8,gold:4500,pop:115,trib:48,walls:'stone',houses:12,modern:true,army:3200,boss:true},
+ {id:'haiderabad',name:{ur:'Haiderabad',en:'Haiderabad'},x:-1276,z:1822,r:78,def:38,hp:17,dmg:2.5,col:0x6a1a3a,leader:{ur:'Nawab Haider Ali',en:'Nawab Haider Ali'},lhp:140,ldmg:4.4,gold:3900,pop:102,trib:42,walls:'stone',houses:12,modern:true,army:2800},
+ {id:'nizamnagar',name:{ur:'Nizam Nagar',en:'Nizam Nagar'},x:379,z:2148,r:80,def:39,hp:17,dmg:2.5,col:0x8a6a10,leader:{ur:'Nizam-ul-Mulk II',en:'Nizam-ul-Mulk II'},lhp:145,ldmg:4.5,gold:4000,pop:105,trib:43,walls:'stone',houses:12,modern:true,army:2900,boss:true},
 ];
 function makeFort(c){ const g=new THREE.Group(),S2=c.boss?9:7,H=c.boss?6:5,st=TM('stone',0xb8b0a4);
  g.add(box(S2,H,S2,st,0,H/2,0)); for(let x=-S2/2+0.4;x<=S2/2-0.39;x+=0.9) for(const z of [S2/2-0.2,-S2/2+0.2]){ g.add(box(0.45,0.55,0.45,st,x,H+0.27,z)); g.add(box(0.45,0.55,0.45,st,z,H+0.27,x)); }
@@ -2784,9 +2905,108 @@ function makeFort(c){ const g=new THREE.Group(),S2=c.boss?9:7,H=c.boss?6:5,st=TM
  g.add(box(1.8,2.8,0.2,MAT.dark,0,1.4,S2/2+0.05)); for(const x of [-1.8,1.8]) g.add(box(0.6,0.9,0.1,winMat,x,H*0.65,S2/2+0.05));
  g.add(cyl(0.06,0.06,4,6,MAT.woodDark,0,H+2,0)); const fm=new THREE.MeshStandardMaterial({color:c.col,side:THREE.DoubleSide,roughness:0.9}); const fl=mk(new THREE.PlaneGeometry(1.8,1.1),fm,0.9,H+3.4,0,false); fl.userData.keep=true; g.add(fl); c.flagMat=fm; c.flag=fl;
  return g; }
+
+// ---------- v28 modern sheher: unchi imaaratein, khula bazaar, hazaron sipahi ----------
+let _facadeTex=null;
+function facadeMat(tint){ if(!_facadeTex){ const cv=document.createElement('canvas'); cv.width=128; cv.height=256; const x=cv.getContext('2d');
+  x.fillStyle='#cfd4d8'; x.fillRect(0,0,128,256);
+  for(let r=0;r<16;r++) for(let c=0;c<6;c++){ const lit=Math.random()<0.28;
+   x.fillStyle=lit?'#ffd98a':'#22303c'; x.fillRect(8+c*20,10+r*15,13,9);
+   x.fillStyle='rgba(255,255,255,0.25)'; x.fillRect(8+c*20,10+r*15,13,2); }
+  _facadeTex=new THREE.CanvasTexture(cv); _facadeTex.wrapS=_facadeTex.wrapT=THREE.RepeatWrapping; _facadeTex.colorSpace=THREE.SRGBColorSpace; _facadeTex.anisotropy=4; }
+ const m=new THREE.MeshStandardMaterial({color:tint,map:_facadeTex,roughness:0.55,metalness:0.12,envMapIntensity:0.9});
+ m.userData.uvS=0.16; return m; }
+const FACADE_MATS=[0xe8e2d4,0xd8dde2,0xe2d4bc,0xc8d4dc,0xe8d8c8].map(facadeMat);
+let _ninjaGeo=null,_ninjaMat=null;
+function ninjaGeo(){ if(_ninjaGeo) return _ninjaGeo;
+ const part=(w,h,d,x,y,z,c)=>tintCol(prep(new THREE.BoxGeometry(w,h,d)).translate(x,y,z),c);
+ _ninjaGeo=mergeG([
+  part(0.17,0.78,0.2,-0.11,0.39,0,0x0c0c10), part(0.17,0.78,0.2,0.11,0.39,0,0x0c0c10),
+  part(0.46,0.68,0.26,0,1.12,0,0x101014),
+  part(0.13,0.62,0.15,-0.31,1.08,0,0x101014), part(0.13,0.62,0.15,0.31,1.08,0,0x101014),
+  part(0.26,0.3,0.27,0,1.62,0,0x101014),
+  part(0.27,0.07,0.28,0,1.74,0,0xc1121f),
+  part(0.2,0.05,0.02,0,1.64,0.14,0xc68e63),
+  part(0.05,0.9,0.05,0.38,1.25,0.1,0x8a8f96),
+ ]);
+ _ninjaMat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:0.9});
+ return _ninjaGeo; }
+function armyFormation(c,g,cx,cz,cols,rows,face){ const n=cols*rows;
+ const im=new THREE.InstancedMesh(ninjaGeo(),_ninjaMat,n);
+ const m4=new THREE.Matrix4(),q=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,face,0)),v=new THREE.Vector3(),sc=new THREE.Vector3(1,1,1);
+ const fx=Math.sin(face),fz=Math.cos(face),rx=fz,rz=-fx; let i=0;
+ for(let r=0;r<rows;r++) for(let col=0;col<cols;col++){
+  const a=(col-(cols-1)/2)*1.15,b=(r-(rows-1)/2)*1.25;
+  v.set(cx+rx*a-fx*b,0.24,cz+rz*a-fz*b); m4.compose(v,q,sc); im.setMatrixAt(i++,m4); }
+ im.instanceMatrix.needsUpdate=true; im.castShadow=false; im.receiveShadow=true; im.frustumCulled=false;
+ g.add(im); return im; }
+function buildModernCity(c,g,R){
+ const seedBase=Math.abs(Math.round(c.x*7+c.z*13));
+ let sd=seedBase; const srnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
+ // khula plaza + chaudi sarkein (cross avenue)
+ const plaza=mk(new THREE.CylinderGeometry(R*0.98,R*0.98,0.22,40),TM('stone',0xd8d2c2),0,0.02,0,false); g.add(plaza);
+ const avMat=M(0x33353a,{roughness:0.9});
+ g.add(box(11,0.14,R*2,avMat,0,0.16,0)); g.add(box(R*2,0.14,11,avMat,0,0.17,0));
+ const lineMat=M(0xe8e2c8,{roughness:0.8});
+ for(let d=-R+6;d<R-4;d+=7){ g.add(box(0.35,0.05,3.4,lineMat,0,0.25,d)); g.add(box(3.4,0.05,0.35,lineMat,d,0.26,0)); }
+ // unchi modern imaaratein — chaaron hison mein, avenue khuli
+ const towerCols=[];
+ for(let gx=-3;gx<=3;gx++) for(let gz=-3;gz<=3;gz++){
+  if(gx===0||gz===0) continue;
+  const x=gx*(R/3.4)+(srnd()-0.5)*5, z=gz*(R/3.4)+(srnd()-0.5)*5;
+  if(Math.hypot(x,z)>R*0.92) continue;
+  if(gx>0&&gz>0) continue; // parade ground wala hisa khula
+  const w=7+srnd()*5,d=7+srnd()*5,h=(14+srnd()*30)*(1-Math.hypot(x,z)/(R*2.2));
+  const t=box(w,h,d,FACADE_MATS[Math.floor(srnd()*FACADE_MATS.length)],x,h/2+0.1,z);
+  t.rotation.y=(srnd()-0.5)*0.12; g.add(t);
+  g.add(box(w+0.7,0.8,d+0.7,M(0x3a3f46,{roughness:0.7}),x,h+0.5,z));
+  if(srnd()<0.4) g.add(cyl(0.09,0.13,5+srnd()*5,6,MAT.metal,x,h+3,z));
+  const wx=c.x+x*Math.cos(c.rot)+z*Math.sin(c.rot),wz=c.z-x*Math.sin(c.rot)+z*Math.cos(c.rot);
+  STATIC_COL.push({x:wx,z:wz,rot:c.rot,b:[w/2+0.4,d/2+0.4],r:Math.max(w,d)/2+2,h:h+1,y:c.y});
+  towerCols.push(1);
+ }
+ // darmiyan mein sab se uncha burj + jhanda
+ const th=R*0.85;
+ g.add(cyl(4.2,5.6,th,10,FACADE_MATS[1],-R*0.42,th/2,-R*0.42));
+ g.add(mk(new THREE.ConeGeometry(4.6,7,10),M(c.col,{roughness:0.6}),-R*0.42,th+3.5,-R*0.42));
+ g.add(cyl(0.09,0.09,8,6,MAT.woodDark,-R*0.42,th+9,-R*0.42));
+ const fm=new THREE.MeshStandardMaterial({color:c.col,side:THREE.DoubleSide,roughness:0.9});
+ const fl=mk(new THREE.PlaneGeometry(3.6,2.1),fm,-R*0.42+1.85,th+11.4,-R*0.42,false); fl.userData.keep=true; g.add(fl);
+ c.flagMat=fm; c.flag=fl;
+ STATIC_COL.push({x:c.x+(-R*0.42)*Math.cos(c.rot)+(-R*0.42)*Math.sin(c.rot),z:c.z-(-R*0.42)*Math.sin(c.rot)+(-R*0.42)*Math.cos(c.rot),c:6.2,r:9,h:th,y:c.y});
+ // bara bazaar: avenue ke dono taraf dukaanon ki qatarein, rang-birange saaye
+ const stallCols=[0xc1121f,0xe8a020,0x1a7a6a,0x2a5ab8,0xd86a92,0x6a3a9a];
+ for(let i=0;i<26;i++){ const side=i%2?1:-1, d=-R*0.82+Math.floor(i/2)*(R*1.64/12);
+  if(Math.abs(d)<9) continue;
+  const x=side*8.6,z=d;
+  g.add(box(3.6,2.5,3.2,TM('plaster',0xf0e6d2),x,1.35,z));
+  const roof=box(4.3,0.16,3.9,M(stallCols[i%stallCols.length],{roughness:0.85}),x,2.85,z); roof.rotation.z=side*0.14; g.add(roof);
+  g.add(box(0.14,1.1,3.0,winMat,x-side*1.85,1.5,z));
+  g.add(box(1.1,0.7,2.6,MAT.wood,x-side*2.5,0.5,z));
+ }
+ // sheher ki deewar + bara darwaza (avenue ki taraf, +z)
+ const wallMat=TM('stone',0xc8bfa8), nSeg=Math.floor(Math.PI*2*R/7);
+ for(let i=0;i<nSeg;i++){ const a=i/nSeg*Math.PI*2;
+  if(Math.abs(angDiff(a,0))<0.11) continue;
+  const x=Math.sin(a)*R,z=Math.cos(a)*R;
+  const seg=box(7.2,6.5,1.6,wallMat,x,3.25,z); seg.rotation.y=a; g.add(seg);
+  if(i%3===0){ g.add(cyl(1.7,2.0,10,8,wallMat,x,5,z)); g.add(mk(new THREE.ConeGeometry(2.2,2.6,8),M(c.col,{roughness:0.7}),x,11.3,z)); }
+  const wx=c.x+x*Math.cos(c.rot)+z*Math.sin(c.rot),wz=c.z-x*Math.sin(c.rot)+z*Math.cos(c.rot);
+  WALL_COL.push({x:wx,z:wz,c:2.2});
+ }
+ for(const sd of [-1,1]){ const gx=Math.sin(sd*0.13)*R,gz=Math.cos(sd*0.13)*R;
+  g.add(cyl(2.4,2.8,14,10,wallMat,gx,7,gz)); g.add(mk(new THREE.ConeGeometry(3.1,3.6,10),M(c.col,{roughness:0.7}),gx,15.8,gz)); }
+ g.add(box(15,2.2,2.0,wallMat,0,10.5,R));
+ // parade ground: hazaron kaale ninja sipahi formation mein (instanced, halke)
+ const ground=box(R*0.86,0.18,R*0.86,M(0x8a7a5c,{roughness:1}),R*0.45,0.14,R*0.45); g.add(ground);
+ const cols=Math.min(56,Math.floor(R*0.8/1.15)), rows=Math.max(10,Math.round((c.army||1500)/cols));
+ c.armyMesh=armyFormation(c,g,R*0.45,R*0.45,cols,rows,0);
+ c.towers=[];
+}
 function buildCity(c){ let s=0; for(const [sx,sz] of [[0,0],[0.6,0],[-0.6,0],[0,0.6],[0,-0.6]]) s+=baseHeight(c.x+sx*c.r,c.z+sz*c.r); c.y=Math.max(s/5,WATER_Y+1.2);
  FLAT.push({x:c.x,z:c.z,r:c.r+2,y:c.y}); applyFlatten(c.x,c.z,c.r+7); clearAround(c.x,c.z,c.r+3); adjustVeg(c.x,c.z,c.r+7);
  c.rot=Math.atan2(-c.x,-c.z); const g=new THREE.Group(); g.position.set(c.x,c.y,c.z); g.rotation.y=c.rot; scene.add(g); c.g=g; const R=c.r-1;
+ if(c.modern){ buildModernCity(c,g,R); mergeStatic(g); c.alive=0; c.spawned=false; c.units=[]; return; }
  const wl=c.walls==='wood'; const n=Math.floor(Math.PI*2*R/(wl?0.55:2.4));
  for(let i=0;i<n;i++){ const a=i/n*Math.PI*2; if(Math.abs(angDiff(a,0))<0.2) continue; const x=Math.sin(a)*R,z=Math.cos(a)*R;
   if(wl){ const h=rr(3.0,3.7); g.add(cyl(0.24,0.26,h,6,MAT.log,x,h/2,z)); g.add(mk(new THREE.ConeGeometry(0.24,0.5,6),MAT.log,x,h+0.25,z)); }
@@ -2804,26 +3024,26 @@ function buildCity(c){ let s=0; for(const [sx,sz] of [[0,0],[0.6,0],[-0.6,0],[0,
 function spawnDefenders(c){ if(c.spawned||c.conquered) return; c.spawned=true; const placed=[];
  for(let i=0;i<c.def;i++){ let px=c.x,pz=c.z; for(let t=0;t<24;t++){ const a=rrR(0,6.28),r=rrR(c.camp?3.6:7.2,c.r*0.66); px=c.x+Math.sin(a)*r; pz=c.z+Math.cos(a)*r;
    if(placed.every(q=>Math.hypot(q[0]-px,q[1]-pz)>1.6)&&!blockedAt(px,pz,0.7)) break; } placed.push([px,pz]);
-  const u=new Unit('enemy','defender',px,pz,{look:BANDIT_LOOK(),hp:c.hp,dmg:c.dmg,city:c,shield:i%2?c.col:null,weapon:i%3===0?'spear':'sword'}); units.push(u); c.units.push(u); }
+  const u=new Unit('enemy','defender',px,pz,{look:c.modern?{skin:pickR(SKINS),shirt:0x14141c,pants:0x0c0c10,shoes:0x080808,boots:true,outfit:'jacket',ninja:true,ninjaBand:c.col,hairStyle:'none',hairCol:0x101014,scale:rrR(1.05,1.12)}:BANDIT_LOOK(),hp:c.hp,dmg:c.dmg,city:c,shield:i%2?c.col:null,weapon:i%3===0?'spear':'sword'}); units.push(u); c.units.push(u); }
  const ln=c.leader?c.leader.ur:''; const leaderLook=ln.includes('Jabbar')?CHAR_LOOK.jabbar:ln.includes('Zulfiqar')?CHAR_LOOK.zulfiqar:ln==='Shahzada Haris'?CHAR_LOOK.haris:(ln.includes('Jafar')&&!ln.includes('ka '))?CHAR_LOOK.jafar:(ln.includes('Timur')&&!ln.includes('ka '))?CHAR_LOOK.timur:Object.assign(BANDIT_LOOK(0xa01a1a),{shirt:0x141414,scale:c.boss?1.16:1.08,beard:0x141414,mustache:true});
  const L=new Unit('enemy','leader',c.x+Math.sin(c.rot)*7.6,c.z+Math.cos(c.rot)*7.6,{look:leaderLook,hp:c.lhp,dmg:c.ldmg||1.8,city:c,shield:0x8a1a1a,name:c.leader}); units.push(L); c.units.push(L); c.leaderUnit=L; }
 function conquer(c){ if(c.conquered) return; c.conquered=true; c.routT=0; if(c.id===S.m35camp) S.flags.m35won=true; if(S.ecamp) for(const k in S.ecamp) if(S.ecamp[k]===c.id) S.flags['ecampWon_'+k]=true; if(!S.conquered.includes(c.id)) S.conquered.push(c.id); if(c.flagMat) c.flagMat.color.set(0x1f6e3a);
- S.res.g+=c.gold; floatText('+'+c.gold+' 🪙',player.pos.x,player.pos.y+2.5,player.pos.z,'#ffe08a'); SFX.fanfare(); toast('🏰 '+T(c.name)+' '+T(UI2.freed)+' +'+c.gold+' 🪙','gold'); if(pd(c)<110) chapterCard(null,'🏰 '+T(c.name).toUpperCase(),T(UI2.conquered)); if(c.camp){ S.campWins=(S.campWins||0)+1; setTimeout(tidyCamps,20000); } else spawnCityFolk(c); saveSoon(); }
+ if(c.armyMesh) c.armyMesh.visible=false; S.res.g+=c.gold; floatText('+'+c.gold+' 🪙',player.pos.x,player.pos.y+2.5,player.pos.z,'#ffe08a'); SFX.fanfare(); toast('🏰 '+T(c.name)+' '+T(UI2.freed)+' +'+c.gold+' 🪙','gold'); if(pd(c)<110) chapterCard(null,'🏰 '+T(c.name).toUpperCase(),T(UI2.conquered)); if(c.camp){ S.campWins=(S.campWins||0)+1; setTimeout(tidyCamps,20000); } else spawnCityFolk(c); saveSoon(); }
 function spawnCityFolk(c){ if(c.folk) return; c.folk=[]; for(let i=0;i<5;i++){ const a=rrR(0,6.28),r=rrR(3,c.r*0.55); const look=villagerLook(); const v=new Villager({look,x:c.x+Math.sin(a)*r,z:c.z+Math.cos(a)*r,name:pickR(NAMES)}); v.cityHome=c; extras.push(v); c.folk.push(v); } }
 const _vPick=Villager.prototype.pickTarget; Villager.prototype.pickTarget=function(){ if(this.cityHome){ const c=this.cityHome,a=rrR(0,6.28),r=rrR(3,c.r*0.6); return {x:c.x+Math.sin(a)*r,z:c.z+Math.cos(a)*r}; } return _vPick.call(this); };
 let cityT=0,warnedCity=null;
 function updateCities(dt){ cityT-=dt; const tick=cityT<=0; if(tick) cityT=0.5;
  for(const c of CITIES){ const d=pd(c); if(c.g) c.g.visible=d<scene.fog.far*1.12+c.r; if(c.board) c.board.visible=d<scene.fog.far*1.12+c.r; if(c.conquered) continue;
-  if(tick&&d<170) spawnDefenders(c);
+  if(tick&&d<(c.modern?260:170)) spawnDefenders(c);
   if(tick&&c.spawned){ c.alive=c.units.filter(u=>!u.dead).length; if(c.alive===0) conquer(c);
    else if(c.alive!==c.lastA){ c.lastA=c.alive; c.stallT=0; }
    else if(c.alive<=Math.max(2,Math.ceil((c.def||10)*0.15))){ const R=c.r+24,near=d<R||units.some(u=>u.team==='ally'&&!u.dead&&Math.hypot(u.pos.x-c.x,u.pos.z-c.z)<R); c.stallT=near?(c.stallT||0)+0.5:0;
     if(c.stallT>=18){ for(const u of c.units) if(!u.dead) u.dead=0.001; c.alive=0; toast('🏳️ '+T({ur:'Aakhri muhafiz bhi gir gaye — ilaqa fatah!',en:'The last defenders have fallen — the place is taken!'})); conquer(c); } } }
   if(d<c.r+14&&warnedCity!==c){ warnedCity=c; toast('⚔️ '+T(UI2.enterCity)+' — '+T(c.name)); }
   if(c.spawned&&c.alive>0&&(S.flags.war||c.provoked)) for(const t of c.towers){ t.cd-=dt; if(t.cd>0) continue; let best=null,bd=32*32; for(const f of [PT,...units.filter(u=>u.team==='ally'&&!u.dead)]){ if(f.dead) continue; const dd=(f.pos.x-t.x)**2+(f.pos.z-t.z)**2; if(dd<bd){ bd=dd; best=f; } }
-   if(best){ t.cd=2.2; const from=new THREE.Vector3(t.x,t.y+7.4,t.z); const m=new THREE.Mesh(arrowGeo,arrowMat); m.position.copy(from); scene.add(m); ARROWS.push({m,from,w:best,t:0,dur:Math.max(0.3,Math.sqrt(bd)/40)}); } else t.cd=0.5; } }
+   if(best){ t.cd=2.2; spawnArrow(_av1.set(t.x,t.y+7.4,t.z),best,Math.max(0.3,Math.sqrt(bd)/40)); } else t.cd=0.5; } }
  if(warnedCity&&pd(warnedCity)>warnedCity.r+40) warnedCity=null; }
-function maybeRaid(){ if(!S.flags.war) return; const open=CITIES.filter(c=>!c.conquered); if(!open.length||Math.random()<0.45) return; const c=open.reduce((a,b)=>Math.hypot(a.x-S.center.x,a.z-S.center.z)<Math.hypot(b.x-S.center.x,b.z-S.center.z)?a:b);
+function maybeRaid(){ if(!S.flags.war) return; const open=CITIES.filter(c=>!c.conquered); if(!open.length||Math.random()<0.45) return; const nearOpen=open.filter(c=>Math.hypot(c.x-S.center.x,c.z-S.center.z)<760); if(!nearOpen.length) return; const c=nearOpen.reduce((a,b)=>Math.hypot(a.x-S.center.x,a.z-S.center.z)<Math.hypot(b.x-S.center.x,b.z-S.center.z)?a:b);
  const n=3+S.conquered.length+Math.floor(S.day/6); const dx=c.x-S.center.x,dz=c.z-S.center.z,l=Math.hypot(dx,dz)||1; const sx=S.center.x+dx/l*60,sz=S.center.z+dz/l*60;
  for(let i=0;i<Math.min(n,8);i++){ const p=findLand(sx+rrR(-6,6),sz+rrR(-6,6)); const u=new Unit('enemy','bandit',p.x,p.z,{look:BANDIT_LOOK(),hp:6,dmg:1.1,shield:null}); u.home={x:c.x,z:c.z}; units.push(u); }
  SFX.howl(); toast('⚔️ '+T(UI2.raid),'gold'); }
@@ -2878,7 +3098,7 @@ function renderArmy(){ if(modalOpen!=='army') return; setText('pmTitle',T(UI2.ar
   <div class="sec">🎯</div><div class="taxrow"><button class="tbtn ${S.armyMode==='follow'?'on':''}" data-m="follow">🚶 ${T(UI2.follow)}</button><button class="tbtn ${S.armyMode==='guard'?'on':''}" data-m="guard">🛡️ ${T(UI2.guard)}</button></div>`;
  h+=`<div class="sec">🏰 ${T(UI2.cities)}</div>`;
  for(const c of CITIES){ const won=c.conquered,alive=c.spawned?c.units.filter(u=>!u.dead).length:c.def+1,d=Math.round(pd(c));
-  h+=`<div class="crow ${won?'won':''}"><div class="ci">${won?'🟢':c.boss?'💀':'🏴'}</div><div class="cn"><b>${T(c.name)}</b><span>${won?T(UI2.conqueredT)+' · '+T(UI2.tribute)+' +'+c.trib+'🪙/10s':T(c.leader)+' · '+T(UI2.defenders)+': '+alive}</span></div><div style="opacity:.75;font-size:13px">${d} m</div></div>`; }
+  h+=`<div class="crow ${won?'won':''}"><div class="ci">${won?'🟢':c.boss?'💀':'🏴'}</div><div class="cn"><b>${T(c.name)}${c.modern?' 🏙️':''}</b><span>${won?T(UI2.conqueredT)+' · '+T(UI2.tribute)+' +'+c.trib+'🪙/10s':T(c.leader)+' · '+T(UI2.defenders)+': '+(c.army?c.army.toLocaleString()+' ⚔️':alive)}</span></div><div style="opacity:.75;font-size:13px">${(d*KM_M/1000).toFixed(1)} km</div></div>`; }
  h+=`<div class="hint">${T(UI2.armyHint)}</div>`;
  const body=$('pmBody'); body.innerHTML=h;
  body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>recruit(+b.dataset.r));
@@ -2947,7 +3167,7 @@ function ensureUnlocks(){ const m=S.mission; const add=a=>{ for(const t of a) if
 // ---------- save / load ----------
 function kingdomSave(){ return {court:courtSave(),jobWant:S.jobWant,armyMode:S.armyMode,sold:soldierCount(),veh:vehicles.map(v=>({t:v.type,x:+v.pos.x.toFixed(1),z:+v.pos.z.toFixed(1),r:+v.rot.toFixed(2)})),conq:S.conquered}; }
 function kingdomLoad(k){ ensureUnlocks(); if(!k) return; S.jobWant=k.jobWant||{}; S.armyMode=k.armyMode||'guard'; S.conquered=k.conq||[];
- for(const id of S.conquered){ const c=CITY[id]; if(!c) continue; c.conquered=true; if(c.flagMat) c.flagMat.color.set(0x1f6e3a); spawnCityFolk(c); }
+ for(const id of S.conquered){ const c=CITY[id]; if(!c) continue; c.conquered=true; if(c.flagMat) c.flagMat.color.set(0x1f6e3a); if(c.armyMesh) c.armyMesh.visible=false; spawnCityFolk(c); }
  for(const v of k.veh||[]){ const o=new Vehicle(v.t,v.x,v.z,v.r); vehicles.push(o); o.pose(0); }
  for(let i=0;i<(k.sold||0);i++) spawnSoldier(); courtLoad(k.court); }
 
@@ -3083,7 +3303,7 @@ function rebuildPlan(){ PLAN.R=cityR(); pickFarmDir(); const bs=PLAN.bs,n=Math.c
   for(const [ax2,az2,off,half] of arms){ for(let bi=-4;bi<=4;bi++){ const c0=bi*1.05; if(Math.abs(c0)>half-0.4) continue;
    const quad=[[-0.21,-0.8],[0.21,-0.8],[0.21,0.8],[-0.21,0.8]].map(([u,v])=>{ const along=off+1.15+v,side=c0+u; return [x+ax2*along+(az2?side:0),z+az2*along+(ax2?side:0)]; });
    const bb=G.cw.P.length/3; for(const [qx,qz] of quad){ G.cw.P.push(qx,roadY(qx,qz)+0.018,qz); G.cw.U.push(qx/8,qz/8); } G.cw.I.push(bb,bb+1,bb+2,bb,bb+2,bb+3); } } }
- for(const m of PLAN.meshes||[]){ scene.remove(m); m.geometry.dispose(); } PLAN.meshes=[]; if(PLAN.mesh){ scene.remove(PLAN.mesh); PLAN.mesh=null; }
+ for(const m of PLAN.meshes||[]){ scene.remove(m); m.geometry.dispose(); } PLAN.meshes=[]; if(PLAN.mesh){ scene.remove(PLAN.mesh); freeObj(PLAN.mesh); PLAN.mesh=null; }
  for(const [k,b] of Object.entries(G)){ if(!b.I.length) continue; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(b.P,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(b.U,2)); g.setIndex(b.I); g.computeVertexNormals();
   const m=new THREE.Mesh(g,k==='cw'?new THREE.MeshStandardMaterial({color:0xcac6b8,roughness:0.95,polygonOffset:true,polygonOffsetFactor:-3,polygonOffsetUnits:-6}):rmat(k==='jn'?'jn':k)); m.receiveShadow=true; scene.add(m); PLAN.meshes.push(m); } PLAN.mesh=PLAN.meshes[0]||null;
  const wN=j=>(isAvLine(j)?RW.av:RW.st)/2+RW.sw;
@@ -3138,29 +3358,32 @@ function makeCar(col){ const g=new THREE.Group(),bm=M(col??0xb8261c,{roughness:0
  const wheels=[]; for(const [x,z] of [[-0.82,1.32],[0.82,1.32],[-0.82,-1.3],[0.82,-1.3]]){ const w=new THREE.Group(); w.position.set(x,0.36,z); const t=mk(new THREE.CylinderGeometry(0.36,0.36,0.26,16),dk,0,0,0); t.rotation.z=Math.PI/2; w.add(t); const h=mk(new THREE.CylinderGeometry(0.2,0.2,0.28,10),ch,0,0,0); h.rotation.z=Math.PI/2; w.add(h); w.userData.keep=true; w.userData.r=0.36; g.add(w); wheels.push(w); }
  return {g,wheels,seat:{x:-0.38,y:0.95,z:-0.25}}; }
 const PARKED=new Map(), TRAFFIC=[]; let carT=0;
-function carMesh(col,merge=true){ const m=makeCar(col); m.g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); if(merge) mergeStatic(m.g); return m; }
+function carMesh(col,merge=true){ const m=makeCar(col); if(!merge) for(const w of m.wheels) w.userData.keep=true; m.g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; o.frustumCulled=false; } }); if(merge) mergeStatic(m.g); return m; }
 function poseOnGround(g,x,z,rot,L=1.7){ const fx=Math.sin(rot),fz=Math.cos(rot),hf=groundY(x+fx*L,z+fz*L),hb=groundY(x-fx*L,z-fz*L); g.position.set(x,(hf+hb)/2,z); g.rotation.set(0,0,0); g.rotation.order='YXZ'; g.rotation.y=rot; g.rotation.x=-Math.atan2(hf-hb,2*L); }
 function updateCars(dt){ carT-=dt; if(carT<=0&&planOn()){ carT=8; const pt=popTotal(),own=clamp((pt-25)/150,0,0.75)*(S.res.g>80?1:0.5);
   const spots=PLAN.lots.filter(l=>l.type==='park'&&PLAN.lots.some(h=>h.type==='house'&&h.bk===l.bk&&Math.sign(h.z-h.bz)===Math.sign(l.z-l.bz)&&lotHasHouse(h)));
   const want=Math.min(HQ?36:22,Math.floor(spots.length*own)); let added=0;
   for(const l of spots){ const k=l.bk+':'+Math.round(l.z); if(PARKED.size>=want) break; if(PARKED.has(k)) continue; if(added>=2) break; if(Math.hypot(l.x-player.pos.x,l.z-player.pos.z)<65) continue; const m=carMesh(pickR(CAR_COLS)); poseOnGround(m.g,l.x,l.z,l.rot+(Math.random()<0.5?Math.PI:0)); scene.add(m.g); PARKED.set(k,m); added++; }
   if(added&&elapsed-(S._carT||-999)>75){ S._carT=elapsed; toast('🚗 '+T(UI3.carBought)); }
-  for(const [k,m] of PARKED){ const bk=k.split(':'); const ok=PLAN.lots.some(l=>l.type==='park'&&l.bk===bk[0]+':'+bk[1]); if(!ok){ scene.remove(m.g); PARKED.delete(k); } }
+  for(const [k,m] of PARKED){ const bk=k.split(':'); const ok=PLAN.lots.some(l=>l.type==='park'&&l.bk===bk[0]+':'+bk[1]); if(!ok&&pd(m.g.position)>70){ scene.remove(m.g); freeObj(m.g); PARKED.delete(k); } }
   const tw=PLAN.edges.length>=4?Math.min(HQ?12:7,Math.floor(pt/14)):0;
   while(TRAFFIC.length<tw){ let e=null; for(let k=0;k<14;k++){ const c=pickR(PLAN.edges); if(c&&Math.hypot((c[0].x+c[1].x)/2-player.pos.x,(c[0].z+c[1].z)/2-player.pos.z)>95){ e=c; break; } }
-   if(!e) break; const m=countType('factory')&&Math.random()<0.3?makeTruck():carMesh(pickR(CAR_COLS)); scene.add(m.g); TRAFFIC.push({m,a:e[0],b:e[1],t:Math.random(),spd:0,max:rrR(6.5,9)}); }
-  while(TRAFFIC.length>tw){ const c=TRAFFIC.pop(); scene.remove(c.m.g); freeObj(c.m.g); } }
- for(const c of TRAFFIC){ if(!PLAN.nodes.get(c.a.k)||!PLAN.nodes.get(c.b.k)){ const e=pickR(PLAN.edges); if(!e) continue; c.a=e[0]; c.b=e[1]; c.t=0; }
+   if(!e) break; const m=countType('factory')&&Math.random()<0.3?makeTruck():carMesh(pickR(CAR_COLS),false); scene.add(m.g); TRAFFIC.push({m,a:e[0],b:e[1],t:Math.random(),spd:0,max:rrR(6.5,9)}); }
+  while(TRAFFIC.length>tw){ const fi=TRAFFIC.findIndex(c=>pd(c.m.g.position)>75); if(fi<0) break;
+   const c=TRAFFIC.splice(fi,1)[0]; scene.remove(c.m.g); freeObj(c.m.g); } }
+ for(const c of TRAFFIC){ if(!PLAN.nodes.get(c.a.k)||!PLAN.nodes.get(c.b.k)){ if(pd(c.m.g.position)<75){ c.spd=0; continue; } const e=pickR(PLAN.edges); if(!e) continue; c.a=e[0]; c.b=e[1]; c.t=0; }
   const len=Math.hypot(c.b.x-c.a.x,c.b.z-c.a.z)||1,dx=(c.b.x-c.a.x)/len,dz=(c.b.z-c.a.z)/len,lo=laneOff(c.a,c.b),lx=dz*lo,lz=-dx*lo;
   let x=c.a.x+dx*len*c.t+lx,z=c.a.z+dz*len*c.t+lz; const dEnd=len*(1-c.t);
   let tgt=Math.min(c.max,dEnd<6||c.t*len<4?4:c.max); const ax=x+dx*5,az=z+dz*5;
   if((player.pos.x-ax)**2+(player.pos.z-az)**2<9) tgt=0;
    for(const v of villagers){ if(v.hidden) continue; const vx=v.pos.x-x,vz=v.pos.z-z; if(vx*dx+vz*dz>0&&vx*dx+vz*dz<7&&Math.abs(vx*dz-vz*dx)<1.7){ tgt=0; break; } }
-   for(const u of units){ if(u.dead) continue; const vx=u.pos.x-x,vz=u.pos.z-z; if(vx*dx+vz*dz>0&&vx*dx+vz*dz<7&&Math.abs(vx*dz-vz*dx)<1.7){ tgt=0; break; } } if(redAhead(c,dEnd,dx,dz)) tgt=0;
+   for(const u of units){ if(u.dead||u.hidden) continue; const vx=u.pos.x-x,vz=u.pos.z-z; if(vx*dx+vz*dz>0&&vx*dx+vz*dz<7&&Math.abs(vx*dz-vz*dx)<1.7){ tgt=0; break; } } if(redAhead(c,dEnd,dx,dz)) tgt=0;
   for(const o of TRAFFIC){ if(o===c||o.a!==c.a||o.b!==c.b) continue; const gap=(o.t-c.t)*len; if(gap>0&&gap<8) tgt=Math.min(tgt,gap<4.5?0:o.spd); }
   c.spd+=(tgt-c.spd)*Math.min(dt*2,1); c.t+=c.spd*dt/len;
   if(c.t>=1){ const nx=c.b.adj.filter(n=>n!==c.a); const nn=nx.length?pickR(nx):c.a; c.a=c.b; c.b=nn; c.t=0; }
-  const vis=(x-camera.position.x)**2+(z-camera.position.z)**2<(scene.fog.far*0.9)**2; c.m.g.visible=vis; if(vis) poseOnGround(c.m.g,x,z,Math.atan2(dx,dz)); } }
+  const vis=(x-camera.position.x)**2+(z-camera.position.z)**2<Math.max(7225,(scene.fog.far*0.9)**2); c.m.g.visible=vis;
+  if(vis){ poseOnGround(c.m.g,x,z,Math.atan2(dx,dz));
+   if(c.m.wheels) for(const w of c.m.wheels) w.rotation.x+=c.spd*dt/(w.userData.r||0.36); } } }
 function lotHasHouse(h){ for(const b of buildings) if((b.type==='house'||b.type==='house2')&&isBuilt(b)&&(b.x-h.x)**2+(b.z-h.z)**2<1.5) return true; return false; }
 
 // ---------- crops grow and get harvested ----------
@@ -3258,14 +3481,14 @@ function crimeTick(dt){ if(!S.flags.endless||mode!=='play') return; crimeT-=dt; 
 // ---------- the royal court ----------
 S.royal=S.royal||{guards:0,cars:0,horses:0,servants:0,police:0,pal:1};
 const SAL={soldier:4,police:6,royal:12,servant:3};
-const ROYAL_LOOK=()=>({skin:pickR(SKINS),shirt:0x23232c,pants:0x17171e,shoes:0x0a0a0a,boots:true,outfit:'jacket',turban:0xc9a24a,beard:0x141010,beardLong:Math.random()<0.4,mustache:true,hairCol:0x141010,scale:rrR(1.05,1.1)});
+const ROYAL_LOOK=()=>({skin:pickR(SKINS),shirt:0x0c0c10,pants:0x08080c,shoes:0x050505,boots:true,outfit:'jacket',ninja:true,ninjaBand:0xc9a24a,hairStyle:'none',hairCol:0x101014,scale:rrR(1.08,1.14)});
 const POLICE_LOOK=()=>({skin:pickR(SKINS),shirt:0x2a3a5e,pants:0x1c2233,shoes:0x111111,boots:true,outfit:'jacket',pilotCap:true,hairCol:pickR(HAIRS),mustache:Math.random()<0.6?true:null,scale:rrR(0.99,1.05)});
 const SERVANT_LOOK=()=>({skin:pickR(SKINS),shirt:0xf2efe6,pants:0xf2efe6,shoes:0x6a4a2a,outfit:'kurta',topi:0xf6f2e6,hairCol:pickR(HAIRS),beard:Math.random()<0.4?0x1a1410:null,scale:rrR(0.95,1.02)});
 function royalCount(){ let n=0; for(const u of units) if(u.kind==='royal'&&!u.dead) n++; return n; }
 function policeCount(){ let n=0; for(const u of units) if(u.kind==='police'&&!u.dead) n++; return n; }
 function servantCount(){ return AGENTS.filter(a=>a.kind==='servant').length; }
 function policeMax(){ return 4+6*countType('chowki'); }
-function spawnRoyal(){ const p=player.pos,u=new Unit('ally','royal',p.x+rrR(-2,2),p.z+rrR(-2,2),{look:ROYAL_LOOK(),hp:24,dmg:2.4,shield:0xc9a24a,weapon:Math.random()<0.5?'spear':'sword'}); units.push(u); applyUpgrades(u); return u; }
+function spawnRoyal(){ const p=player.pos,u=new Unit('ally','royal',p.x+rrR(-2,2),p.z+rrR(-2,2),{look:ROYAL_LOOK(),hp:48,dmg:5.2,shield:0xc9a24a,weapon:Math.random()<0.5?'spear':'sword'}); units.push(u); applyUpgrades(u); return u; }
 function spawnPolice(){ const c=S.center,u=new Unit('ally','police',c.x+rrR(-4,4),c.z+rrR(-4,4),{look:POLICE_LOOK(),hp:13,dmg:1.5,weapon:'stick'}); units.push(u); applyUpgrades(u); assignPosts(); return u; }
 function palaceArea(){ const p=palaceB(); if(!p) return ()=>({x:S.center.x+rrR(-6,6),z:S.center.z+rrR(-6,6)}); return ()=>{ const q=toWorld(p,rrR(-13,13),rrR(9.5,21)); return {x:q.x,z:q.z}; }; }
 function spawnServant(){ const A=palaceArea(),q=A(); const a=new Agent(SERVANT_LOOK(),q.x,q.z,{area:palaceArea(),speed:1.3,kind:'servant'}); return a; }
@@ -3294,7 +3517,7 @@ const PAL={g:null,cols:[],disp:[],dispKey:'',jets:[],flat:false};
 const PAL_COST={1:{w:600,s:600,g:1500},2:{w:1500,s:1500,g:5000}};
 function palWall(g,x0,z0,x1,z1,h,mat){ const len=Math.hypot(x1-x0,z1-z0),cx=(x0+x1)/2,cz=(z0+z1)/2,a=Math.atan2(x1-x0,z1-z0); const w=box(0.9,h+3,len,mat,cx,h/2-1.5,cz); w.rotation.y=a; g.add(w);
  const n=Math.floor(len/1.4); for(let i=0;i<n;i++){ const t=(i+0.5)/n; const m=box(0.95,0.55,0.62,mat,x0+(x1-x0)*t,h+0.27,z0+(z1-z0)*t); m.rotation.y=a; g.add(m); } return {cx,cz,len,a}; }
-function buildPalaceExtra(){ if(PAL.g){ scene.remove(PAL.g); PAL.g=null; } for(const c of PAL.cols){ const i=STATIC_COL.indexOf(c); if(i>=0) STATIC_COL.splice(i,1); } PAL.cols=[]; PAL.jets=[];
+function buildPalaceExtra(){ if(PAL.g){ scene.remove(PAL.g); freeObj(PAL.g); PAL.g=null; } for(const c of PAL.cols){ const i=STATIC_COL.indexOf(c); if(i>=0) STATIC_COL.splice(i,1); } PAL.cols=[]; PAL.jets=[];
  const p=palaceB(),lvl=S.royal.pal||1; if(!p||lvl<2) return;
  const ctr=toWorld(p,0,7); if(!PAL.flat){ PAL.flat=true; FLAT.push({x:ctr.x,z:ctr.z,r:31,y:p.y}); applyFlatten(ctr.x,ctr.z,38); clearAround(ctr.x,ctr.z,31); adjustVeg(ctr.x,ctr.z,38); }
  const g=new THREE.Group(); g.position.set(p.x,p.y,p.z); g.rotation.y=p.rot; const st=TM('stone',0xe8dcc4),mar=MAT.marble,trim=M(0xc9a24a,{metalness:0.7,roughness:0.35}),domeM=TM('plaster',0xffffff,{side:THREE.DoubleSide,roughness:0.42}),gold=MAT.gold;
@@ -3331,8 +3554,8 @@ const ROYALCARS=[]; const RHORSES=[];
 function parkSlots(){ const p=palaceB(); if(!p) return null; const z=(S.royal.pal||1)>=2?27.5:20.5; const cars=[],horses=[]; for(let k=0;k<6;k++){ cars.push(Object.assign(toWorld(p,-7.5-k*3.4,z),{rot:p.rot})); horses.push(Object.assign(toWorld(p,7.5+k*2.6,z),{rot:p.rot+Math.PI})); } return {cars,horses}; }
 const RCAR_COLS=[0x0e0e10,0xf0f0f0,0xc9a24a,0x5a1018,0xb8bcc0,0x0e2a4a];
 function syncRoyalDisplay(){ const sl=parkSlots(),key=(S.royal.pal||1)+':'+(S.royal.cars||0)+':'+(S.royal.horses||0)+':'+(sl?Math.round(sl.cars[0].x):'x'); if(key===PAL.dispKey) return; PAL.dispKey=key;
- for(const v of ROYALCARS){ if(player.mount&&player.mount.obj===v) continue; scene.remove(v.m.g); } for(let i=ROYALCARS.length-1;i>=0;i--) if(!(player.mount&&player.mount.obj===ROYALCARS[i])) ROYALCARS.splice(i,1);
- for(const h of RHORSES){ scene.remove(h.m.g); const i=animals.indexOf(h); if(i>=0) animals.splice(i,1); if(h.post) scene.remove(h.post); } RHORSES.length=0; if(!sl) return;
+ for(const v of ROYALCARS){ if(player.mount&&player.mount.obj===v) continue; scene.remove(v.m.g); freeObj(v.m.g); } for(let i=ROYALCARS.length-1;i>=0;i--) if(!(player.mount&&player.mount.obj===ROYALCARS[i])) ROYALCARS.splice(i,1);
+ for(const h of RHORSES){ scene.remove(h.m.g); freeObj(h.m.g); const i=animals.indexOf(h); if(i>=0) animals.splice(i,1); if(h.post){ scene.remove(h.post); freeObj(h.post); } } RHORSES.length=0; if(!sl) return;
  for(let k=0;k<Math.min(6,S.royal.cars||0);k++){ if(ROYALCARS.length>=Math.min(6,S.royal.cars)) break; const s=sl.cars[k]; const v=new Vehicle(k===0?'rangerover':k===1?'landcruiser':'car',s.x,s.z,s.rot,{col:RCAR_COLS[k%RCAR_COLS.length]}); v.royal=true; ROYALCARS.push(v); v.pose(0); }
  for(let k=0;k<Math.min(6,S.royal.horses||0);k++){ const s=sl.horses[k]; const a=new Animal('horse',s.x,s.z,null); a.rot=s.rot; a.royal=true; animals.push(a); RHORSES.push(a); const post=cyl(0.07,0.09,1.3,6,MAT.woodDark,s.x+Math.sin(s.rot)*1.3,heightAt(s.x,s.z)+0.65,s.z+Math.cos(s.rot)*1.3); scene.add(post); a.post=post; } }
 const BUYR={cars:{cost:{g:400},max:6},horses:{cost:{g:150},max:6}};
@@ -3343,48 +3566,144 @@ function updatePalaceFx(dt){ for(const j of PAL.jets){ if(j.jet){ j.jet.scale.y=
 // ---------- royal escort: guards ride in their own jeeps / on their own horses ----------
 const ESC={mode:null,cars:[],horses:[]};
 function seatHuman(v,look,x){ const h=makeHuman(look); h.sit=true; v.m.g.add(h.g); const s=v.m.seat; h.g.position.set(x,s.y-0.5,s.z); return h; }
-function escortSlot(i){ const o=player.mount.obj,f={x:Math.sin(o.rot),z:Math.cos(o.rot)},back=player.mount.kind==='horse'?1.7+Math.floor(i/2)*3.7:7.5+i*7; const side=player.mount.kind==='horse'?(i%2?3.4:-3.4):0;
- return {x:o.pos.x-f.x*back+f.z*side,z:o.pos.z-f.z*back-f.x*side,rot:o.rot}; }
-function clearEscort(kind){ if(kind==='car'){ for(const v of ESC.cars) scene.remove(v.m.g); ESC.cars.length=0; } else { for(const a of ESC.horses){ scene.remove(a.m.g); scene.remove(a.rider.g); freeObj(a.m.g); freeObj(a.rider.g); const i=animals.indexOf(a); if(i>=0) animals.splice(i,1); } ESC.horses.length=0; } }
-function updateEscort(dt){ updateCitySide(); const guardsAll=units.filter(u=>u.kind==='royal'&&!u.dead); const guards=playerInsideCity()?specialTwo().filter(u=>u.kind==='royal'):guardsAll; const m=player.mount; const want=guards.length&&m&&!threatNear()?(m.kind==='horse'?'horse':'car'):null;
+// ---------- Phase 1: har sipahi ki seat tay hai ----------
+// Jeep/car mein 4 sipahi (driver + 3), us se zyada hon to bare truck mein 7
+// (driver + 6). Gariyan/ghoray pool se dobara istemal hotay hain — har dafa
+// naye nahi bantay, aur qareeb khari gari kabhi ghayab nahi hoti (park hoti hai).
+const VEH_POOL={jeep:[],truck:[]},HORSE_POOL={royal:[],soldier:[]};
+function obtainVeh(type,x,z,rot,col){ let v=VEH_POOL[type].pop();
+ if(!v) v=new Vehicle(type,x,z,rot,{col});
+ else { v.pos.set(x,heightAt(x,z),z); v.rot=rot||0; v.speed=0; v.pitch=v.roll=v.bob=v.bobV=0; v.m.g.visible=true; if(!v.m.g.parent) scene.add(v.m.g); }
+ v.convoy=true; v.pose(0); return v; }
+function releaseVeh(v){ v.speed=0; v.thIn=0; for(const r of v.riders||[]) r.g.visible=false;
+ v.m.g.visible=false; v.pos.y=-80; v.m.g.position.y=-80; VEH_POOL[v.type].push(v); }
+function obtainHorse(x,z,rot,kind){ let a=HORSE_POOL[kind].pop();
+ if(!a){ a=new Animal('horse',x,z,null); a.rider=makeHuman(kind==='royal'?ROYAL_LOOK():SOLDIER_LOOK()); a.rider.ride=true;
+  if(kind==='soldier') a.rider.handR.add(makeRifle()); scene.add(a.rider.g); }
+ a.pos.set(x,heightAt(x,z),z); a.rot=rot||0; a.ridden=true; a.spd=0; a.dead=0;
+ a.m.g.visible=true; a.rider.g.visible=true; if(!animals.includes(a)) animals.push(a); return a; }
+function parkHorse(a){ a.ridden=false; a.spd=0; if(a.rider) a.rider.g.visible=false; }
+function seatRiders(v,look,rifle){ const truck=v.type==='truck';
+ const seats=truck?[[-0.45,null,0]].concat(v.m.cargo.map(([x,z])=>[x,z,x<0?Math.PI/2:-Math.PI/2]))
+  :[[-0.4,null,0],[0.4,null,0],[-0.4,-1.0,0],[0.4,-1.0,0]];
+ if(!v.riders||v.riders.length!==seats.length||v.riderLook!==look){
+  for(const r of v.riders||[]){ v.m.g.remove(r.g); freeObj(r.g); }
+  v.riders=seats.map((s,k)=>{ const h=makeHuman(look()); h.sit=true; v.m.g.add(h.g);
+   if(rifle&&k>0) h.handR.add(makeRifle()); return h; });
+  v.riderLook=look; }
+ seats.forEach(([x,z,ry],k)=>{ const h=v.riders[k],s=v.m.seat;
+  h.g.position.set(x,z==null?s.y-0.5:1.05,z==null?s.z:z); h.g.rotation.y=ry||0; });
+ v.cap=seats.length; return v; }
+function fleetPlan(n){ const jeeps=n<=8?Math.ceil(n/4):2;
+ const trucks=Math.max(0,Math.ceil((n-jeeps*4)/7)); return {jeeps,trucks,total:jeeps+trucks}; }
+function fleetBack(i,guardsN){ let back=9+Math.ceil(guardsN/4)*8.5;
+ for(let k=0;k<i;k++) back+=(k<2?8.5:10.5); return back; }
+// dismount order: haath se (Fauj menu / V) ya larai qareeb aanay par khud
+const DISMOUNT={manual:false,battle:false,clearT:0,_t:-1,_v:false};
+function dismountActive(){ if(DISMOUNT.manual) return true;
+ if(elapsed===DISMOUNT._t) return DISMOUNT._v; DISMOUNT._t=elapsed;
+ let near=false;
+ for(const u of units){ if(u.team==='enemy'&&!u.dead&&!u.hidden){
+  const d2=(u.pos.x-player.pos.x)**2+(u.pos.z-player.pos.z)**2;
+  if(d2<26*26){ near=true; break; } } }
+ if(near){ if(!DISMOUNT.battle&&player.mount) toast('⚔️ '+T({ur:'Dushman qareeb hai — sipahi utar kar lar rahe hain',en:'Enemy close — soldiers dismounted and are fighting'}));
+  DISMOUNT.battle=true; DISMOUNT.clearT=0; }
+ else if(DISMOUNT.battle){ DISMOUNT.clearT+=1/60;
+  if(DISMOUNT.clearT>4){ DISMOUNT.battle=false; DISMOUNT.clearT=0;
+   if(player.mount) toast('🚙 '+T({ur:'Larai khatam — sipahi wapas gariyon mein baith gaye',en:'Battle over — soldiers are back in their vehicles'})); } }
+ DISMOUNT._v=DISMOUNT.battle; return DISMOUNT._v; }
+function toggleDismount(){ DISMOUNT.manual=!DISMOUNT.manual; SFX.click();
+ toast(DISMOUNT.manual?'🪖 '+T({ur:'Hukum: sab sipahi utar jayen',en:'Order: all soldiers dismount'})
+  :'🚙 '+T({ur:'Hukum: sab sipahi gariyon mein baith jayen',en:'Order: all soldiers board their vehicles'})); }
+
+// ---------- v28 convoy formation: Waqas ke raste (trail) ke peeche tartib ----------
+// Purana masla: slot har frame Waqas ki mojooda simt se banta tha, is liye mor
+// par gariyan swing kar ke aage nikal jati theen, aur door honay par teleport/
+// clear ho kar ghayab ho jati theen. Ab har gari/ghora trail par apni jagah
+// rakhta hai, speed Waqas se match karti hai, koi teleport/clear nahi hota.
+const TRAIL={pts:[]};
+function trailAnchor(){ return player.mount?player.mount.obj:player; }
+function trailUpdate(){ const o=trailAnchor(),pp=o.pos; if(!pp) return;
+ const last=TRAIL.pts[TRAIL.pts.length-1];
+ if(!last||Math.hypot(pp.x-last.x,pp.z-last.z)>1.1){ TRAIL.pts.push({x:pp.x,z:pp.z});
+  if(TRAIL.pts.length>1100) TRAIL.pts.splice(0,350); } }
+function trailSlot(back,side){ const o=trailAnchor();
+ let remain=back;
+ for(let i=TRAIL.pts.length-1;i>0;i--){ const a=TRAIL.pts[i],b=TRAIL.pts[i-1];
+  const seg=Math.hypot(a.x-b.x,a.z-b.z); if(seg<0.01) continue;
+  if(remain<=seg){ const t=remain/seg,x=a.x+(b.x-a.x)*t,z=a.z+(b.z-a.z)*t;
+   const rot=Math.atan2(a.x-b.x,a.z-b.z);
+   return {x:x+Math.cos(rot)*side,z:z-Math.sin(rot)*side,rot}; }
+  remain-=seg; }
+ const rot=o.rot||0,f={x:Math.sin(rot),z:Math.cos(rot)};
+ return {x:o.pos.x-f.x*back+f.z*side,z:o.pos.z-f.z*back-f.x*side,rot}; }
+function convoyDrive(v,back,side,dt){ const s=trailSlot(back,side);
+ const dx=s.x-v.pos.x,dz=s.z-v.pos.z,d=Math.hypot(dx,dz);
+ const ps=player.mount?(player.mount.obj.speed||0):0;
+ if(d<0.4&&Math.abs(ps)<0.6){ v.speed*=Math.max(0,1-dt*3); v.rot=lerpAng(v.rot,s.rot,Math.min(dt*3,1)); v.pose(dt); return; }
+ const want=Math.atan2(dx,dz),diff=angDiff(v.rot,want);
+ // speed = Waqas ki speed + faasla band karne ki correction.
+ // Slot se aage nikal jaye to khud slow, peeche reh jaye to tez — aage kabhi nahi.
+ let target=ps+clamp((d-1.4)*0.6,-5,14);
+ if(ps<-0.5) target=0;
+ target=clamp(target,0,36);
+ const thr=clamp((target-v.speed)/6,-0.9,1);
+ v.drive(dt,thr,clamp(diff*2.0,-1,1)); }
+function convoyHorse(a,back,side,dt){ const s=trailSlot(back,side);
+ const dx=s.x-a.pos.x,dz=s.z-a.pos.z,d=Math.hypot(dx,dz);
+ const ps=player.mount?Math.abs(player.mount.obj.spd||player.mount.obj.speed||0):0;
+ let sp=0;
+ if(d>0.35){ sp=clamp(ps+(d-1.2)*0.7,0,19.5); if(sp*dt>d) sp=d/dt;
+  a.pos.x+=dx/d*sp*dt; a.pos.z+=dz/d*sp*dt;
+  a.rot=lerpAng(a.rot,Math.atan2(dx,dz),Math.min(dt*5,1)); }
+ else a.rot=lerpAng(a.rot,s.rot,Math.min(dt*3,1));
+ a.spd=sp; a.update(dt);
+ const r=a.rider; if(r){ r.g.visible=true; r.g.position.set(a.pos.x,a.pos.y+0.8,a.pos.z); r.g.rotation.y=a.rot;
+  if(pd(a.pos)<45) animHuman(r,dt,0,elapsed); } }
+function escortSlot(i){ const horse=player.mount.kind==='horse';
+ return trailSlot(horse?4.5+Math.floor(i/2)*4.2:9+i*8.5,horse?(i%2?3.6:-3.6):0); }
+function clearEscort(kind){ if(kind==='car'){ for(const v of ESC.cars){ v.speed=0; for(const r of v.riders||[]) r.g.visible=false; } } else { for(const a of ESC.horses) parkHorse(a); } }
+function updateEscort(dt){ updateCitySide(); const guardsAll=units.filter(u=>u.kind==='royal'&&!u.dead); const guards=playerInsideCity()?specialTwo().filter(u=>u.kind==='royal'):guardsAll; const m=player.mount; const want=guards.length&&m&&!dismountActive()?(m.kind==='horse'?'horse':'car'):null; trailUpdate();
  if(want!==ESC.mode){
-  if(ESC.mode==='car'){ ESC.cars.forEach((v,i)=>{ v.speed=0; for(const r of v.riders||[]) r.g.visible=false; }); guards.forEach((u,i)=>{ const v=ESC.cars[Math.floor(i/2)]; if(v){ const sd=v.rot+Math.PI/2*(i%2?1:-1); u.pos.set(v.pos.x+Math.sin(sd)*1.8,0,v.pos.z+Math.cos(sd)*1.8); } u.hidden=false; u.h.g.visible=true; }); }
+  if(ESC.mode==='car'){ ESC.cars.forEach((v,i)=>{ v.speed=0; for(const r of v.riders||[]) r.g.visible=false; }); guards.forEach((u,i)=>{ const v=ESC.cars[Math.floor(i/4)]; if(v){ const sd=v.rot+Math.PI/2*(i%2?1:-1); u.pos.set(v.pos.x+Math.sin(sd)*1.8,0,v.pos.z+Math.cos(sd)*1.8); } u.hidden=false; u.h.g.visible=true; }); }
   if(ESC.mode==='horse'){ guards.forEach((u,i)=>{ const a=ESC.horses[i]; if(a) u.pos.set(a.pos.x+Math.cos(a.rot)*1.4,0,a.pos.z-Math.sin(a.rot)*1.4); u.hidden=false; u.h.g.visible=true; }); for(const a of ESC.horses){ a.rider.g.visible=false; a.ridden=false; a.spd=0; } }
-  if(want==='car'){ clearEscort('horse'); const need=Math.ceil(guards.length/2); const far=ESC.cars.some(v=>pd(v.pos)>60); if(far||ESC.cars.length!==need){ clearEscort('car'); for(let i=0;i<need;i++){ const s=escortSlot(i),p=findLand(s.x,s.z); const v=new Vehicle('jeep',p.x,p.z,s.rot,{col:0x16161a}); v.riders=[seatHuman(v,ROYAL_LOOK(),-0.4),seatHuman(v,ROYAL_LOOK(),0.4)]; v.pose(0); ESC.cars.push(v); } }
-   ESC.cars.forEach((v,i)=>{ (v.riders||[]).forEach((r,k)=>r.g.visible=guards.length>i*2+k); }); guards.forEach(u=>{ u.hidden=true; u.h.g.visible=false; u.target=null; }); }
-  if(want==='horse'){ clearEscort('car'); clearEscort('horse'); guards.forEach((u,i)=>{ const s=escortSlot(i),p=findLand(s.x,s.z); const a=new Animal('horse',p.x,p.z,null); a.rot=s.rot; a.ridden=true; animals.push(a); a.rider=makeHuman(ROYAL_LOOK()); a.rider.ride=true; scene.add(a.rider.g); ESC.horses.push(a); u.hidden=true; u.h.g.visible=false; u.target=null; }); }
+  if(want==='car'){ clearEscort('horse'); const need=Math.ceil(guards.length/4);
+   while(ESC.cars.length<need){ const s=escortSlot(ESC.cars.length),p=findLand(s.x,s.z);
+    ESC.cars.push(seatRiders(obtainVeh('jeep',p.x,p.z,s.rot,0x0c0c10),ROYAL_LOOK,false)); }
+   ESC.cars.forEach((v,i)=>{ seatRiders(v,ROYAL_LOOK,false);
+    if(i<need&&pd(v.pos)>65){ const s=escortSlot(i),p=findLand(s.x,s.z); v.pos.set(p.x,heightAt(p.x,p.z),p.z); v.rot=s.rot; v.speed=0; v.pose(0); }
+    (v.riders||[]).forEach((r,k)=>r.g.visible=guards.length>i*4+k); });
+   guards.forEach(u=>{ u.hidden=true; u.h.g.visible=false; u.target=null; }); }
+  if(want==='horse'){ clearEscort('car');
+   while(ESC.horses.length<guards.length){ const s=escortSlot(ESC.horses.length),p=findLand(s.x,s.z);
+    ESC.horses.push(obtainHorse(p.x,p.z,s.rot,'royal')); }
+   ESC.horses.forEach((a,i)=>{ if(i<guards.length){ if(pd(a.pos)>65){ const s=escortSlot(i),p=findLand(s.x,s.z); a.pos.set(p.x,heightAt(p.x,p.z),p.z); a.rot=s.rot; }
+     a.ridden=true; a.rider.g.visible=true; } else parkHorse(a); });
+   guards.forEach(u=>{ u.hidden=true; u.h.g.visible=false; u.target=null; }); }
   ESC.mode=want; }
- if(want==='car'){ const needC=Math.ceil(guards.length/2);
+ if(want==='car'){ const needC=Math.ceil(guards.length/4);
   while(ESC.cars.length<needC){ const g2=campGate(); const s0=g2?campPark(g2,ESC.cars.length):escortSlot(ESC.cars.length);
-   const v=new Vehicle('jeep',s0.x,s0.z,s0.rot||0,{col:0x16161a});
-   v.riders=[seatHuman(v,ROYAL_LOOK(),-0.4),seatHuman(v,ROYAL_LOOK(),0.4)]; v.pose(0); ESC.cars.push(v); }
-  ESC.cars.forEach((v,i)=>{ (v.riders||[]).forEach((r,k)=>r.g.visible=guards.length>i*2+k);
+   ESC.cars.push(seatRiders(obtainVeh('jeep',s0.x,s0.z,s0.rot||0,0x0c0c10),ROYAL_LOOK,false)); }
+  ESC.cars.forEach((v,i)=>{ (v.riders||[]).forEach((r,k)=>r.g.visible=guards.length>i*4+k);
    if(i>=needC){ if(playerInsideCity()) driveVehTo(v,campPark(campGate(),i),dt); else { v.speed*=Math.max(0,1-dt*2); v.pose(dt); } return; }
-   const s=escortSlot(i),dx=s.x-v.pos.x,dz=s.z-v.pos.z,d=Math.hypot(dx,dz);
-   if(d>70){ const p=findLand(s.x,s.z); v.pos.set(p.x,0,p.z); v.rot=s.rot; v.speed=player.mount.obj.speed||0; v.pose(dt); return; }
-   const want2=Math.atan2(dx,dz),diff=angDiff(v.rot,want2),ahead=Math.cos(diff)>0; let thr=d>3?clamp((d-2)/5,0.15,1):(d<1.5?-0.4:0); if(!ahead&&d<10) thr=-0.3;
-   v.drive(dt,thr,clamp(diff*2.2,-1,1)*(ahead?1:-1)); for(const r of v.riders||[]) if(r.g.visible&&pd(v.pos)<60) animHuman(r,dt,0,elapsed); });
-  guards.forEach((u,i)=>{ const v=ESC.cars[Math.floor(i/2)]; if(v) u.pos.copy(v.pos); });
+    convoyDrive(v,9+i*8.5,0,dt); for(const r of v.riders||[]) if(r.g.visible&&pd(v.pos)<45) animHuman(r,dt,0,elapsed); });
+  guards.forEach((u,i)=>{ const v=ESC.cars[Math.floor(i/4)]; if(v) u.pos.copy(v.pos); });
   guardsAll.filter(u=>!guards.includes(u)).forEach(u=>{ u.hidden=false; u.h.g.visible=true; }); }
  else if(want==='horse'){ while(ESC.horses.length<guards.length){ const g2=campGate(); const s0=g2?campPark(g2,ESC.horses.length):escortSlot(ESC.horses.length);
-    const a=new Animal('horse',s0.x,s0.z,null); a.rot=s0.rot||0; a.ridden=true; animals.push(a);
-    a.rider=makeHuman(ROYAL_LOOK()); a.rider.ride=true; scene.add(a.rider.g); ESC.horses.push(a); }
+    ESC.horses.push(obtainHorse(s0.x,s0.z,s0.rot||0,'royal')); }
   ESC.horses.forEach((a,i)=>{ if(i>=guards.length){ const g2=campGate();
      if(g2&&playerInsideCity()){ const t=campPark(g2,i+2),dx=t.x-a.pos.x,dz=t.z-a.pos.z,d=Math.hypot(dx,dz);
       if(d>0.6){ const sp=Math.min(9,d*1.6); a.pos.x+=dx/d*sp*dt; a.pos.z+=dz/d*sp*dt; a.rot=lerpAng(a.rot,Math.atan2(dx,dz),Math.min(dt*5,1)); a.spd=sp; }
       else { a.spd=0; a.rot=lerpAng(a.rot,t.rot,Math.min(dt*3,1)); }
       collideWorld(a.pos,0.8); a.update(dt); a.rider.g.visible=false; }
      return; }
-   const s=escortSlot(i),dx=s.x-a.pos.x,dz=s.z-a.pos.z,d=Math.hypot(dx,dz);
-   if(d>50){ const p=findLand(s.x,s.z); a.pos.set(p.x,0,p.z); }
-   const sp=Math.min(17.5,d*2.2); if(d>0.4){ a.pos.x+=dx/d*sp*dt; a.pos.z+=dz/d*sp*dt; a.rot=lerpAng(a.rot,Math.atan2(dx,dz),Math.min(dt*6,1)); } else a.rot=lerpAng(a.rot,s.rot,Math.min(dt*4,1)); collideWorld(a.pos,0.8);
-   a.spd=d>0.4?sp:0; a.phase+=0; a.update(dt); const r=a.rider; r.g.visible=true; r.g.position.set(a.pos.x,a.pos.y+0.8,a.pos.z); r.g.rotation.y=a.rot; if(pd(a.pos)<60) animHuman(r,dt,0,elapsed); });
+    convoyHorse(a,4.5+Math.floor(i/2)*4.2,i%2?3.6:-3.6,dt); });
   guards.forEach((u,i)=>{ const a=ESC.horses[i]; if(a) u.pos.copy(a.pos); });
   guardsAll.filter(u=>!guards.includes(u)).forEach(u=>{ u.hidden=false; u.h.g.visible=true; }); }
  else { if(playerInsideCity()&&campGate()) parkAtCamp(ESC.cars,dt,0);
-  else { if(ESC.cars.length&&ESC.cars.every(v=>pd(v.pos)>60)) clearEscort('car');
+  else {
    for(const v of ESC.cars){ v.speed*=Math.max(0,1-dt*2); v.pose(dt); } }
-  if(ESC.horses.length&&ESC.horses.every(a=>pd(a.pos)>45)) clearEscort('horse'); } }
+  } }
 
 // ---------- sheher ke andar sirf 2 khaas sipahi; baaki gate ke bahar camp mein ----------
 const CITYSIDE={inside:null};
@@ -3461,7 +3780,8 @@ function allyIdle(u,dt){
  if(u.patrol&&!u.task){ const q=patrolPoint(u),d=Math.hypot(q.x-u.pos.x,q.z-u.pos.z);
   if(d<0.7) u.rot=lerpAng(u.rot,q.face||u.rot,Math.min(dt*3,1));
   return {x:q.x,z:q.z,sp:d>12?5.5:3}; }
- if(S.armyMode==='follow'&&!player.dead){ const list=soldierList().filter(s=>!s.task&&!s.patrol),i=list.indexOf(u),row=Math.floor(i/5),col=(i%5)-2,fx=Math.sin(player.rot),fz=Math.cos(player.rot); const x=player.pos.x-fx*(4.2+row*1.7)+fz*col*1.5,z=player.pos.z-fz*(4.2+row*1.7)-fx*col*1.5; return {x,z,sp:Math.hypot(x-u.pos.x,z-u.pos.z)>6?(player.mount?9:6.5):3.6}; }
+ if(S.armyMode==='follow'&&!player.dead){ if(player.mount) return null;
+ const list=soldierList().filter(s=>!s.task&&!s.patrol),i=list.indexOf(u),row=Math.floor(i/5),col=(i%5)-2,fx=Math.sin(player.rot),fz=Math.cos(player.rot); const x=player.pos.x-fx*(4.2+row*1.7)+fz*col*1.5,z=player.pos.z-fz*(4.2+row*1.7)-fx*col*1.5; return {x,z,sp:Math.hypot(x-u.pos.x,z-u.pos.z)>6?(player.mount?9:6.5):3.6}; }
  // baaki sipahi fauji area mein baithe: barracks/stable/garage ke saamne
  const seat=milSeat(u),d=Math.hypot(seat.x-u.pos.x,seat.z-u.pos.z);
  if(d<0.7){ u.h.sit=!seat.stand; u.rot=lerpAng(u.rot,seat.face,Math.min(dt*3,1)); }
@@ -3608,7 +3928,7 @@ function renderRoyal(){ if(modalOpen!=='royal') return; setText('pmTitle',T(UI3.
  body.querySelector('#renT').onclick=()=>{ S.flags.renew=S.flags.renew===false; SFX.click(); renderRoyal(); saveSoon(); }; progRoyalBind(body); }
 function renderArmyExtra(){ const body=$('pmBody'); if(!body||modalOpen!=='army') return; const free=soldierList().filter(s=>!s.task).length,away=soldierList().length-free;
  const d=document.createElement('div'); let h=`<div class="sec">${T(UI3.campaign)}</div><div class="stats">⚔️ ${free} &nbsp; 🗡️ ${T(UI3.onCampaign)}: ${away} &nbsp; ${T(UI3.armyCap)}: ${armyCap()}</div>`;
- for(const c of CITIES){ if(c.conquered) continue; h+=`<div class="crow"><div class="ci">${c.camp?'⛺':'🏴'}</div><div class="cn"><b>${esc(T(c.name))}</b><span>${T(dirWord(c.x,c.z))} · ${Math.round(pd(c))} m</span></div><div style="display:flex;gap:6px"><button class="wbtn" data-w="${c.id}" title="Waypoint">📍</button><button class="wbtn gold" data-s="${c.id}" data-f="${Math.max(2,S.atkN||10)}">⚔️ ${T(UI3.send)} (${Math.min(S.atkN||10,armyCounts().free)})</button></div></div>`; }
+ for(const c of CITIES){ if(c.conquered) continue; h+=`<div class="crow"><div class="ci">${c.camp?'⛺':'🏴'}</div><div class="cn"><b>${esc(T(c.name))}</b><span>${T(dirWord(c.x,c.z))} · ${(pd(c)*KM_M/1000).toFixed(1)} km${c.army?' · ⚔️ '+c.army.toLocaleString():''}</span></div><div style="display:flex;gap:6px"><button class="wbtn" data-w="${c.id}" title="Waypoint">📍</button><button class="wbtn gold" data-s="${c.id}" data-f="${Math.max(2,S.atkN||10)}">⚔️ ${T(UI3.send)} (${Math.min(S.atkN||10,armyCounts().free)})</button></div></div>`; }
  h+=`<button class="wbtn ${S.autoCamp?'gold':''}" id="acT" style="margin-top:6px">🤖 ${T(UI3.autoCamp)}: ${S.autoCamp?T(UI2.on):T(UI2.off)}</button>`;
  h+=dastaHTML()+upgradesHTML(); d.innerHTML=h; body.appendChild(d); dastaBind(d); d.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>buyUpgrade(b.dataset.u)); d.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{ const c=CITY[b.dataset.s]; if(c) sendArmy(c,+b.dataset.f); });
  d.querySelector('#acT').onclick=()=>{ S.autoCamp=!S.autoCamp; SFX.click(); renderArmy(); saveSoon(); }; }
@@ -3790,7 +4110,7 @@ const CREW_LOOK=()=>({skin:pickR(SKINS),shirt:0xe8701a,pants:0x2a3a5a,shoes:0x3a
 class Crew{
  constructor(kind){ this.kind=kind||'city'; this.r=makeRoller(); scene.add(this.r.g); const C=S.center; this.pos=new THREE.Vector3(C.x+rrR(-6,6),0,C.z+rrR(-6,6)); this.rot=0; this.job=null; this.wait=0;
   this.men=[0,1].map(i=>new Agent(CREW_LOOK(),this.pos.x+i,this.pos.z+1,{speed:3,kind:'crew',tool:i?'hammer':'pick'})); this.men.forEach(a=>a.ghost=true); }
- dispose(){ scene.remove(this.r.g); this.men.forEach(a=>a.dispose()); }
+ dispose(){ scene.remove(this.r.g); freeObj(this.r.g); this.men.forEach(a=>a.dispose()); }
  pose(dt,moving){ this.pos.y=heightAt(this.pos.x,this.pos.z); poseOnGround(this.r.g,this.pos.x,this.pos.z,this.rot,1.4); if(moving) this.r.drum.rotation.x+=dt*2;
   if(moving&&pd(this.pos)<70&&Math.random()<dt*5) spawnPart(this.pos.x-Math.sin(this.rot)*1.8,this.pos.y+0.3,this.pos.z-Math.cos(this.rot)*1.8,{color:0x8a7a60,vy:0.6,life:1.4,size:0.6,grow:2,op:0.35}); }
  moveTo(x,z,sp,dt){ const dx=x-this.pos.x,dz=z-this.pos.z,d=Math.hypot(dx,dz); if(d<0.3) return true; const s=Math.min(sp*dt,d); this.pos.x+=dx/d*s; this.pos.z+=dz/d*s; this.rot=lerpAng(this.rot,Math.atan2(dx,dz),Math.min(dt*4,1)); return false; }
@@ -3822,7 +4142,8 @@ function astar(ax,az,bx,bz,dest){ const CS=7,N=200,O=700,idx=(i,j)=>j*N+i,ci=x=>
  if(came[idx(ti,tj)]<0&&!(si===ti&&sj===tj)) return null; const out=[]; let k=idx(ti,tj); while(k>=0){ out.push({x:(k%N)*CS-O,z:Math.floor(k/N)*CS-O}); if(k===idx(si,sj)) break; k=came[k]; } out.reverse(); out[0]={x:ax,z:az}; out[out.length-1]={x:bx,z:bz}; return out; }
 function losOK(a,b,dest){ const d=Math.hypot(b.x-a.x,b.z-a.z),n=Math.ceil(d/2); for(let t=1;t<n;t++){ const x=a.x+(b.x-a.x)*t/n,z=a.z+(b.z-a.z)*t/n; if(!hwPass(x,z,dest)) return false; } return true; }
 function smoothPath(p,dest){ const out=[p[0]]; let i=0; while(i<p.length-1){ let j=p.length-1; while(j>i+1&&!losOK(p[i],p[j],dest)) j--; out.push(p[j]); i=j; } return out; }
-function planHighway(id){ const c=CITY[id]; if(!c) return null; const tg=hwTarget(c); const across=riverZ(c.x)<c.z!==riverZ(S.center.x)<S.center.z;
+function planHighway(id){ const c=CITY[id]; if(!c) return null; const tg=hwTarget(c);
+ if(Math.hypot(c.x-S.center.x,c.z-S.center.z)>760){ const tr=TRACKS.find(t=>t.id===id); if(tr&&tr.pts.length>2) return tr.pts.map(q=>[Math.round(q.x*10)/10,Math.round(q.z*10)/10]); } const across=riverZ(c.x)<c.z!==riverZ(S.center.x)<S.center.z;
  const bg=(WALL.gates&&WALL.gates.length)?WALL.gates.reduce((m,g)=>Math.hypot(g.x-tg.x,g.z-tg.z)<Math.hypot(m.x-tg.x,m.z-tg.z)?g:m):null;
  const st=bg?{x:bg.x+bg.n.x*30,z:bg.z+bg.n.z*30}:(nearestNode(tg.x,tg.z)||{x:S.center.x,z:S.center.z}); let pts;
  if(across){ const s0={x:BRIDGE.x,z:BRIDGE.z-BRIDGE.hl-3},s1={x:BRIDGE.x,z:BRIDGE.z+BRIDGE.hl+3}; const south=(S.center.z<riverZ(S.center.x)); const [n0,n1]=south?[s0,s1]:[s1,s0];
@@ -4008,10 +4329,17 @@ function engineSound(v){ const c=AU.ctx; if(!c) return;
   const parts=[ENG.o,ENG.o2,ENG.am,ENG.ns,ENG.g,ENG.f,ENG.amg,ENG.ng,ENG.nf];
   ENG.o=ENG.o2=ENG.am=ENG.ns=ENG.g=ENG.f=ENG.amg=ENG.ng=ENG.nf=null;
   setTimeout(()=>{ for(const p of parts){ try{ p.stop&&p.stop(); }catch(e){} try{ p.disconnect&&p.disconnect(); }catch(e){} } },420); } }
+const HEADLIGHT=new THREE.SpotLight(0xffe6b0,0,58,0.52,0.65,1.5); scene.add(HEADLIGHT); scene.add(HEADLIGHT.target);
 function updateDriveUI(){ const v=player.mount&&player.mount.kind!=='horse'?player.mount.obj:null,on=!!v&&mode==='play'; document.body.classList.toggle('driving',on);
  const sp=$('speedo'); if(sp){ sp.classList.toggle('hidden',!on); if(on) sp.textContent=(CHF.on?'🧑‍✈️ ':'🚗 ')+Math.round(Math.abs(v.speed)*3.6)+' '+T(UI4.kmh); }
  const dd=$('dDrv'); if(dd){ dd.classList.toggle('hidden',!on||!(S.royal&&S.royal.driver)); dd.classList.toggle('on',CHF.on); }
- engineSound(on?v:null); if(!on&&CHF.on&&!player.mount) stopChauffeur(); }
+ engineSound(on?v:null); if(!on&&CHF.on&&!player.mount) stopChauffeur();
+ lampMat.emissiveIntensity=0.3+NIGHT*2.4;
+ if(on&&NIGHT>0.12){ const fx=Math.sin(v.rot),fz=Math.cos(v.rot);
+  HEADLIGHT.position.set(v.pos.x+fx*2.2,v.pos.y+1.1,v.pos.z+fz*2.2);
+  HEADLIGHT.target.position.set(v.pos.x+fx*26,Math.max(groundY(v.pos.x+fx*26,v.pos.z+fz*26),v.pos.y-1.5),v.pos.z+fz*26);
+  HEADLIGHT.intensity=NIGHT*260; }
+ else HEADLIGHT.intensity=0; }
 
 // ---------- chapter 13: the age of progress ----------
 CH[13]={ur:'Taraqqi ka Daur',en:'The Age of Progress'}; CH[14]={ur:'Qila-band Sheher',en:'The Walled City'}; CH[15]={ur:'Be-had Sultanat',en:'The Endless Empire'};
@@ -4054,7 +4382,7 @@ function progSave(){ return {rb:Object.keys(S.rb||{}),hw:S.hw||{},clv:S.clv??nul
 function progLoad(k){ if(!k) k={}; if(planOn()&&!S.flags.tidyV2) PLAN.loadedOld=true; if(k.rb){ S.rb={}; for(const key of k.rb) S.rb[key]=1; } S.hw=k.hw||{}; S.clv=k.clv??null; S.ch13Base=k.ch13Base??null; S.dasta=k.dasta??6; S.wp=k.wp||null; S.wall=k.wall||null; S.wallN=k.wallN??8; S.atkN=k.atkN??10; S.ch14Base=k.ch14Base??null; S.ch15Base=k.ch15Base??null; S.prisoners=k.pris||0; S.sqN=k.sqN??null; S.m15thief=k.m15t||0; if(k.zone&&!S.flags.zoneV2){ k={...k,zone:null}; S.zone=null; S.cflat={}; S.wall=null; }
  if(k.zone){ S.zone=k.zone; S.cflat=k.tver===TVER?(k.cflat||S.cflat||{}):(S.cflat||{}); protectPads(); const p=palaceB(); if(p){ const c=toWorld(p,0,40); applyFlatten(c.x,c.z,52); adjustVeg(c.x,c.z,52); } buildGarden(); buildClockTower(); }
  if(S.wall&&S.wall.started) wallRebuild();
- for(const h of HW.values()){ for(const m of h.meshes||[]) scene.remove(m); if(h.crew){ h.crew.dispose(); CREWS.splice(CREWS.indexOf(h.crew),1); } } HW.clear(); for(const id of Object.keys(S.hw)) loadHighway(id); PLAN.dirty=true; }
+ for(const h of HW.values()){ for(const m of h.meshes||[]){ scene.remove(m); freeObj(m); } if(h.crew){ h.crew.dispose(); CREWS.splice(CREWS.indexOf(h.crew),1); } } HW.clear(); for(const id of Object.keys(S.hw)) loadHighway(id); PLAN.dirty=true; }
 let lvT=0,smT=0;
 function updateProgress(dt){ const PO=PROF.on; let t0=PO?performance.now():0; const m=PO?(n=>{ const t=performance.now(); PROF.t['p.'+n]=(PROF.t['p.'+n]||0)+t-t0; t0=t; }):(()=>{});
  updateZones(dt); m('zones'); updateWalls(dt); m('walls'); updateNav(dt); m('nav'); updatePeople(dt); m('people'); updateDaily(dt); m('daily'); updateP13(dt); m('p13'); updateP14(dt); m('p14'); updateCrews(dt); m('crews'); updateHighways(dt); m('hw'); updateLights(); updateDriveUI(); m('lights'); lvT-=dt; if(lvT<=0){ lvT=3; checkLevel(); }
@@ -4158,7 +4486,7 @@ function masterPlan(){ const p=palaceB(); if(!p||S.zone) return false; const cur
  if(!best){ const C={x:S.center.x,z:S.center.z},D=Math.hypot(p.x-C.x,p.z-C.z); best={r:p.rot,D,C,sc:0,keep:true}; }
  if(Math.abs(angDiff(p.rot,best.r))>0.01){ p.rot=best.r; p.g.rotation.y=best.r; PAL.flat=false; buildPalaceExtra(); PAL.dispKey=''; }
  S.center={x:best.C.x,z:best.C.z}; S.zone={ang:Math.atan2(p.x-best.C.x,p.z-best.C.z),D:best.D,rect:best.R||wallRectFor(best.C,p)}; S.flags.zoneV2=true; S.wall=null; wallRebuild(); S.farmDir=null; S.cflat={};
- delete S.rb; VEG_DONE.clear(); LKEY=''; for(const m of PARKED.values()) scene.remove(m.g); PARKED.clear(); for(const d of DECO.values()) scene.remove(d.g); DECO.clear();
+ delete S.rb; VEG_DONE.clear(); LKEY=''; for(const m of PARKED.values()){ scene.remove(m.g); freeObj(m.g); } PARKED.clear(); for(const d of DECO.values()){ scene.remove(d.g); freeObj(d.g); } DECO.clear();
  protectPads(); cityFlatten(); buildGarden(); buildClockTower(); PLAN.tidied=false; PLAN.loadedOld=true; PLAN.dirty=true; PLAN.t=-99; S.flags.tidyV2=false; return true; }
 
 // ---------- the palace garden (charbagh) ----------
@@ -4229,7 +4557,7 @@ function decoFor(st,occ){ const g=new THREE.Group(),Z=st.zone,cE=st.eE-1.8,cW=st
  else if(Z==='ind'){ crates(g,corners[0][0]-1,corners[0][1]-1); crates(g,corners[2][0]-1,corners[2][1]+1); }
  else return null;
  g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); mergeStatic(g); g.position.set(st.x,heightAt(st.x,st.z),st.z); return g; }
-function buildDeco(){ const seen=new Set(); if(!S.zone){ for(const d of DECO.values()) scene.remove(d.g); DECO.clear(); return; }
+function buildDeco(){ const seen=new Set(); if(!S.zone){ for(const d of DECO.values()){ scene.remove(d.g); freeObj(d.g); } DECO.clear(); return; }
  for(const st of PLAN.blockList||[]){ if(st.comp||st.zone==='house') continue; const lot=PLAN.lots.find(l=>l.bk===st.i+':'+st.j&&l.type===LOT_OF_ZONE[st.zone]); const occ=!!(lot&&lotTaken(lot)); const key=st.i+':'+st.j+':'+st.zone+':'+(occ?1:0)+':'+(st.zone==='mil'?Math.min(3,Math.ceil(soldierCount()/12)):0)+':'+Math.round(st.eN+st.eS+st.eE+st.eW);
   seen.add(st.i+':'+st.j); const old=DECO.get(st.i+':'+st.j); if(old&&old.key===key) continue; if(old){ scene.remove(old.g); old.g.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); }
   if(!old) vegClear([{x0:st.x-st.eW,x1:st.x+st.eE,z0:st.z-st.eS,z1:st.z+st.eN}],[],{small:false}); const g=decoFor(st,occ); if(g){ scene.add(g); DECO.set(st.i+':'+st.j,{g,key}); } else DECO.delete(st.i+':'+st.j); }
@@ -4264,71 +4592,87 @@ function gunFire(u,t,far){ if(!t||!t.pos) return; if(!(u.aimT>0)) u.kneel=Math.r
  const d=pd(u.pos); if(d<90) gunshot(1,u.pos); panicAt(u.pos.x,u.pos.z,16); }
 
 // ---------- army trucks and the escort squad ----------
-function makeArmyTruck(){ const g=new THREE.Group(),ol=ZM.olive,dk=M(0x141414,{roughness:0.85}),cv=M(0x6a6a48,{roughness:0.95,side:THREE.DoubleSide});
+function makeArmyTruck(){ const g=new THREE.Group(),ol=M(0x141418,{roughness:0.6,metalness:0.3}),dk=M(0x141414,{roughness:0.85}),cv=M(0x6a6a48,{roughness:0.95,side:THREE.DoubleSide});
  g.add(box(2.2,0.45,6.4,dk,0,0.75,0)); g.add(box(2.2,1.5,1.9,ol,0,1.7,2.1)); g.add(box(2.0,0.6,0.06,CAR_GLASS,0,2.05,3.06)); g.add(box(2.24,0.6,1.0,ol,0,1.25,3.1)); g.add(box(1.4,0.1,0.06,M(0x2a2a2a),0,1.25,3.62));
  for(const s of [-1,1]){ g.add(box(0.3,0.16,0.05,lampMat,s*0.75,1.35,3.62)); g.add(box(0.06,0.5,0.9,CAR_GLASS,s*1.11,2.05,2.15)); }
  g.add(box(2.2,0.15,4.1,ol,0,1.05,-1.2)); for(const s of [-1,1]) g.add(box(0.08,0.6,4.1,ol,s*1.08,1.4,-1.2)); g.add(box(2.2,0.6,0.08,ol,0,1.4,-3.22));
  const cn=mk(new THREE.CylinderGeometry(1.12,1.12,4.1,14,1,true,-Math.PI/2,Math.PI),cv,0,1.75,-1.2,false); cn.rotation.x=-Math.PI/2; g.add(cn);
  for(const s of [-1,1]){ g.add(box(0.3,0.16,0.06,M(0xa81414,{emissive:0x440000}),s*0.85,0.95,-3.28)); g.add(box(0.45,0.5,0.05,dk,s*1.02,0.3,-2.62)); }
  const wheels=[]; for(const [x,z] of [[-1.06,2.2],[1.06,2.2],[-1.06,-0.6],[1.06,-0.6],[-1.06,-2.0],[1.06,-2.0]]){ const w=new THREE.Group(); w.position.set(x,0.5,z); const t=mk(new THREE.CylinderGeometry(0.5,0.5,0.36,16),dk,0,0,0); t.rotation.z=Math.PI/2; w.add(t); const hb=mk(new THREE.CylinderGeometry(0.22,0.22,0.38,10),M(0x8a8f7a,{metalness:0.6,roughness:0.4}),0,0,0); hb.rotation.z=Math.PI/2; w.add(hb); w.userData.r=0.5; w.userData.keep=true; g.add(w); wheels.push(w); }
- g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; } }); mergeStatic(g);
+ for(const w of wheels) w.userData.keep=true;
+ g.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=true; o.frustumCulled=false; } }); mergeStatic(g);
  return {g,wheels,seat:{x:-0.45,y:1.55,z:2.05},cargo:[[-0.72,-0.4],[0.72,-0.4],[-0.72,-1.3],[0.72,-1.3],[-0.72,-2.2],[0.72,-2.2]]}; }
 S.dasta=S.dasta??8; const AESC={mode:null,trucks:[],horses:[]}; let dastaT=0;
 function dastaList(){ return units.filter(u=>u.team==='ally'&&u.kind==='soldier'&&!u.dead&&u.task&&u.task.type==='escort'); }
-function dastaAssign(){ const want=Math.min(S.dasta||0,40); let cur=dastaList(); if(player.dead||playerInsideCity()){ cur.forEach((u,i)=>{ u.slot=i; }); return; }
+function dastaAssign(){ const followN=S.armyMode==='follow'?soldierList().filter(s=>!s.task&&!s.patrol).length:0;
+ const want=Math.min(60,Math.max(S.dasta||0,24,player.mount?followN:0)); let cur=dastaList(); if(player.dead||playerInsideCity()){ cur.forEach((u,i)=>{ u.slot=i; }); return; }
  while(cur.length>want){ const u=cur.pop(); u.task=null; u.hidden=false; u.h.g.visible=true; }
  if(cur.length<want){ const free=soldierList().filter(s=>!s.task&&!s.patrol).sort((a,b)=>pd(a.pos)-pd(b.pos));
   for(const u of free){ if(cur.length>=want) break; u.task={type:'escort'}; cur.push(u); } }
  cur.forEach((u,i)=>{ u.slot=i; }); }
-function escortFollow(u,dt){ if(player.dead) return null; const i=u.slot??dastaList().indexOf(u),row=Math.floor(i/3),col=(i%3)-1,fx=Math.sin(player.rot),fz=Math.cos(player.rot);
- const x=player.pos.x-fx*(4.6+row*2.3)+fz*col*2.1,z=player.pos.z-fz*(4.6+row*2.3)-fx*col*2.1,d=Math.hypot(x-u.pos.x,z-u.pos.z);
- if(d>95&&!playerInsideCity()){ const p=findLand(x,z); u.pos.set(p.x,heightAt(p.x,p.z),p.z); } if(d<0.6) u.rot=lerpAng(u.rot,player.rot,Math.min(dt*3,1)); return {x,z,sp:d>5?Math.min(9,d*1.6):Math.max(1.2,d*1.4)}; }
-function dastaSlot(i,kind){ const o=player.mount.obj,f={x:Math.sin(o.rot),z:Math.cos(o.rot)}; const guards=units.filter(u=>u.kind==='royal'&&!u.dead).length;
- const back=kind==='horse'?1.7+Math.ceil(guards/2)*3.7+Math.floor(i/2)*3.7:7.5+Math.ceil(guards/2)*7+i*9.5,side=kind==='horse'?(i%2?3.4:-3.4):0; return {x:o.pos.x-f.x*back+f.z*side,z:o.pos.z-f.z*back-f.x*side,rot:o.rot}; }
-function clearDasta(kind){ if(kind==='car'){ for(const v of AESC.trucks) scene.remove(v.m.g); AESC.trucks.length=0; } else { for(const a of AESC.horses){ scene.remove(a.m.g); scene.remove(a.rider.g); freeObj(a.m.g); freeObj(a.rider.g); const i=animals.indexOf(a); if(i>=0) animals.splice(i,1); } AESC.horses.length=0; } }
-function updateDasta(dt){ updateCitySide(); dastaT-=dt; if(dastaT<=0){ dastaT=2; dastaAssign(); } const solAll=dastaList(),sol=playerInsideCity()?specialTwo().filter(u=>u.kind==='soldier'&&u.task&&u.task.type==='escort'):solAll,m=player.mount,want=sol.length&&m&&!threatNear()?(m.kind==='horse'?'horse':'car'):null;
+function escortFollow(u,dt){ if(player.dead) return null; trailUpdate();
+ const i=u.slot??dastaList().indexOf(u),row=Math.floor(i/4),col=(i%4)-1.5;
+ const s=trailSlot(4.8+row*2.4,col*2.0),d=Math.hypot(s.x-u.pos.x,s.z-u.pos.z);
+ if(d<0.6) u.rot=lerpAng(u.rot,s.rot,Math.min(dt*3,1));
+ return {x:s.x,z:s.z,sp:d>6?Math.min(11,d*1.7):Math.max(1.2,d*1.5)}; }
+function dastaSlot(i,kind){ const guards=units.filter(u=>u.kind==='royal'&&!u.dead).length;
+ if(kind==='horse') return trailSlot(4.5+Math.ceil(guards/2)*4.2+Math.floor(i/2)*4.2,i%2?3.6:-3.6);
+ return trailSlot(fleetBack(i,guards),0); }
+function clearDasta(kind){ if(kind==='car'){ for(const v of AESC.trucks){ v.speed=0; for(const r of v.riders||[]) r.g.visible=false; } } else { for(const a of AESC.horses) parkHorse(a); } }
+function fleetSync(sol){ const plan=fleetPlan(sol.length);
+ for(let i=0;i<plan.total;i++){ const type=i<plan.jeeps?'jeep':'truck'; let v=AESC.trucks[i];
+  if(v&&v.type!==type){ releaseVeh(v); v=null; }
+  if(!v){ const g2=campGate(); const s0=(playerInsideCity()&&g2)?campPark(g2,3+i):dastaSlot(i,'car');
+   const p=findLand(s0.x,s0.z); v=obtainVeh(type,p.x,p.z,s0.rot||0,0x0c0c10); AESC.trucks[i]=v; }
+  seatRiders(v,SOLDIER_LOOK,true); }
+ return plan; }
+function fleetVehFor(idx){ let off=0; for(const v of AESC.trucks){ const cap=v.cap||4;
+  if(idx<off+cap) return {v,k:idx-off}; off+=cap; } return null; }
+function updateDasta(dt){ updateCitySide(); dastaT-=dt; if(dastaT<=0){ dastaT=2; dastaAssign(); } const solAll=dastaList(),sol=playerInsideCity()?specialTwo().filter(u=>u.kind==='soldier'&&u.task&&u.task.type==='escort'):solAll,m=player.mount,want=sol.length&&m&&!dismountActive()?(m.kind==='horse'?'horse':'car'):null; trailUpdate();
  if(want!==AESC.mode){
-  if(AESC.mode==='car'){ sol.forEach((u,i)=>{ const v=AESC.trucks[Math.floor(i/6)]; if(v){ const sd=v.rot+Math.PI/2*(i%2?1:-1); u.pos.set(v.pos.x+Math.sin(sd)*1.9-Math.sin(v.rot)*(1+i%3),0,v.pos.z+Math.cos(sd)*1.9-Math.cos(v.rot)*(1+i%3)); } u.hidden=false; u.h.g.visible=true; }); for(const v of AESC.trucks){ v.speed=0; for(const r of v.riders) r.g.visible=false; } }
+  if(AESC.mode==='car'){ sol.forEach((u,i)=>{ const fv=fleetVehFor(i),v=fv&&fv.v; if(v){ const sd=v.rot+Math.PI/2*(i%2?1:-1); u.pos.set(v.pos.x+Math.sin(sd)*1.9-Math.sin(v.rot)*(1+i%3),0,v.pos.z+Math.cos(sd)*1.9-Math.cos(v.rot)*(1+i%3)); } u.hidden=false; u.h.g.visible=true; }); for(const v of AESC.trucks){ v.speed=0; for(const r of v.riders||[]) r.g.visible=false; } }
   if(AESC.mode==='horse'){ sol.forEach((u,i)=>{ const a=AESC.horses[i]; if(a) u.pos.set(a.pos.x+Math.cos(a.rot)*1.4,0,a.pos.z-Math.sin(a.rot)*1.4); u.hidden=false; u.h.g.visible=true; }); clearDasta('horse'); }
-  if(want==='car'){ clearDasta('horse'); const need=Math.ceil(sol.length/6); if(AESC.trucks.some(v=>pd(v.pos)>60)||AESC.trucks.length!==need){ clearDasta('car'); for(let i=0;i<need;i++){ const s=dastaSlot(i,'car'),p=findLand(s.x,s.z); const v=new Vehicle('truck',p.x,p.z,s.rot); v.riders=v.m.cargo.map(([x,z])=>{ const h=makeHuman(SOLDIER_LOOK()); h.sit=true; v.m.g.add(h.g); h.g.position.set(x,1.05,z); h.g.rotation.y=x<0?Math.PI/2:-Math.PI/2; h.handR.add(makeRifle()); return h; }); v.driverH=seatHuman(v,SOLDIER_LOOK(),-0.45); v.pose(0); AESC.trucks.push(v); } }
-   AESC.trucks.forEach((v,i)=>v.riders.forEach((r,k)=>r.g.visible=sol.length>i*6+k)); sol.forEach(u=>{ u.hidden=true; u.h.g.visible=false; u.target=null; }); }
-  if(want==='horse'){ clearDasta('car'); sol.forEach((u,i)=>{ const s=dastaSlot(i,'horse'),p=findLand(s.x,s.z); const a=new Animal('horse',p.x,p.z,null); a.rot=s.rot; a.ridden=true; animals.push(a); a.rider=makeHuman(SOLDIER_LOOK()); a.rider.ride=true; a.rider.handR.add(makeRifle()); scene.add(a.rider.g); AESC.horses.push(a); u.hidden=true; u.h.g.visible=false; u.target=null; }); }
+  if(want==='car'){ clearDasta('horse'); const plan=fleetSync(sol);
+   AESC.trucks.forEach((v,i)=>{ if(i<plan.total&&pd(v.pos)>65){ const s=dastaSlot(i,'car'),p=findLand(s.x,s.z);
+     v.pos.set(p.x,heightAt(p.x,p.z),p.z); v.rot=s.rot; v.speed=0; v.pose(0); } });
+   sol.forEach(u=>{ u.hidden=true; u.h.g.visible=false; u.target=null; }); }
+  if(want==='horse'){ clearDasta('car');
+   while(AESC.horses.length<sol.length){ const s=dastaSlot(AESC.horses.length,'horse'),p=findLand(s.x,s.z);
+    AESC.horses.push(obtainHorse(p.x,p.z,s.rot,'soldier')); }
+   AESC.horses.forEach((a,i)=>{ if(i<sol.length){ if(pd(a.pos)>65){ const s=dastaSlot(i,'horse'),p=findLand(s.x,s.z);
+      a.pos.set(p.x,heightAt(p.x,p.z),p.z); a.rot=s.rot; } a.ridden=true; a.rider.g.visible=true; } else parkHorse(a); });
+   sol.forEach(u=>{ u.hidden=true; u.h.g.visible=false; u.target=null; }); }
   AESC.mode=want; }
- if(want==='car'){ const needT=Math.ceil(sol.length/6);
-  while(AESC.trucks.length<needT){ const g2=campGate(); const s0=g2?campPark(g2,3+AESC.trucks.length):dastaSlot(AESC.trucks.length,'car');
-   const v=new Vehicle('truck',s0.x,s0.z,s0.rot||0);
-   v.riders=v.m.cargo.map(([x,z])=>{ const h=makeHuman(SOLDIER_LOOK()); h.sit=true; v.m.g.add(h.g); h.g.position.set(x,1.05,z); h.g.rotation.y=x<0?Math.PI/2:-Math.PI/2; h.handR.add(makeRifle()); return h; });
-   v.driverH=seatHuman(v,SOLDIER_LOOK(),-0.45); v.pose(0); AESC.trucks.push(v); }
-  AESC.trucks.forEach((v,i)=>{ v.riders.forEach((r,k)=>r.g.visible=sol.length>i*6+k);
+ if(want==='car'){ const plan=fleetSync(sol),needT=plan.total; let off=0;
+  AESC.trucks.forEach((v,i)=>{ const cap=v.cap||4,myOff=off; off+=cap;
+   (v.riders||[]).forEach((r,k)=>r.g.visible=sol.length>myOff+k);
    if(i>=needT){ if(playerInsideCity()&&campGate()) driveVehTo(v,campPark(campGate(),3+i),dt);
-    else { v.speed*=Math.max(0,1-dt*2); v.pose(dt); } return; }
-   const s=dastaSlot(i,'car'),dx=s.x-v.pos.x,dz=s.z-v.pos.z,d=Math.hypot(dx,dz);
-   if(d>75){ const p=findLand(s.x,s.z); v.pos.set(p.x,0,p.z); v.rot=s.rot; v.speed=player.mount.obj.speed||0; v.pose(dt); return; }
-   const w2=Math.atan2(dx,dz),diff=angDiff(v.rot,w2),ahead=Math.cos(diff)>0; let thr=d>3?clamp((d-2)/5,0.15,1):(d<1.5?-0.4:0); if(!ahead&&d<12) thr=-0.3;
-   v.drive(dt,thr,clamp(diff*2.2,-1,1)*(ahead?1:-1));
-   if(pd(v.pos)<60){ for(const r of v.riders) if(r.g.visible) animHuman(r,dt,0,elapsed); animHuman(v.driverH,dt,0,elapsed); } });
-  sol.forEach((u,i)=>{ const v=AESC.trucks[Math.floor(i/6)]; if(v) u.pos.copy(v.pos); });
+    else { v.speed*=Math.max(0,1-dt*2); if(Math.abs(v.speed)<0.05)v.speed=0; v.thIn=0; v.pose(dt); } return; }
+   const guardsN=units.filter(u=>u.kind==='royal'&&!u.dead).length;
+   convoyDrive(v,fleetBack(i,guardsN),0,dt);
+   if(pd(v.pos)<45) for(const r of v.riders||[]) if(r.g.visible) animHuman(r,dt,0,elapsed); });
+  for(const a of AESC.horses) parkHorse(a);
+  sol.forEach((u,i)=>{ const fv=fleetVehFor(i); if(fv) u.pos.copy(fv.v.pos); });
   solAll.filter(u=>!sol.includes(u)).forEach(u=>{ u.hidden=false; u.h.g.visible=true; }); }
  else if(want==='horse'){ while(AESC.horses.length<sol.length){ const g2=campGate(); const s0=g2?campPark(g2,5+AESC.horses.length):dastaSlot(AESC.horses.length,'horse');
-    const a=new Animal('horse',s0.x,s0.z,null); a.rot=s0.rot||0; a.ridden=true; animals.push(a);
-    a.rider=makeHuman(SOLDIER_LOOK()); a.rider.ride=true; a.rider.handR.add(makeRifle()); scene.add(a.rider.g); AESC.horses.push(a); }
+    AESC.horses.push(obtainHorse(s0.x,s0.z,s0.rot||0,'soldier')); }
   AESC.horses.forEach((a,i)=>{ if(i>=sol.length){ const g2=campGate();
      if(g2&&playerInsideCity()){ const t=campPark(g2,5+i),dx=t.x-a.pos.x,dz=t.z-a.pos.z,d=Math.hypot(dx,dz);
       if(d>0.6){ const sp=Math.min(9,d*1.6); a.pos.x+=dx/d*sp*dt; a.pos.z+=dz/d*sp*dt; a.rot=lerpAng(a.rot,Math.atan2(dx,dz),Math.min(dt*5,1)); a.spd=sp; }
       else { a.spd=0; a.rot=lerpAng(a.rot,t.rot,Math.min(dt*3,1)); }
       collideWorld(a.pos,0.8); a.update(dt); a.rider.g.visible=false; }
      return; }
-   const s=dastaSlot(i,'horse'),dx=s.x-a.pos.x,dz=s.z-a.pos.z,d=Math.hypot(dx,dz); if(d>90&&!playerInsideCity()){ const p=findLand(s.x,s.z); a.pos.set(p.x,0,p.z); }
-   const sp=Math.min(17.5,d*2.2); if(d>0.4){ a.pos.x+=dx/d*sp*dt; a.pos.z+=dz/d*sp*dt; a.rot=lerpAng(a.rot,Math.atan2(dx,dz),Math.min(dt*6,1)); } else a.rot=lerpAng(a.rot,s.rot,Math.min(dt*4,1)); collideWorld(a.pos,0.8);
-   a.spd=d>0.4?sp:0; a.update(dt); const r=a.rider; r.g.visible=true; r.g.position.set(a.pos.x,a.pos.y+0.8,a.pos.z); r.g.rotation.y=a.rot; if(pd(a.pos)<60) animHuman(r,dt,0,elapsed); });
+    const guardsN=units.filter(u=>u.kind==='royal'&&!u.dead).length;
+    convoyHorse(a,4.5+Math.ceil(guardsN/2)*4.2+Math.floor(i/2)*4.2,i%2?3.6:-3.6,dt); });
+  for(const v of AESC.trucks){ v.speed*=Math.max(0,1-dt*2); if(Math.abs(v.speed)<0.05)v.speed=0; v.thIn=0; v.pose(dt); }
   sol.forEach((u,i)=>{ const a=AESC.horses[i]; if(a) u.pos.copy(a.pos); });
   solAll.filter(u=>!sol.includes(u)).forEach(u=>{ u.hidden=false; u.h.g.visible=true; }); }
  else { if(playerInsideCity()&&campGate()) parkAtCamp(AESC.trucks,dt,3);
-  else { if(AESC.trucks.length&&AESC.trucks.every(v=>pd(v.pos)>70)) clearDasta('car');
+  else {
    for(const v of AESC.trucks){ v.speed*=Math.max(0,1-dt*2); v.pose(dt); } } } }
 // ---------- enemy beacons and the waypoint arrow ----------
 const BEACON=new Map(); const BMAT=new THREE.MeshBasicMaterial({color:0xff3a22,transparent:true,opacity:0.32,depthWrite:false,blending:THREE.AdditiveBlending,fog:false}),RMAT2=new THREE.MeshBasicMaterial({color:0xff4a2a,transparent:true,opacity:0.5,depthWrite:false,side:THREE.DoubleSide,fog:false});
-function updateBeacons(dt){ const live=new Set(); for(const c of CITIES){ if(c.conquered||!S.flags.king) continue; live.add(c.id); if(!BEACON.has(c.id)){ const g=new THREE.Group(),y=heightAt(c.x,c.z); g.position.set(c.x,y,c.z); const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.6,90,10,1,true),BMAT); beam.position.y=45; g.add(beam); const ring=new THREE.Mesh(new THREE.RingGeometry(c.r+2,c.r+3.2,40),RMAT2); ring.rotation.x=-Math.PI/2; ring.position.y=0.4; g.add(ring); scene.add(g); BEACON.set(c.id,g); } }
+function updateBeacons(dt){ const live=new Set(); const near=CITIES.filter(c=>!c.conquered&&!c.camp).sort((a,b)=>pd(a)-pd(b)).slice(0,5); for(const c of near){ if(!S.flags.king) continue; live.add(c.id); if(!BEACON.has(c.id)){ const g=new THREE.Group(),y=heightAt(c.x,c.z); g.position.set(c.x,y,c.z); const beam=new THREE.Mesh(new THREE.CylinderGeometry(1.1,1.6,90,10,1,true),BMAT); beam.position.y=45; g.add(beam); const ring=new THREE.Mesh(new THREE.RingGeometry(c.r+2,c.r+3.2,40),RMAT2); ring.rotation.x=-Math.PI/2; ring.position.y=0.4; g.add(ring); scene.add(g); BEACON.set(c.id,g); } }
  for(const [id,g] of BEACON) if(!live.has(id)){ scene.remove(g); g.traverse(o=>{ if(o.geometry) o.geometry.dispose(); }); BEACON.delete(id); } BMAT.opacity=0.22+Math.sin(elapsed*2.4)*0.1; }
 function wayTarget(){ if(!S.wp) return null; const c=CITY[S.wp]; if(!c||c.conquered){ S.wp=null; return null; } if(pd(c)<c.r+12){ S.wp=null; toast('⚔️ '+T(UI5.wpDone),'gold'); return null; } return cityTarget(c.id); }
 
@@ -4351,7 +4695,64 @@ function syncMilDisplay(){ const bb=buildings.find(b=>b.type==='garage')||buildi
    const a=new Animal('horse',q.x,q.z,null); a.rot=st.rot; a.royal=true; animals.push(a); MILDISP.horses.push(a); } } }
 // ---------- per-frame / zone label ----------
 let zoneT=0,lastZone=null,zoneMsgT=-99,gunT=0;
-function zoneAfterPlan(){ if(S.zone){ const nf=cityFlatten(); if(nf&&S.wall) wallRebuild(); if(S.wall) gateRoad(); buildDeco(); if(!GARDEN&&palaceB()) buildGarden(); if(!CLOCK) buildClockTower(); } }
+
+// ---------- v28: Zarnoor ki modern taraqqi — unchi imaaratein, khula sheher, bara bazaar ----------
+const CAP={g:null,key:''};
+function buildCapitalModern(){
+ const lvl=cityLevel(), on=!!S.zone&&(lvl>=2||S.flags.crowned);
+ const key=on?lvl+':'+(S.wall&&S.wall.built>=1?'w':'n')+':'+Math.round(S.center.x)+':'+Math.round(S.center.z):'off';
+ if(key===CAP.key) return; CAP.key=key;
+ if(CAP.g){ scene.remove(CAP.g); freeObj(CAP.g); CAP.g=null; }
+ if(!on) return;
+ const C=S.center,g=new THREE.Group(); CAP.g=g; scene.add(g);
+ let sd=987654; const srnd=()=>{ sd=(sd*16807)%2147483647; return sd/2147483647; };
+ const W=S.wall&&S.wall.R?S.wall.R:null;
+ const clear=(x,z)=>!CITIES.some(c=>Math.hypot(x-c.x,z-c.z)<c.r+18)&&Math.hypot(x-TEMPLE.x,z-TEMPLE.z)>42&&Math.hypot(x-POND.x,z-POND.z)>30&&baseHeight(x,z)>WATER_Y+0.8;
+ // faseel ke bahar modern ilaqa: unchi imaaraton ki qatarein, khuli sarkein
+ const nT=26+ lvl*10;
+ for(let i=0;i<nT;i++){ const a=i/nT*Math.PI*2+srnd()*0.14;
+  let rad;
+  if(W){ const dx=Math.sin(a),dz=Math.cos(a);
+   const tx=dx>0.01?W.xp/dx:dx<-0.01?-W.xn/dx:1e9, tz=dz>0.01?W.zp/dz:dz<-0.01?-W.zn/dz:1e9;
+   rad=Math.min(tx,tz)+26+srnd()*46;
+  } else rad=150+srnd()*70;
+  const x=C.x+Math.sin(a)*rad, z=C.z+Math.cos(a)*rad;
+  if(!clear(x,z)) continue;
+  const w=9+srnd()*7,d=9+srnd()*7,h=20+srnd()*38+lvl*5,y=heightAt(x,z);
+  const t=box(w,h,d,FACADE_MATS[Math.floor(srnd()*FACADE_MATS.length)],x,y+h/2,z);
+  t.rotation.y=a+Math.PI/2+(srnd()-0.5)*0.2; g.add(t);
+  const rf=box(w+0.8,0.9,d+0.8,M(0x3a3f46,{roughness:0.7}),x,y+h+0.45,z); rf.rotation.y=t.rotation.y; g.add(rf);
+  if(srnd()<0.45) g.add(cyl(0.1,0.14,6+srnd()*6,6,MAT.metal,x,y+h+3.5,z));
+  g.add(box(w*0.7,3.2,0.4,winMat,x-Math.sin(a)*(d/2+0.2),y+1.8,z-Math.cos(a)*(d/2+0.2)).rotateY(a+Math.PI));
+ }
+ // bara bazaar: main gate ke bahar dukaanon ki lambi qatarein
+ const gate=(WALL.gates&&WALL.gates[0])?WALL.gates[0]:null;
+ const gx=gate?gate.x+gate.n.x*16:C.x, gz=gate?gate.z+gate.n.z*16:C.z+120;
+ const gn=gate?gate.n:{x:0,z:1}, gt={x:gn.z,z:gn.x};
+ const stallCols=[0xc1121f,0xe8a020,0x1a7a6a,0x2a5ab8,0xd86a92,0x6a3a9a];
+ for(let i=0;i<30;i++){ const side=i%2?1:-1, along=Math.floor(i/2)*7.5;
+  const x=gx+gn.x*along+gt.x*side*10.5, z=gz+gn.z*along+gt.z*side*10.5;
+  if(!clear(x,z)) continue;
+  const y=heightAt(x,z), rot=Math.atan2(-gt.x*side,-gt.z*side);
+  const shop=new THREE.Group(); shop.position.set(x,y,z); shop.rotation.y=rot;
+  shop.add(box(5.4,3.4,4.2,TM('plaster',0xf4ead6),0,1.7,0));
+  shop.add(box(6.2,0.18,5.0,M(stallCols[i%stallCols.length],{roughness:0.85}),0,3.7,0.3));
+  shop.add(box(4.4,1.7,0.14,winMat,0,1.7,2.14));
+  shop.add(box(4.8,0.8,1.0,MAT.wood,0,0.55,2.7));
+  shop.add(box(4.6,0.7,0.16,M(stallCols[(i+2)%stallCols.length],{roughness:0.7}),0,3.05,2.16));
+  g.add(shop);
+ }
+ // bazaar ki sarak + lamp
+ const roadPts=[]; for(let d=-8;d<=118;d+=9) roadPts.push({x:gx+gn.x*d,z:gz+gn.z*d});
+ const rm=roadStripMesh(roadPts,6.5,rmat('av')); g.add(rm);
+ for(let d=0;d<=110;d+=14) for(const side of [-1,1]){
+  const x=gx+gn.x*d+gt.x*side*7.6, z=gz+gn.z*d+gt.z*side*7.6, y=heightAt(x,z);
+  g.add(cyl(0.09,0.12,5.6,7,M(0x2a2a2a,{metalness:0.5,roughness:0.5}),x,y+2.8,z));
+  g.add(sph(0.34,lampMat,x,y+5.8,z,10,8));
+ }
+ mergeStatic(g);
+}
+function zoneAfterPlan(){ buildCapitalModern(); if(S.zone){ const nf=cityFlatten(); if(nf&&S.wall) wallRebuild(); if(S.wall) gateRoad(); buildDeco(); if(!GARDEN&&palaceB()) buildGarden(); if(!CLOCK) buildClockTower(); } }
 function updateZones(dt){ updateBeacons(dt); updateDasta(dt); updateClock(); for(const t of TRACERS){ if(t.life>0){ t.life-=dt; if(t.life<=0) t.l.visible=false; } }
  gunT-=dt; if(gunT<=0){ gunT=1; let armed=0; for(const u of units) if(u.team==='ally'&&!u.dead&&!u.gun&&(u.kind==='soldier'||u.kind==='royal'||u.kind==='police')){ armGun(u); armed++; } if(armed>3&&!S.flags.gunsMsg){ S.flags.gunsMsg=true; toast(T(UI5.guns),'gold'); } }
  decoCullT-=dt; if(decoCullT<=0){ decoCullT=1; cullDeco(); }
@@ -4627,15 +5028,15 @@ function buildCityRoads(){ if(TRACKS.length) return;
    if(dd<o.r){ const side=((o.x-px)*vz-(o.z-pz)*vx)>0?-1:1,L=Math.sqrt(L2);
     wps.push({x:px+vz/L*side*(o.r+8),z:pz-vx/L*side*(o.r+8),t}); } }
   wps.sort((a,b)=>(a.t||0)-(b.t||0)); wps.push(B);
-  const pts=[]; for(let i=0;i<wps.length-1;i++){ const a=wps[i],b=wps[i+1],L=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(2,Math.ceil(L/7));
+  const pts=[]; for(let i=0;i<wps.length-1;i++){ const a=wps[i],b=wps[i+1],L=Math.hypot(b.x-a.x,b.z-a.z),n=Math.max(2,Math.ceil(L/14));
    for(let k=(i?1:0);k<=n;k++){ const t=k/n; pts.push({x:a.x+(b.x-a.x)*t,z:a.z+(b.z-a.z)*t}); } }
-  const mesh=roadStripMesh(pts,2.7,rmat('gr')); scene.add(mesh);
-  vegClear([],pts.filter((_,i)=>i%2===0).map(q=>({x:q.x,z:q.z,r:4.6})),{small:false});
+  const mesh=roadStripMesh(pts,c.modern?4.4:2.7,rmat(c.modern?'st':'gr')); scene.add(mesh);
+  vegClear([],pts.filter((_,i)=>i%2===0).map(q=>({x:q.x,z:q.z,r:c.modern?6.4:4.6})),{small:false});
   const board=nameBoard(c.name.en); const bx=B.x+dz*5.2,bz=B.z-dx*5.2;
-  board.position.set(bx,heightAt(bx,bz),bz); board.rotation.y=Math.atan2(-dx,-dz); scene.add(board); c.board=board;
+  board.position.set(bx,heightAt(bx,bz),bz); board.rotation.y=Math.atan2(-dx,-dz); if(c.modern) board.scale.setScalar(1.9); scene.add(board); c.board=board;
   TRACKS.push({id:c.id,pts,mesh}); } }
 function trackNodes(){ for(const tr of TRACKS){ let prev=null;
-  for(let i=0;i<tr.pts.length;i+=6){ const q=tr.pts[i],n={k:'trk:'+tr.id+':'+i,x:q.x,z:q.z,adj:[],hw:true};
+  for(let i=0;i<tr.pts.length;i+=3){ const q=tr.pts[i],n={k:'trk:'+tr.id+':'+i,x:q.x,z:q.z,adj:[],hw:true};
    PLAN.nodes.set(n.k,n); if(prev){ n.adj.push(prev); prev.adj.push(n); PLAN.edges.push([prev,n]); } prev=n; }
   const first=PLAN.nodes.get('trk:'+tr.id+':0');
   if(first){ let best=null,bd=90*90; for(const n of PLAN.nodes.values()){ if(n.k.startsWith('trk:')) continue;
@@ -4706,8 +5107,10 @@ function leashOf(u){ if(u.patrol&&!u.task){ const q=patrolPoint(u); return {x:q.
 function armyCounts(){ const all=soldierList(); return {total:all.length,esc:all.filter(u=>u.task&&u.task.type==='escort').length,wall:all.filter(u=>u.task&&u.task.type==='wall').length,away:all.filter(u=>u.task&&(u.task.type==='campaign'||u.task.type==='return')).length,free:all.filter(u=>!u.task).length}; }
 function stepper(key,val,label){ return `<div class="jrow"><div class="jn"><b>${T(label)}</b></div><div class="jc" style="display:flex;gap:6px;align-items:center"><button class="wbtn" data-st="${key}" data-d="-2">−</button><b style="min-width:30px;text-align:center">${val}</b><button class="wbtn" data-st="${key}" data-d="2">+</button></div></div>`; }
 function dastaHTML(){ const a=armyCounts(); let h=`<div class="sec">${T(UI6.arm)}</div><div class="stats">${T(UI6.total)}: <b>${a.total}</b> · 🛡️ ${a.esc} · 🏰 ${a.wall} · 🏕️ ${a.free} · 🗡️ ${a.away}</div><div class="hint">${T(UI6.armHint)}</div>`;
- h+=stepper('dasta',S.dasta||0,UI6.withMe); if(S.wall) h+=stepper('wallN',S.wallN||0,UI6.onWall); h+=stepper('atkN',S.atkN||10,UI6.attack); return h; }
+ h+=stepper('dasta',S.dasta||0,UI6.withMe);
+ h+=`<button class="wbtn gold" id="dismountBtn" style="margin:8px 0;width:100%">${DISMOUNT.manual?'🚙 '+(LANG==='ur'?'Hukum: gariyon mein baitho':'Order: board vehicles'):'🪖 '+(LANG==='ur'?'Hukum: sab utar jao (Dismount)':'Order: everyone dismount')}</button>`; if(S.wall) h+=stepper('wallN',S.wallN||0,UI6.onWall); h+=stepper('atkN',S.atkN||10,UI6.attack); return h; }
 function dastaBind(d){ d.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{ const k=b.dataset.st,mx=k==='dasta'?60:k==='wallN'?120:300; S[k]=clamp((S[k]||0)+(+b.dataset.d),k==='atkN'?2:0,mx); dastaT=0; wallAT=0; SFX.click(); renderPanel(); saveSoon(); });
+ const db=d.querySelector('#dismountBtn'); if(db) db.onclick=()=>{ toggleDismount(); renderPanel(); };
  d.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{ S.wp=b.dataset.w; SFX.click(); toast(T(UI5.wp)); closeModal(); }); }
 // ---------- guards keep formation ----------
 const FORM={r:0}; function formRot(){ return FORM.r; }
@@ -4790,6 +5193,9 @@ function gpsUpdate(dt){ GPS.t-=dt; if(GPS.t>0) return; GPS.t=0.6; const pill=$('
  if(S.gwp&&pd(S.gwp)<9){ S.gwp=null; toast(T(UI7.arrived),'gold'); SFX.fanfare(); }
  if(!tg){ GPS.pts=null; GPS.next=null; GPS.tg=null; NAV.tg=null; NAV.pts=null; NAV.len=0; NAV.next=null; if(pill) pill.classList.add('hidden'); document.body.classList.remove('gpsOn'); return; }
  const P=player.pos,pts=[{x:P.x,z:P.z}],far=Math.hypot(tg.x-P.x,tg.z-P.z)>36; let a=null,b=null;
+ const gk=Math.round(tg.x)+':'+Math.round(tg.z);
+ if(GPS.pts&&GPS._gk===gk&&GPS._px!==undefined&&Math.hypot(P.x-GPS._px,P.z-GPS._pz)<28){ GPS.pts[0]={x:P.x,z:P.z}; return; }
+ GPS._gk=gk; GPS._px=P.x; GPS._pz=P.z;
  if(far&&PLAN.nodes.size){ a=nearestNode(P.x,P.z); b=nearestNode(tg.x,tg.z); }
  if(a&&b&&a!==b&&Math.hypot(a.x-P.x,a.z-P.z)<50){ const path=dijkstra(a,b); if(path){ for(const n of path) pts.push({x:n.x,z:n.z}); } }
  pts.push({x:tg.x,z:tg.z});
@@ -5229,8 +5635,6 @@ function poseRider(h,a,dt){ const g=a.gait||'idle',ph=a.gph||0; let lean=0.1,ris
  return (a.bob||0)+(a.sus||0)+rise; }
 
 // ---------- cars: front wheels steer, body pitches and rolls, a real steering wheel and hands on it ----------
-{ const _vd=Vehicle.prototype.drive; Vehicle.prototype.drive=function(dt,thr,steer){ this.stIn=steer||0; this.thIn=thr||0; return _vd.call(this,dt,thr,steer); };
-  const _vp=Vehicle.prototype.pose; Vehicle.prototype.pose=function(dt){ _vp.call(this,dt); vehFX(this,dt); }; }
 const SWM=M(0x1a1a1a,{roughness:0.5});
 function vehFX(v,dt){ const m=v.m; if(!m||!m.wheels) return; if(!m.frontW){ m.frontW=m.wheels.filter(w=>w.position.z>0.5); for(const w of m.frontW) w.rotation.order='YXZ'; }
  if(!dt) return; v.stV=lerp(v.stV||0,v.stIn||0,Math.min(dt*6,1)); v.stIn*=Math.max(0,1-dt*10); for(const w of m.frontW) w.rotation.y=v.stV*0.42;
@@ -5756,7 +6160,7 @@ const sgFlameM=[0xff4a10,0xff8a20,0xffc840].map((c,i)=>new THREE.MeshBasicMateri
 function sgFireOn(b){ const g=new THREE.Group(),box=new THREE.Box3().setFromObject(b.g),top=box.max.y; const fl=[];
  for(let i=0;i<9;i++){ const m=new THREE.Mesh(sgFlameGeo,sgFlameM[i%3]); const r=i<3?0.4:1.3; m.position.set(rrR(-r,r),top-b.g.position.y-0.7+rrR(0,0.3),rrR(-r,r)); const s=i<3?rrR(1.3,1.8):rrR(0.6,1.1); m.scale.set(s,s*rrR(0.9,1.4),s); m.userData.s=s; m.userData.p=rrR(0,6.28); g.add(m); fl.push(m); }
  g.position.copy(b.g.position); scene.add(g); return {b,g,fl,put:0,done:false,top,st:0}; }
-function sgFireOff(f){ scene.remove(f.g); }
+function sgFireOff(f){ scene.remove(f.g); freeObj(f.g); }
 
 // ---------- enemies spawned by the saga ----------
 function sgWave(key,n,from,goal,fac,boss,o={}){ const look=FACTION[fac]||FACTION.siyah,lv=o.lv||0;
@@ -6990,7 +7394,7 @@ function renderDarbar(){ if(modalOpen!=='darbar') return; setText('dbTitle',T(UI
   ba.onclick=()=>resolvePet(qi,0); bb.onclick=()=>resolvePet(qi,1); pl.appendChild(el); }); }
 function closeModal(){ for(const id of ['buildMenu','darbar','pause','confirmBox','panelM','bigMap']) $(id).classList.add('hidden'); if(modalOpen==='pause') paused=false; modalOpen=null; }
 function togglePause(){ if(modalOpen==='pause'){ closeModal(); return; } if(mode!=='play'&&mode!=='cutscene') return; if(DLG) return; cancelPlace(); closeModal(); modalOpen='pause'; paused=true; renderPause(); $('pause').classList.remove('hidden'); }
-function renderPause(){ setText('pTitle','⏸ '+T(UI.pause)); setText('pResume',T(UI.resume)); setText('pSave',T(UI.save)); setText('pLang',T(UI.langBtn)); setText('pSound',T(SOUND_ON?UI.soundOn:UI.soundOff)); setText('pMusic',T(MUSIC_ON?UI.musicOn:UI.musicOff)); setText('pVolTx',LANG==='ur'?'🔊 Awaz ki bulandi':'🔊 Volume'); { const pv=$('pVol'); if(pv&&document.activeElement!==pv) pv.value=Math.round(VOL*100); setText('pVolN',Math.round(VOL*100)+'%'); } setText('pQual',T(HQ?UI.qHigh:MQ?UI.qMid:UI.qLow)); setText('pDay',T(UI.dayLen)+T(UI['d'+DAY_LEN]||UI.d1200)); setText('pNight',T(NO_NIGHT?UI.nightOff:UI.nightOn)); setText('pCam',T(CAM_AUTO?UI3.camAuto:UI3.camFree)); setText('pRestart',T(UI.restart)); setText('pHelp',T(isTouch?UI.ctlMob:UI.ctlPC)); }
+function renderPause(){ setText('pTitle','⏸ '+T(UI.pause)); setText('pResume',T(UI.resume)); setText('pSave',T(UI.save)); setText('pLang',T(UI.langBtn)); setText('pSound',T(SOUND_ON?UI.soundOn:UI.soundOff)); setText('pMusic',T(MUSIC_ON?UI.musicOn:UI.musicOff)); setText('pVolTx',LANG==='ur'?'🔊 Awaz ki bulandi':'🔊 Volume'); { const pv=$('pVol'); if(pv&&document.activeElement!==pv) pv.value=Math.round(VOL*100); setText('pVolN',Math.round(VOL*100)+'%'); } setText('pQual',T(HQ?UI.qHigh:MQ?UI.qMid:UI.qLow)); setText('pFps',(LANG==='ur'?'📊 FPS / Debug counter: ':'📊 FPS / Debug counter: ')+(DBG.on?'ON':'OFF')); setText('pDay',T(UI.dayLen)+T(UI['d'+DAY_LEN]||UI.d1200)); setText('pNight',T(NO_NIGHT?UI.nightOff:UI.nightOn)); setText('pCam',T(CAM_AUTO?UI3.camAuto:UI3.camFree)); setText('pRestart',T(UI.restart)); setText('pHelp',T(isTouch?UI.ctlMob:UI.ctlPC)); }
 function confirmBox(text,yes){ $('confirmBox').classList.remove('hidden'); setText('cfTx',text); setText('cfYes',T(UI.yes)); setText('cfNo',T(UI.no)); $('cfYes').onclick=()=>{ $('confirmBox').classList.add('hidden'); yes(); }; $('cfNo').onclick=()=>$('confirmBox').classList.add('hidden'); }
 $('bmClose').onclick=closeModal; $('dbClose').onclick=closeModal; $('pClose').onclick=closeModal; $('pResume').onclick=closeModal;
 $('pSave').onclick=()=>{ saveGame(false); };
@@ -7002,6 +7406,7 @@ $('pMusic').onclick=()=>{ MUSIC_ON=!MUSIC_ON; LS.set('zarnoor_mus',MUSIC_ON?'1':
 $('pCam').onclick=()=>{ CAM_AUTO=!CAM_AUTO; LS.set('zarnoor_cam',CAM_AUTO?'auto':'free'); renderPause(); };
 $('pNight').onclick=()=>{ setNoNight(!NO_NIGHT); renderPause(); };
 $('pDay').onclick=()=>{ const o=[1200,2400,300,600]; DAY_LEN=o[(o.indexOf(DAY_LEN)+1)%o.length]; LS.set('zarnoor_day',String(DAY_LEN)); renderPause(); };
+$('pFps').onclick=()=>{ DBG.on=!DBG.on; LS.set('zarnoor_fps',DBG.on?'1':'0'); $('fpsBox').classList.toggle('hidden',!DBG.on); renderPause(); SFX.click(); };
 $('pQual').onclick=()=>confirmBox(T(UI.reloadQ),()=>{ saveGame(true); LS.set('zarnoor_q',QUALITY==='low'?'mid':QUALITY==='mid'?'high':'low'); location.reload(); });
 $('pRestart').onclick=()=>confirmBox(T(UI.confirmRestart),()=>{ LS.del(SAVE_KEY); location.reload(); });
 $('bPause').onclick=()=>{ audioInit(); togglePause(); };
@@ -7042,6 +7447,7 @@ function onKey(c){
  else if(c==='KeyJ'&&S.flags.migrate) openJobs();
  else if(c==='KeyG'&&S.unlocked.includes('barracks')) openArmy();
  else if(c==='KeyQ') playerFire();
+ else if(c==='KeyV') toggleDismount();
  else if(c==='KeyX') toggleAxe();
  else if(c==='KeyM') openBigMap();
  else if(c==='KeyC'&&player.mount&&player.mount.kind!=='horse'){ if(CHF.on) stopChauffeur(); else openDriverMenu(); }
@@ -7506,7 +7912,8 @@ function updateCamera(dt){ let dx,dy,dz,lx,ly,lz,blocked=false; autoCam(dt);
 // ---------- main loop ----------
 const clock=new THREE.Clock(); let envT=0;
 const PROF={on:false,t:{}};
-function gameUpdate(dt){ const PO=PROF.on; let t0=PO?performance.now():0; const m=PO?(n=>{ const t=performance.now(); PROF.t[n]=(PROF.t[n]||0)+t-t0; t0=t; }):(()=>{});
+function gameUpdate(dt){ if(!isFinite(player.pos.x)||!isFinite(player.pos.z)){ player.pos.set(S.center.x,heightAt(S.center.x,S.center.z),S.center.z); player.vel.set(0,0,0); cam.snap=true; }
+ const PO=PROF.on; let t0=PO?performance.now():0; const m=PO?(n=>{ const t=performance.now(); PROF.t[n]=(PROF.t[n]||0)+t-t0; t0=t; }):(()=>{});
  updatePlayer(dt); updateCamera(dt); m('player');
  updateTrees(dt); updateRegrow(dt); m('trees');
  const frozen=!!DLG||mode==='cutscene';
@@ -7525,27 +7932,54 @@ function updFar(list,dt){ const px=player.pos.x,pz=player.pos.z;
  for(const v of list){ const d2=(v.pos.x-px)**2+(v.pos.z-pz)**2,step=d2>12100?6:d2>4225?3:1;
   v._acc=(v._acc||0)+dt; v._n=(v._n||0)+1;
   if(v._n>=step){ v.update(Math.min(v._acc,0.25)); v._acc=0; v._n=0; } } }
-let _dtS=1/60;
-function loop(){ requestAnimationFrame(loop); { const _vs=viewSize(); if(Math.abs(_vs.w-_fitW)>1||Math.abs(_vs.h-_fitH)>1) refit(); }
- // frame pacing: kacha dt seedha chaal/camera mein jaane se har jhatka dohari
- // tasveer (ghosting) lagta tha. dt halka sa hamwaar (EMA) aur 50ms par band —
- // chaal, camera aur animation har FPS par ek raftaar se chalte hain.
- let _raw=clock.getDelta(); if(_raw>0.05)_raw=0.05; if(_raw<=0)_raw=_dtS;
- _dtS+=(_raw-_dtS)*0.4; if(Math.abs(_raw-_dtS)>0.04)_dtS=_raw;
- const dt=_dtS;
+// ---------- Phase 1: fixed timestep + crash guard + FPS/debug counter ----------
+// Game hamesha 1/60 ke fixed steps mein chalta hai: phone slow ho to steps
+// zyada, tez ho to kam — chaal, gari aur AI har FPS par ek raftaar se chalte
+// hain, aur ek lamba frame game ko aage "teleport" nahi karta. Ek frame mein
+// zyada se zyada 3 steps; us se zyada waqt phenk diya jata hai (spiral-of-death
+// nahi hota, game hang nahi hota).
+const STEP=1/60; let _acc=0;
+const DBG={on:LS.get('zarnoor_fps','0')==='1',fps:0,ms:0,err:0,lastErr:'',saveAt:0,t:0,frames:0,accMs:0};
+function dbgError(e){ DBG.err++; DBG.lastErr=String(e&&e.message||e).slice(0,90);
+ if(DBG.err===1){ try{ saveGame(true); }catch(_){} try{ toast('⚠️ '+T({ur:'Ek ghalti pakri gayi — game ruka nahi, progress save ho gaya',en:'A glitch was caught — the game kept running and progress was saved'})); }catch(_){} }
+ if(window.console) console.error('[LifeWar]',e); }
+addEventListener('error',e=>{ dbgError(e.error||e.message); });
+addEventListener('unhandledrejection',e=>{ dbgError(e.reason); });
+function dbgTick(){ const now=performance.now();
+ if(!DBG.on){ DBG.last=now; return; }
+ const frameMs=DBG.last?Math.min(1000,now-DBG.last):16.7; DBG.last=now;
+ DBG.frames++; DBG.accMs+=frameMs; DBG.t+=frameMs;
+ if(DBG.t<500) return; DBG.fps=Math.round(DBG.frames*1000/Math.max(1,DBG.t)); DBG.ms=+(DBG.accMs/Math.max(1,DBG.frames)).toFixed(1);
+ DBG.frames=0; DBG.accMs=0; DBG.t=0;
+ const el=$('fpsBox'); if(!el) return; el.classList.remove('hidden');
+ const ri=renderer.info.render;
+ el.textContent='FPS '+DBG.fps+' · '+DBG.ms+'ms · Q'+PERF.level+'\n'
+  +'draw '+ri.calls+' · tri '+Math.round(ri.triangles/1000)+'k\n'
+  +'units '+units.length+' · veh '+(vehicles.length+ESC.cars.length+AESC.trucks.length)+' · parts '+PARTS.length+'\n'
+  +'pos '+Math.round(player.pos.x)+','+Math.round(player.pos.z)+' · save '+(DBG.saveAt?Math.round((Date.now()-DBG.saveAt)/1000)+'s':'-')
+  +(DBG.err?'\nerr '+DBG.err+': '+DBG.lastErr:''); }
+function loop(){ requestAnimationFrame(loop);
+ const _f0=performance.now();
+ try{ { const _vs=viewSize(); if(Math.abs(_vs.w-_fitW)>1||Math.abs(_vs.h-_fitH)>1) refit(); }
+ let _raw=clock.getDelta(); if(!isFinite(_raw)||_raw<0)_raw=STEP; if(_raw>0.1)_raw=0.1; // delta clamp
+ const dt=_raw;
  if(!paused){ elapsed+=dt; U.time.value=elapsed;
   if(mode==='title'){ S.time=(S.time+dt/900)%1; cine&&(cine.ang+=dt*0.035); updateCamera(dt); updateBuildings(dt); }
-  else if(mode!=='loading'){ advanceTime(dt); gameUpdate(dt); }
+  else if(mode!=='loading'){ _acc+=dt; let _steps=0;
+   while(_acc>=STEP&&_steps<3){ advanceTime(STEP); gameUpdate(STEP); _acc-=STEP; _steps++; }
+   if(_acc>=STEP)_acc=0; }
   computeSky(S.time); updateParts(dt); updateEmitters(dt); updateFloats(dt); updateClouds(dt); updateBirds(elapsed); updateFireflies(elapsed,camera.position.x,camera.position.z);
   cullT-=dt; if(cullT<=0){ cullT=0.4; cullSmall(); }
   envT-=dt; if(envT<=0){ envT=HQ?4:MQ?24:40; refreshEnv(false); } }
  updateDlg(dt);
+ }catch(e){ dbgError(e); }
  loop.n=(loop.n||0)+1;
  // saaye har doosre frame, hamesha ek hi taal par — kabhi 3rd/4th frame karne se
  // saaye peeche rehte (ghost) aur frame ka bojh bhi be-taal ho jata tha
  if(!HQ&&renderer.shadowMap.enabled&&loop.n%2===0) renderer.shadowMap.needsUpdate=true;
+ dbgTick();
  if(window.__NORENDER&&loop.n%6) return; // test hook: skip most frames in automated tests
- if(composer) composer.render(); else renderer.render(scene,camera); }
+ try{ if(composer) composer.render(); else renderer.render(scene,camera); }catch(e){ dbgError(e); } }
 
 
 // =====================================================================
@@ -7682,7 +8116,7 @@ function heroAcc(boneName,mesh,pos,rot){ _he.set(rot[0],rot[1],rot[2]); _hq.setF
  const w=heroLocal(heroBones[boneName],new THREE.Vector3(pos[0],pos[1],pos[2]),_hq.clone()); w.add(mesh); return w; }
 function heroSetup(gltf){
  heroRoot=gltf.scene; heroRoot.scale.set(HERO_SCALE,HERO_SCALE,HERO_SCALE);
- const recolor={LightBrown:0x2e5a38,LightBlue:0xcbb894,White:0x4a2e1a,Red_Dark:0x2a1a10,Skin:0x9a6238,Skin_Darker:0x7d4e2c,Hair:0x120d0a,Eyebrows:0x17110c,Eye:0x0d0a08};
+ const recolor={LightBrown:0xc1121f,LightBlue:0x8f0f1a,White:0x4a2e1a,Red_Dark:0x2a1a10,Skin:0x9a6238,Skin_Darker:0x7d4e2c,Hair:0x120d0a,Eyebrows:0x17110c,Eye:0x0d0a08};
  heroRoot.traverse(o=>{ if(o.isMesh){ o.castShadow=true; o.receiveShadow=false; o.frustumCulled=false;
    const mats=Array.isArray(o.material)?o.material:[o.material];
    for(const m of mats){ if(m&&m.name){ heroMats[m.name]=m; if(recolor[m.name]!==undefined) m.color.set(recolor[m.name]);
@@ -7747,8 +8181,8 @@ function heroAttach(){ if(!HERO.ready||!player.h) return; const h=player.h;
  for(const m of h.meshes) m.visible=false;
  const royal=!!S.flags.crowned;
  if(HERO.royal!==royal){ HERO.royal=royal;
-   if(heroMats.LightBrown) heroMats.LightBrown.color.set(royal?0x174a34:0x2e5a38);
-   if(heroSkirtMat) heroSkirtMat.color.set(royal?0x174a34:0x24482e); }
+   if(heroMats.LightBrown) heroMats.LightBrown.color.set(royal?0xd90429:0xc1121f);
+   if(heroSkirtMat) heroSkirtMat.color.set(royal?0xd90429:0xa50f1d); }
 }
 function heroTrigger(key){ const s=heroActs[key]; if(!s) return; s.a.reset(); s.a.setEffectiveWeight(1); s.w=1; s.a.play();
  HERO.one={key,t:0,dur:s.dur/Math.max(0.01,s.a.timeScale||1)}; }
